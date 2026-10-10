@@ -2,22 +2,22 @@ cff-version: 1.0.1
 message: Please cite this software using these metadata.
 title: 
 authors:
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - family-names: 
-    given-names: 
-  - name-suffix: Professor
-    affiliation: PUC Minas
-    family-names: 
-    given-names: 
+  - family-names: "Ferreira"
+    given-names: "Ana Clara Bretz
+  - family-names: "de Paula"
+    given-names: "Andrew Kaique Ferreira"
+  - family-names: "Lopes"
+    given-names: "Leandra Vitória Meireles"
+  - family-names: "Gonçalves"
+    given-names: "Letícia Soares"
+  - family-names: "Xavier"
+    given-names: "Maria Heloiza Amorim"
     keywords:
-    - 
+  - "Trabalho Interdisciplinar"
+  - "Sistemas de Informação"
+  - "Gestão de Pedidos"
+  - "Gestão Operacional"
+  - "Padaria Vitória"
 repository-code: 
 license: CC-BY-4.0
 version: 1.0.0

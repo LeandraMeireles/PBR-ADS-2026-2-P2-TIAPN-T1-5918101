@@ -1,336 +1,288 @@
-# Título
+<div align="center">
 
-> __OBS__: o título precisa ser claro, conciso e anunciar o principal resultado ou objetivo do trabalho: [Prof. Dr. Valtencir Zucolotto, USP](https://www.youtube.com/channel/UCc3JDWPbI4s0b-AeJ3WN03g/videos).
+# 🥖 Pãogramação
 
-# Equipe
-> __Para cada integrante da equipe, informar__:
-> 1. Nome completo.
-> 2. Curso.
-> 3. Instituição (no caso, Pontifícia Universidade Católica de Minas Gerais, Campus Barreiro).
-> 4. Cidade.
-> 5. Sigla do Estado.
-> 6. País.
-> 4. E-mail.
-> 5. [ORCID](https://orcid.org/).
-> 
-> __OBS__: os dados acima devem ser informados em ordem alfabética do nome dos integrantes da equipe.
+### Sistema Web Integrado de Pedidos e Operações — Padaria Vitória
 
-> __Exemplo__:
-```
-Ana de Souza Silva 
-Discente do curso tecnólogo em Análise e Desenvolvimento de Sistemas da Pontifícia Universidade Católica de Minas Gerais
-Belo Horizonte, MG, Brasil 
-anadesouzasilva@e-mail.com 
-https://orcid.org/9009-9009-9009-9009
-```
-> __No final, informar os dados do(s) professor(es)__. 
+**Trabalho Interdisciplinar | Sistemas de Informação | PUC Minas — Campus Barreiro | 2026**
 
-> __Exemplo__:
-```
-Wesley Dias Maciel 
-Docente da Pontifícia Universidade Católica de Minas Gerais 
-Belo Horizonte, MG, Brasil 
-wesleydiasmaciel@gmail.com 
-https://orcid.org/0000-0003-0879-0943
-```
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-blue)
+![Projeto](https://img.shields.io/badge/projeto-interdisciplinar-orange)
+![Instituição](https://img.shields.io/badge/PUC%20Minas-Barreiro-005A9C)
 
-# Resumo
+*Tecnologia aplicada à organização de encomendas, produção e entregas.*
 
-> __O resumo deve conter__:
-> 
-> 1. Introdução: contexto, do geral para o específico. 
-> 
-> 2. Lacuna ("gap"): entretanto, contudo, no entanto, apesar disso, embora... 
-> 
-> 3. Objetivo (propósito): neste artigo / neste trabalho / aqui foi apresentado / descrito / mostrado / reportado... 
-> 
-> 4. Metodologia. 
-> 
-> 5. Principal resultado. 
-> 
-> 6. Conclusão (= contribuição = principal resultado e discussão). 
+</div>
 
-> __OBS__: <br/>
-> 1. Cada item com aproximadamente 2 ou 3 linhas. <br/>
-> 2. Itens principais: objetivo (propósito), metodologia, principal resultado e conclusão (= contribuição). <br/>
-> [Prof. Dr. Valtencir Zucolotto, USP](https://www.youtube.com/channel/UCc3JDWPbI4s0b-AeJ3WN03g/videos).
+---
 
-# Palavras-chave: 
+## 📌 Sobre o projeto
 
-> 1. Informe as palavras chaves, separadas por ponto final. 
-> 2. No máximo 5 palavras chaves. As mesmas devem estar em acordo com o documento do projeto.
+O **Pãogramação** é um trabalho interdisciplinar desenvolvido por estudantes da **Pontifícia Universidade Católica de Minas Gerais (PUC Minas), Campus Barreiro**, em parceria com a **Padaria Vitória**, 
+O projeto propõe um **sistema web integrado** para facilitar o registro, a organização e o acompanhamento de encomendas, conectando os setores de **atendimento, produção e expedição**.
 
-# Introdução
-
-> __Contexto__ (do geral para o específico): 
-
-> 1. A introdução deve contextualizar o trabalho. <br/>
-> 2. Na contextualização, a equipe deve dizer do que se trata o trabalho, em que área ou contexto se insere. <br/> 
-> 3. A contextualização deve ser desenvolvida de algo mais genérico para algo mais específico. <br/> 
-> 4. É necessário citar pesquisas aqui (corretamente referenciadas).
-
-> __Lacuna__ ("gap"): <br/>
-> Entretanto, contudo, no entanto, apesar disso, embora... 
-
-> __Objetivo__ (propósito): <br/>
-> Neste artigo / neste trabalho / aqui foi apresentado / descrito / mostrado / reportado... <br/>
-> 1. Tema: no objetivo, o tema do trabalho tem que ficar claro e evidente. Exemplo: 
-> 2. O objetivo precisa estar ligado ao principal resultado alcaçado pela equipe no desenvolvimento do projeto. <br/>
-> 3. O objetivo precisa deixar claro como a lacuna ("gap") foi tratada / abordada / sanada / etc... <br/>
-
-> __Exemplo__: <br/>
-> Neste trabalho, foi desenvolvido um sistema de gestão de universidades...
-
-> __Motivação/Justificativa__: <br/>
-> 1. Descrever o motivo / a importância de tratar o problema da forma escolhida e declarada no objetivo. 
-> 2. Indicar as razões pelas quais a equipe escolheu o objetivo declarado.
- 
-> __Metodologia__:
-
-> __Principal resultado__:
-
-# Fundamentação Teórica / Revisão de Literatura
-> __OBS__: é opcional, mas é importante ter.<br/>
-
-> Apresentar a fundamentação teórica/ revisão de literatura.
-
-# Trabalhos Relacionados
-
-> Apresentar os trabalhos relacionados.
-
-# Contribuição
-> Pprincipal resultado e discussão.  
-
-# Desenvolvimento / Problema / Produto / Serviço 
-> __OBS__: aqui, pode-se usar, como título, o nome do projeto / produto / serviço.
-
-> 1. Apresentar o contexto do problema que o projeto aborda.
-> 2. Apresentar o problema. 
-> 3. Contextualizar com os `Objetivos de Desenvolvimento Sustentável (ODS) da ONU.`. Incluir o(s) número(s) e a(s) descrição(ões) do(s) ODS da ONU que o projeto atende. 
-> 4. Descrever a solução proposta para o problema no projeto.
-> 5. Descrever o contexto em que a solução é empregada, se houver: empresa, tecnologias, etc.
-> 6. Empregar figuras, quadros e tabelas que facilitem o entendimento do trabalho. 
-
-> __OBS__: a equipe pode fazer uso de questionários, entrevistas e dados estatísticos, que possam ser apresentados, com o propósito de esclarecer detalhes do problema abordado no projeto.
-
-[Prof. Dr. Valtencir Zucolotto, USP](https://www.youtube.com/channel/UCc3JDWPbI4s0b-AeJ3WN03g/videos)
-
-# Especificação do Projeto
-
-> Escrever um parágrafo inicial, apresentando uma visão geral da especificação do projeto. 
-> Escrever o texto que epecifica (explica, desenvolve) o projeto.
-> Empregar figuras, quadros e tabelas que facilitem o entendimento do trabalho. 
-
-## Diagrama de Caso de Uso
-> Apresentar o diagrama de caso de uso da aplicação.
-
-## Público-Alvo
-
-> Descrever o perfil do(s) grupo(s) de pessoas beneficiadas pelo projeto. A ideia é, dentro do possível, destacar: conhecimentos prévios, relação com a tecnologia, relações
-hierárquicas, relação com o problema tratado no projeto, etc.
-
-> Leia mais em: </br>
-> https://medium.com/@versioparole/objetivos-problema-de-pesquisa-e-justificativa-c98c8233b9c3 <br/>
-> https://blog.mettzer.com/como-fazer-a-justificativa-de-tcc/ <br/>
-> https://hotmart.com/pt-br/blog/publico-alvo <br/>
-
-## Personas
-> Especificar / detralhar o público-alvo através de personas.
-
-> __Exemplo__:
-> Pedro Paulo tem 26 anos, é arquiteto recém-formado e autônomo. Pensa em se desenvolver profissionalmente através de um mestrado fora do país,
-pois adora viajar, é solteiro e sempre quis fazer um intercâmbio. Está
-buscando uma agência que o ajude a encontrar universidades na Europa
-que aceitem alunos estrangeiros.
-
-## Histórias de Usuários
-Com base na análise das personas foram identificadas as seguintes histórias de usuários:
-
-> __Exemplo__:
-
-__Quadro 1__: histórias de usuários.
-|EU COMO... `PERSONA`| QUERO/PRECISO ... `FUNCIONALIDADE` |PARA ... `MOTIVO/VALOR`                 |
-|--------------------|------------------------------------|----------------------------------------|
-|Usuário do sistema  | Registrar minhas tarefas           | Não esquecer de fazê-las               |
-|Administrador       | Alterar permissões                 | Permitir que possam administrar contas |
-
-__Fonte__: elaborado pelos autores.
-
-> Apresente aqui as histórias de usuário que são relevantes para o projeto. As Histórias de Usuário ajudam na compreensão e elicitação dos requisitos funcionais e não funcionais. Se possível, agrupe as histórias de usuário por contexto, para facilitar consultas recorrentes à essa parte do documento.
-
-## Requisitos
-
-> Com base nas Histórias de Usuário, enumere os requisitos da sua
-> solução. Classifique esses requisitos em 3 grupos:
->
-> - [Requisitos Funcionais
->   (RF)](https://pt.wikipedia.org/wiki/Requisito_funcional):
->   correspondem a uma funcionalidade que deve estar presente na
->   plataforma (ex: cadastro de usuário).
->
-> - [Requisitos Não Funcionais
->   (RNF)](https://pt.wikipedia.org/wiki/Requisito_n%C3%A3o_funcional):
->   correspondem a uma característica técnica (qualidade), seja de usabilidade,
->   desempenho, confiabilidade, segurança ou outro (ex: suporte a
->   dispositivos iOS e Android).
->
-> - Restrições.
->
-> Lembre-se que cada requisito deve corresponder à uma e somente uma
-> característica alvo da sua solução. Além disso, certifique-se de que
-> todos os aspectos capturados nas Histórias de Usuário foram cobertos nos requisitos.
-
-Os quadros que se seguem apresentam os requisitos funcionais, não funcionais e restrições que detalham o escopo do projeto.
-
-### Requisitos Funcionais
-
-__Quadro 2__: requisitos funcionais.
-|ID    | Descrição do Requisito  | Prioridade |
-|------|-----------------------------------------|----|
-|RF-001| Permitir que o usuário cadastre tarefas | ALTA | 
-|RF-002| Emitir um relatório de tarefas no mês   | MÉDIA |
-
-__Fonte__: elaborado pelos autores.
+A proposta surgiu da observação dos processos reais da padaria, incluindo uma visita técnica, conversas com responsáveis e a elaboração de diagramas que representam o funcionamento atual e as melhorias planejadas.
 
 
-### Requisitos não Funcionais
 
-__Quadro 3__: requisitos não funcionais.
-|ID     | Descrição do Requisito  |Prioridade |
-|-------|-------------------------|----|
-|RNF-001| O sistema deve ser responsivo para rodar em um dispositivos móvel | MÉDIA | 
-|RNF-002| Deve processar requisições do usuário em no máximo 3s |  BAIXA | 
+## 👥 Equipe
 
-__Fonte__: elaborado pelos autores.
+**Grupo: Pãogramação**
+
+| Integrante | Instituição |
+|---|---|
+| Ana Clara Bretz Ferreira | PUC Minas — Campus Barreiro |
+| Andrew Kaique Ferreira de Paula | PUC Minas — Campus Barreiro |
+| Leandra Vitória Meireles Lopes | PUC Minas — Campus Barreiro |
+| Letícia Soares Gonçalves | PUC Minas — Campus Barreiro |
+| Maria Heloiza Amorim Xavier | PUC Minas — Campus Barreiro |
+
+
+
+## 🏪 Estabelecimento parceiro
+
+| Informação | Descrição |
+|---|---|
+| **Estabelecimento** | Padaria Vitória |
+| **Área analisada** | Gestão Administrativa e Operacional|
+
+
+## 🔎 Problema identificado
+
+O processo de encomendas da padaria utiliza diferentes meios de comunicação e registro, incluindo **WhatsApp, anotações em papel e quadros físicos de organização**. Essas informações precisam circular entre atendimento, produção e expedição.
+
+Essa organização pode trazer dificuldades como:
+
+- Informações de pedidos distribuídas entre diferentes registros;
+- Necessidade de repassar manualmente alterações e cancelamentos;
+- Dificuldade de acompanhar o andamento de cada encomenda em um único lugar;
+- Possibilidade de retrabalho durante a conferência de itens;
+- Dependência de atualizações manuais entre os setores.
+
+
+
+## 🎯 Objetivo
+
+Desenvolver uma proposta de **sistema integrado para a gestão administrativa e operacional da Padaria Vitória** com foco na organização das encomendas, na centralização das informações e na melhoria da comunicação entre os setores de atendimento, produção e expedição.
+
+### Objetivos específicos
+
+- Gestão de encomendas: organizar o cadastro, a consulta, a alteração e o cancelamento de pedidos.
+- Integração entre setores: facilitar o compartilhamento de informações entre atendimento, produção e expedição.
+- Acompanhamento da produção: permitir a visualização dos pedidos, o controle dos prazos e o registro da conclusão dos itens.
+- Conferência de pedidos: auxiliar na verificação dos produtos antes da liberação para entrega.
+- Gestão de entregas: organizar a expedição e registrar a confirmação das entregas.
+- Otimização dos processos: reduzir a dependência de registros manuais e melhorar a organização das atividades operacionais.
+
+## 💡 Solução proposta
+
+### 🧩 Módulos do Sistema
+
+O sistema está organizado em três módulos principais, com o objetivo de integrar os processos internos da Padaria Vitória.
+
+| Módulo | Funcionalidades previstas |
+|---|---|
+| 🧾 **Atendimento** | Cadastro de pedidos, validação de informações, consultas, alterações e cancelamentos. |
+| 👩‍🍳 **Produção** | Visualização das encomendas, acompanhamento dos prazos e registro da conclusão dos itens. |
+| 📦 **Conferência de Pedidos** | Verificação dos produtos preparados, identificação de pendências e confirmação de pedidos prontos para retirada. |
+
+### Fluxo proposto
+
+[Consultar o diagrama AS-IS](./documentação/imagem/Fluxoproposto.png)
+
+## 🔄 Modelagem dos processos
+
+A equipe utilizou a notação **BPMN** para documentar o processo atual e representar as melhorias propostas.
+
+### AS-IS — Processo atual
+
+O processo atual começa com o pedido realizado pelo cliente por **WhatsApp, telefone ou presencialmente**. O atendimento recebe as informações, registra a encomenda no quadro de funcionários e encaminha a demanda para os setores responsáveis.
+
+A produção é organizada entre **panificação, confeitaria e salgados**. Depois do preparo, a expedição confere os itens. Se houver alguma pendência, o pedido retorna ao setor responsável; caso contrário, é liberado para entrega.
+
+**[Consultar o diagrama AS-IS](./documentação/imagem/AS-IS.png)**
+
+### TO-BE — Processo proposto
+
+O modelo TO-BE representa o redesenho do fluxo de encomendas e entregas, buscando integrar os setores e organizar melhor o acompanhamento das solicitações.
+
+
+ **[Consultar o diagrama TO-BE](./documentação/imagem/TO-BE.png)**
+
+
+
+## 👤 Público-alvo
+
+
+A solução é direcionada aos profissionais envolvidos na gestão de encomendas e nos processos internos da Padaria Vitória:
+
+- 🧾 **Atendentes:** responsáveis pelo cadastro, consulta, alteração e cancelamento dos pedidos.
+- 👩‍🍳 **Funcionários da produção:** responsáveis por visualizar as encomendas, acompanhar os prazos e registrar a conclusão dos itens.
+- 📦 **Funcionários da conferência:** responsáveis por verificar os produtos preparados, identificar pendências e confirmar os pedidos prontos para retirada.
+- 👨‍💼 **Gestores:** responsáveis por acompanhar o andamento dos pedidos e supervisionar as atividades operacionais da padaria.
+
+A interface deverá considerar diferentes níveis de familiaridade com tecnologia, priorizando simplicidade e facilidade de uso.
+
+## 🧑‍💼 Personas
+
+
+
+As personas são **perfis fictícios** criados para representar os usuários do sistema, considerando suas atividades, dificuldades e necessidades na rotina da Padaria Vitória.
+
+| Persona | Perfil e atividades atuais | Necessidade principal |
+|---|---|---|
+| 🧾 **Mariana — Atendente, 28 anos** | Recebe encomendas por WhatsApp, telefone ou presencialmente, registra informações manualmente e encaminha os pedidos para a produção. | Centralizar o cadastro, a consulta e a atualização dos pedidos, reduzindo a necessidade de registros manuais. |
+| 👩‍🍳 **Carlos — Produção, 42 anos** | Consulta os pedidos registrados em quadros físicos, organiza as prioridades de preparo e informa quando os produtos estão prontos. | Visualizar as encomendas digitalmente, acompanhar os prazos e registrar a conclusão dos itens. |
+| 👩‍💼 **Fernanda — Gestora, 38 anos** | Acompanha a organização dos pedidos, consulta registros e verifica o andamento das atividades dos setores. | Consultar o status das encomendas, identificar pendências e acompanhar os processos em um único sistema. |
+
+**Fonte:** Elaborado pelos autores com base nas atividades observadas na Padaria Vitória.
+
+## 📖 Histórias de usuários
+
+**Quadro 1 — Histórias de usuários**
+
+| Eu como... | Quero/preciso... | Para... |
+|---|---|---|
+| Atendente | Cadastrar encomendas | Organizar as solicitações dos clientes |
+| Atendente | Alterar e cancelar pedidos | Manter as informações atualizadas |
+| Funcionário da produção | Visualizar pedidos pendentes | Identificar o que precisa ser preparado |
+| Funcionário da produção | Registrar itens concluídos | Informar o andamento da produção |
+| Funcionário da expedição | Conferir os itens de cada pedido | Evitar a liberação de encomendas incompletas |
+| Funcionário da expedição | Confirmar entregas | Registrar a finalização do atendimento |
+| Gestor | Acompanhar o status das encomendas | Identificar pendências e organizar o trabalho |
+
+*Fonte: elaborado pelo grupo Pãogramação, com base na proposta do sistema.*
+
+## 📋 Requisitos do sistema
+
+Os requisitos abaixo são **propostos** e deverão ser validados durante o desenvolvimento.
+
+### Requisitos funcionais (RF)
+
+**Quadro 2 — Requisitos funcionais**
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| RF-001 | Permitir cadastrar encomendas | Alta |
+| RF-002 | Validar os campos obrigatórios do pedido | Alta |
+| RF-003 | Permitir consultar pedidos | Alta |
+| RF-004 | Permitir alterar pedidos | Alta |
+| RF-005 | Permitir cancelar pedidos | Alta |
+| RF-006 | Encaminhar pedidos ao setor de produção | Alta |
+| RF-007 | Exibir pedidos por setor responsável | Alta |
+| RF-008 | Registrar a conclusão de itens produzidos | Alta |
+| RF-009 | Permitir conferir os itens das encomendas | Alta |
+| RF-010 | Registrar pendências de pedidos | Alta |
+| RF-011 | Liberar pedidos completos para entrega | Alta |
+| RF-012 | Registrar a confirmação de entrega | Alta |
+| RF-013 | Gerar etiquetas de identificação | Média |
+| RF-014 | Emitir comprovantes de entrega | Média |
+| RF-015 | Exibir o status das encomendas | Alta |
+| RF-016 | Gerenciar usuários e permissões | Média |
+
+### Requisitos não funcionais (RNF)
+
+**Quadro 3 — Requisitos não funcionais**
+
+| ID | Descrição | Prioridade |
+|---|---|---|
+| RNF-001 | Apresentar interface responsiva | Alta |
+| RNF-002 | Possuir navegação simples e intuitiva | Alta |
+| RNF-003 | Exigir autenticação para áreas internas | Alta |
+| RNF-004 | Proteger dados contra acessos não autorizados | Alta |
+| RNF-005 | Ser compatível com navegadores modernos | Média |
+| RNF-006 | Exibir mensagens claras de erro e confirmação | Média |
+| RNF-007 | Preservar a integridade dos registros de pedidos | Alta |
 
 ### Restrições
 
-O projeto está restrito pelos itens apresentados no quadro a seguir.
+**Quadro 4 — Restrições e limites iniciais**
 
-__Quadro 4__: restrições.
-|ID| Restrição                                             |
-|--|-------------------------------------------------------|
-|01| O projeto deverá ser entregue até o final do semestre |
-|02| Não pode ser desenvolvido um módulo de backend        |
+| ID | Restrição |
+|---|---|
+| RE-001 | Respeitar o prazo de entrega definido pela disciplina |
+| RE-002 | Considerar os recursos disponíveis à equipe |
+| RE-003 | Priorizar o processo de encomendas e entregas |
+| RE-004 | Adequar a solução à rotina operacional da padaria |
+| RE-005 | Tratar dados de clientes com os cuidados necessários de privacidade |
 
-__Fonte__: elaborado pelos autores.
+## 🖥️ Protótipo e telas previstas
 
+A etapa de prototipagem deverá representar a navegação do sistema e as funcionalidades dos principais usuários.
 
-> Enumere as restrições à sua solução. Lembre-se de que as restrições geralmente limitam a solução candidata.
- 
-> **Links Úteis**:
-> - [O que são Requisitos Funcionais e Requisitos Não Funcionais?](https://codificar.com.br/requisitos-funcionais-nao-funcionais/)
-> - [O que são requisitos funcionais e requisitos não funcionais?](https://analisederequisitos.com.br/requisitos-funcionais-e-requisitos-nao-funcionais-o-que-sao/)
+| Tela prevista | Finalidade |
+|---|---|
+| Login | Identificar o usuário |
+| Painel inicial | Apresentar visão geral das encomendas |
+| Cadastro de pedidos | Registrar novas solicitações |
+| Consulta de pedidos | Buscar, visualizar e atualizar encomendas |
+| Painel de produção | Organizar itens por setor e andamento |
+| Conferência e expedição | Verificar pedidos e liberar entregas |
+| Acompanhamento de entregas | Registrar a finalização das encomendas |
 
-## Prototipagem e Fluxo do Usuário
-> Apresentar o protótipo das telas da aplicação.
+**Protótipos:** adicionar posteriormente o link do Figma e as capturas de tela validadas pela equipe.
 
-> Apresentar o fluxo do usuário (_user flow_: navegação do usuário pelas telas da aplicação).
+## 🛠️ Metodologia de trabalho
 
-## Padrão Arquitetural
-> Detalhar o padrão arquitetural (arquitetura de _software_) do sistema desenvolvido. <br/>
+O projeto foi organizado em etapas:
 
-## Diagrama de Classes
-> Apresentar o diagrama de classes da aplicação.
+1. **Escolha do estabelecimento:** definição da Padaria Vitória como parceira da atividade;
+2. **Levantamento inicial:** contato com os responsáveis e identificação do processo a ser analisado;
+3. **Visita técnica:** observação dos setores, registros e práticas de trabalho;
+4. **Modelagem AS-IS:** representação BPMN do processo atual;
+5. **Análise e modelagem TO-BE:** identificação de oportunidades de melhoria e desenho do fluxo proposto;
+6. **Especificação da solução:** definição de usuários, funcionalidades e requisitos;
+7. **Prototipagem e desenvolvimento:** etapas previstas para construir e validar a aplicação.
 
-## Diagrama de Sequência
-> Apresentar o diagrama de sequência da aplicação.
+A metodologia ágil **Scrum** foi escolhida na proposta inicial para orientar o desenvolvimento iterativo e incremental, com entregas organizadas em ciclos de trabalho.
 
-## Banco de Dados
-> Justificar a escolha do banco de dados utilizado, com base nas necessidades do projeto e nos requisitos de armazenamento de dados. 
-> Apresentar o Diagrama de Entidades e Relacionamentos (DER) da aplicação.
-> A equipe também pode utilizar um banco de dados NoSQL, desde que devidamente justificado.
+## 🧰 Ferramentas e tecnologias
 
-## Padrão de Projeto
-> Especificar, os padrões de projeto (GoF) utilizados no sistema desenvolvido.
+| Ferramenta / tecnologia | Utilização | Situação |
+|---|---|---|
+| **Bizagi Modeler** | Modelagem dos processos BPMN | Utilizado nos diagramas |
+| **WhatsApp** | Comunicação e pedidos no processo atual | Observado na padaria |
+| **Microsoft Excel** | Registros administrativos existentes | Observado na padaria |
+| **Figma** | Criação dos protótipos de interface | Previsto / a confirmar |
+| **GitHub** | Organização e versionamento do projeto | Repositório do trabalho |
+| **Frontend, backend e banco de dados** | Implementação do sistema | Tecnologias ainda não confirmadas |
 
-# Metodologia
-Detalhar a metodologia empregada no desenvolvimento do projeto.
+> A equipe deverá atualizar esta tabela quando a stack de desenvolvimento estiver definida. Não há motivo para declarar linguagens, frameworks ou banco de dados que ainda não foram escolhidos.
 
-> Descrever a metodologia (do geral para o específico): como Design Thinking, Scrum, etc.
+## 📅 Etapas e andamento
 
-## Arquitetura da Aplicação
-> Informar a arquitetura da aplicação. <br/>
-> __OBS__: neste caso o padrão arquitetural __REST__ (Representational State Transfer). <br/>
-> Justificar a escolha da arquitetura de software e apresentar como ele atende aos requisitos levantados.
+O projeto está sendo desenvolvido em etapas, conforme o cronograma estabelecido para o Trabalho Interdisciplinar da PUC Minas.
 
-
-## Ferramentas
-> Informar as tecnologias empregadas.
-> Informar a _stack_ de desenvolvimento, com seu devido propósito.
-> Listar quais ferramentas foram empregadas no desenvolvimento do projeto, justificando a escolha de cada uma delas. 
-
-## Cronograma
-
-> Apresentar o cronograma de desenvolvimento do projeto.
-
-# Resultado
-> Apresentar o(s) resultado(s) encontrado(s). Empregar texto, figuras, tabelas, quadros, gráficos, resultados de cálculos ou de pesquisas, estatíticas, _prints_ das telas da aplicação, etc.
-
-## Validação
-
-> Quando necessário, validar o(s) resultado(s) encontrado(s).
-> Validação = qualidade dos resultados, análise de dados, análise estatística: figuras, tabelas, gráficos, imagens, resultados de cálculos ou pesquisas e texto. 
-
-## Discussão
-
-> Discutir (explicar, detalhar, comparar, etc) o(s) resultado(s) encontrado(s).
-> Discussão = interpretação, comparação. 
-
-# Conclusão e Trabalhos Futuros
-
-> Apresentar a conclusão e os trabalhos futuros (do específico para o geral);
-
-> 1. __Principais resultados__ (descobertas-chave e interpretação dos resultados principais). 
-
-> 2. __Contribuição__ (demonstrar a importância do trabalho desenvolvido, como o trabalho amplia as fronteiras da área de estudo, implicações dos resultados). 
-
-> 3. __Trabalhos futuros__. 
+| Etapa | Atividade | Data de entrega | Pontuação | Situação |
+|---|---|---|---|---|
+| 01 | Escolha do tema e estabelecimento | 08/09/2026 | — | ✅ Concluída |
+| 02 | Diagnóstico inicial da Padaria Vitória | 04/09/2026 | — | ✅ Realizado |
+| 03 | Identificação dos processos de negócio | 29/09/2026 | 10 pontos | ✅ Concluída |
+| 04 | Modelagem dos processos de negócio | 13/10/2026 | 20 pontos | 🔄 Em andamento |
+| 05 | Desenvolvimento da aplicação | 01/11/2026 | 30 pontos | ⏳ Pendente |
 
 
-> __OBS__: cada item com aproximadamente 5 ou 8 linhas.
- 
+## 🌱 Objetivos de Desenvolvimento Sustentável
 
-# Referências Bibliográficas
+O projeto pode contribuir principalmente para:
 
-> Incluir todas as referências bibliográficas (livros, artigos, _sites_, etc) utilizados no desenvolvimento do trabalho.
+| ODS | Relação com o projeto |
+|---|---|
+| **ODS 8 — Trabalho Decente e Crescimento Econômico** | Melhoria da organização das atividades e da eficiência operacional |
+| **ODS 9 — Indústria, Inovação e Infraestrutura** | Aplicação de tecnologia à modernização de processos |
+| **ODS 12 — Consumo e Produção Responsáveis** | Possibilidade de reduzir registros em papel e melhorar a organização das encomendas |
 
-> Consultar por artigos no site da biblioteca.
-
-> Empregar artigos de qualidade. __Exemplo__: artigos da ACM, do IEEE e da Sociedade Brasileira de Computação.
-
-> Empregar o padrão da ABNT.
-
-> **Links Úteis**:
-> - [Formato ABNT](https://www.normastecnicas.com/referencias/)
-> - [Referências Bibliográficas da ABNT](https://rockcontent.com/br/talent-blog/referencia-bibliografica-abnt/)
-> - [Sintaxe básica de gravação e formatação no GitHub](https://guides.github.com/features/mastering-markdown/)
-> - [Suporte Github](https://help.github.com/pt/github/writing-on-github/getting-started-with-writing-and-formatting-on-github)
-> - https://usp.br/sddarquivos/aulasmetodologia/abnt6023.pdf 
-> - https://usp.br/sddarquivos/arquivos/citacoes10520.pdf 
-> - https://tecnoblog.net/responde/referencia-site-abnt-artigos/ 
-> - https://tecnoblog.net/responde/como-referenciar-livros-em-abnt/ 
+Essas contribuições são **potenciais** e não representam impactos já mensurados.
 
 
-Assista aos vídeos do canal abaixo:
+---
 
-https://www.youtube.com/channel/UCc3JDWPbI4s0b-AeJ3WN03g/videos 
+<div align="center">
 
+**🥖 Pãogramação — Trabalho Interdisciplinar 2026**
 
+Pontifícia Universidade Católica de Minas Gerais — Campus Barreiro
 
-# ANEXO
+*Projeto acadêmico desenvolvido a partir da análise de processos da Padaria Vitória.*
 
-[Prof. Dr. Valtencir Zucolotto, USP](https://www.youtube.com/channel/UCc3JDWPbI4s0b-AeJ3WN03g/videos):
-
-> __OBS__: <br/>
-> É opcional.  <br/>
-> Textos, gráficos ou qualquer outro material que __não__ tenha sido produzido pelo(s) autor(es) e que tenha como finalidade conferir complementação ao conteúdo.  <br/>
-
-# APÊNDICE
-
-[Prof. Dr. Valtencir Zucolotto, USP](https://www.youtube.com/channel/UCc3JDWPbI4s0b-AeJ3WN03g/videos):
-
-> __OBS__: <br/>
-> É opcional. <br/>
-> Textos, gráficos ou qualquer outro material que tenha sido produzido pelo(s) autor(es) e que tenha como finalidade conferir complementação ao conteúdo.
-
+</div>
