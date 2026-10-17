@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produção - Padaria Vitória</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/producao.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item active"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title"><i class="ph ph-caret-left"></i> Produção</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">2</span>
+                        </button>
+                        
+                        <!-- Dropdown de Notificações -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>ALERTAS</span>
+                                <small id="notifTotalCount">2 no total</small>
+                            </div>
+                            <div class="dropdown-filters" id="notifFilters">
+                                <span class="filter-tag active" data-filter="all">Todos</span>
+                                <span class="filter-tag" data-filter="pix"><span class="dot warning"></span> PIX</span>
+                                <span class="filter-tag" data-filter="entrega"><span class="dot success"></span> Entrega</span>
+                            </div>
+                            <div class="dropdown-list" id="notifList">
+                                <!-- Os itens serão injetados aqui pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil de Usuário com Dropdown -->
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+
+                        <!-- O Pop-up do Perfil -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="avatar avatar-lg bg-red" id="dropAvatar">GE</div>
+                                <div>
+                                    <strong id="dropName">Gerência</strong>
+                                    <span class="text-muted" id="dropLogin">@gerencia</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-body">
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Função</span>
+                                    <strong id="dropRoleText">Gerencia</strong>
+                                </div>
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Login</span>
+                                    <strong id="dropLoginText">@gerencia</strong>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-footer">
+                                <button class="btn-logout" id="btnLogout">
+                                    <i class="ph ph-sign-out"></i> Sair do sistema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="page-header flex-between">
+                    <div>
+                        <h1 id="producaoTitle">Produção — Todos os setores</h1>
+                        <p>Pedidos liberados, agrupados por dia de entrega. Limite de produção: 1h antes da entrega.</p>
+                    </div>
+                    <div class="sector-filters">
+                        <button class="btn-filter active" data-filter="geral">Geral</button>
+                        <button class="btn-filter" data-filter="padaria">Padaria</button>
+                        <button class="btn-filter" data-filter="salgados">Salgados</button>
+                        <button class="btn-filter" data-filter="confeitaria">Confeitaria</button>
+                    </div>
+                </div>
+
+                <div class="kanban-wrapper">
+                    <div class="kanban-board">
+                        <div class="kanban-col" data-day="Seg">
+                            <div class="kanban-col-header">
+                                <strong>Seg</strong>
+                                <span class="col-count">0</span>
+                            </div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
+                        </div>
+
+                        <div class="kanban-col" data-day="Ter">
+                            <div class="kanban-col-header">
+                                <strong>Ter</strong>
+                                <span class="col-count">2</span>
+                            </div>
+                            <div class="kanban-cards-container">
+                                <div class="kanban-card" data-sector="salgados" data-ped="1043">
+                                    <div class="card-top">
+                                        <span class="card-id text-red">PED-1043</span>
+                                        <span class="badge-type bg-gray-light">Salgados</span>
+                                    </div>
+                                    <h2 class="card-time">05:00</h2>
+                                    <strong class="card-client">Empresa Diamante</strong>
+                                    <p class="card-items">24x Quiche de Queijo</p>
+                                    <div class="card-warning"><i class="ph ph-warning"></i> Atrasado p/ produção</div>
+                                    <button class="btn-kanban-action btn-orange"><i class="ph ph-chef-hat"></i> Em preparo</button>
+                                </div>
+
+                                <div class="kanban-card" data-sector="confeitaria" data-ped="1043">
+                                    <div class="card-top">
+                                        <span class="card-id text-red">PED-1043</span>
+                                        <span class="badge-type bg-gray-light">Confeitaria</span>
+                                    </div>
+                                    <h2 class="card-time">05:00</h2>
+                                    <strong class="card-client">Empresa Diamante</strong>
+                                    <p class="card-items">4x Bolo de Chocolate</p>
+                                    <div class="card-warning"><i class="ph ph-warning"></i> Atrasado p/ produção</div>
+                                    <button class="btn-kanban-action btn-orange"><i class="ph ph-chef-hat"></i> Em preparo</button>
+                                </div>
+                            </div>
+                            <div class="kanban-empty is-hidden">Sem pedidos</div>
+                        </div>
+
+                        <div class="kanban-col" data-day="Qua">
+                            <div class="kanban-col-header">
+                                <strong>Qua</strong>
+                                <span class="col-count">1</span>
+                            </div>
+                            <div class="kanban-cards-container">
+                                <div class="kanban-card" data-sector="padaria" data-ped="1045">
+                                    <div class="card-top">
+                                        <span class="card-id text-red">PED-1045</span>
+                                        <span class="badge-type bg-gray-light">Padaria</span>
+                                    </div>
+                                    <h2 class="card-time">06:30</h2>
+                                    <strong class="card-client">Escola Proativa</strong>
+                                    <p class="card-items">20x Pão Francês</p>
+                                    <div class="card-warning"><i class="ph ph-warning"></i> Atrasado p/ produção</div>
+                                    <button class="btn-kanban-action btn-orange"><i class="ph ph-chef-hat"></i> Em preparo</button>
+                                </div>
+                            </div>
+                            <div class="kanban-empty is-hidden">Sem pedidos</div>
+                        </div>
+
+                        <div class="kanban-col" data-day="Qui">
+                            <div class="kanban-col-header">
+                                <strong>Qui</strong>
+                                <span class="col-count">0</span>
+                            </div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
+                        </div>
+
+                        <div class="kanban-col" data-day="Sex">
+                            <div class="kanban-col-header">
+                                <strong>Sex</strong>
+                                <span class="col-count">0</span>
+                            </div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
+                        </div>
+
+                        <div class="kanban-col" data-day="Sáb">
+                            <div class="kanban-col-header">
+                                <strong>Sáb</strong>
+                                <span class="col-count">0</span>
+                            </div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="status-list-container">
+                    <div class="status-list-header">
+                        <i class="ph ph-chef-hat text-red"></i>
+                        <strong>Status dos setores por pedido</strong>
+                    </div>
+                    <div class="status-list-body" id="statusListBody">
+                        <div class="status-row" data-ped="1042">
+                            <div class="status-info"><strong>PED-1042</strong> · Escola Proativa</div>
+                            <div class="status-badges">
+                                <span class="badge-sector pendente" data-sector="padaria">Padaria: pendente</span>
+                                <span class="badge-sector pendente" data-sector="salgados">Salgados: pendente</span>
+                            </div>
+                        </div>
+                        <div class="status-row" data-ped="1043">
+                            <div class="status-info"><strong>PED-1043</strong> · Empresa Diamante</div>
+                            <div class="status-badges">
+                                <span class="badge-sector pendente" data-sector="salgados">Salgados: pendente</span>
+                                <span class="badge-sector pendente" data-sector="confeitaria">Confeitaria: pendente</span>
+                            </div>
+                        </div>
+                        <div class="status-row" data-ped="1045">
+                            <div class="status-info"><strong>PED-1045</strong> · Escola Proativa</div>
+                            <div class="status-badges">
+                                <span class="badge-sector pendente" data-sector="padaria">Padaria: pendente</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/controllers/producao.controller.js"></script>
+</body>
+
+</html>

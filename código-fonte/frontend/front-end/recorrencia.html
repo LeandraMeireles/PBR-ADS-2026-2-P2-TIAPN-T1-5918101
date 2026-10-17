@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recorrência - Padaria Vitória</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/recorrencia.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item active"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title"><i class="ph ph-caret-left"></i> Recorrência</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">2</span>
+                        </button>
+                        
+                        <!-- Dropdown de Notificações -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>ALERTAS</span>
+                                <small id="notifTotalCount">2 no total</small>
+                            </div>
+                            <div class="dropdown-filters" id="notifFilters">
+                                <span class="filter-tag active" data-filter="all">Todos</span>
+                                <span class="filter-tag" data-filter="pix"><span class="dot warning"></span> PIX</span>
+                                <span class="filter-tag" data-filter="entrega"><span class="dot success"></span> Entrega</span>
+                            </div>
+                            <div class="dropdown-list" id="notifList">
+                                <!-- Os itens serão injetados aqui pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil de Usuário com Dropdown -->
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+
+                        <!-- O Pop-up do Perfil -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="avatar avatar-lg bg-red" id="dropAvatar">GE</div>
+                                <div>
+                                    <strong id="dropName">Gerência</strong>
+                                    <span class="text-muted" id="dropLogin">@gerencia</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-body">
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Função</span>
+                                    <strong id="dropRoleText">Gerencia</strong>
+                                </div>
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Login</span>
+                                    <strong id="dropLoginText">@gerencia</strong>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-footer">
+                                <button class="btn-logout" id="btnLogout">
+                                    <i class="ph ph-sign-out"></i> Sair do sistema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="page-header flex-between">
+                    <div>
+                        <h1>Recorrência (Empresas &amp; Escolas)</h1>
+                        <p>Gerencie pedidos recorrentes: adicionar, alterar, pausar ou cancelar.</p>
+                    </div>
+                    <button class="btn-primary" id="btnNewRecorrencia"><i class="ph ph-plus"></i> Nova recorrência</button>
+                </div>
+
+                <div class="search-container">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchRecorrencia" placeholder="Buscar empresa ou pedido...">
+                </div>
+
+                <div class="recorrencia-list">
+                    <div class="recorrencia-item" data-id="1042" data-cliente="Escola Proativa">
+                        <div class="item-icon bg-red-light"><i class="ph ph-buildings text-red"></i></div>
+                        <div class="item-details">
+                            <div class="item-title">
+                                <strong>Escola Proativa</strong>
+                                <span class="badge-type type-escola">escola</span>
+                            </div>
+                            <p class="item-meta">PED-1042 · Entrega 13/10/2026 às 06:30 · R$ 135,00</p>
+                            <div class="item-products">
+                                <span class="tag-product">10x Pão Francês</span>
+                                <span class="tag-product">80x Pão de Queijo</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-outline btn-edit"><i class="ph ph-pencil-simple"></i> Editar</button>
+                            <button class="btn-outline btn-skip"><i class="ph ph-calendar-x"></i> Pular hoje</button>
+                            <button class="btn-outline btn-pause"><i class="ph ph-pause"></i> Pausar</button>
+                            <button class="btn-outline btn-cancel text-red"><i class="ph ph-prohibit"></i> Cancelar def.</button>
+                        </div>
+                    </div>
+
+                    <div class="recorrencia-item inactive" data-id="1046" data-cliente="Escola Proativa">
+                        <div class="item-icon bg-gray-light"><i class="ph ph-buildings text-gray"></i></div>
+                        <div class="item-details">
+                            <div class="item-title">
+                                <strong>Escola Proativa</strong>
+                                <span class="badge-type type-escola">escola</span>
+                                <span class="badge-status status-red">Cancelado</span>
+                            </div>
+                            <p class="item-meta">PED-1046 · Entrega 13/10/2026 às 06:30 · R$ 135,00</p>
+                            <div class="item-products">
+                                <span class="tag-product">10x Pão Francês</span>
+                                <span class="tag-product">80x Pão de Queijo</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="btn-outline btn-reactivate text-green"><i class="ph ph-arrows-clockwise"></i> Reativar recorrência</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content modal-sm">
+            <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header-icon">
+                <div class="modal-icon" id="confirmIcon"></div>
+                <h3 class="modal-title" id="confirmTitle">Título</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" id="confirmDesc">Descrição da ação.</p>
+            </div>
+            <div class="modal-footer flex-end">
+                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
+                <button class="btn-confirm" id="btnConfirmAction">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content modal-md">
+            <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h3><i class="ph ph-cube"></i> Editar recorrência</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="editClientName">Empresa / Escola</label>
+                        <input type="text" id="editClientName" value="Escola Proativa" readonly>
+                    </div>
+                    <div class="form-group half">
+                        <label for="editClientType">Tipo</label>
+                        <select id="editClientType" disabled>
+                            <option value="escola">Escola</option>
+                            <option value="empresa">Empresa</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="editDeliveryDate">Data de entrega</label>
+                        <input type="date" id="editDeliveryDate" value="2026-10-13">
+                    </div>
+                    <div class="form-group half">
+                        <label for="editDeliveryTime">Horário</label>
+                        <input type="time" id="editDeliveryTime" value="06:30">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Itens do pedido</label>
+                    <div class="product-tags-select">
+                        <span class="tag-select active">+ Pão Francês</span>
+                        <span class="tag-select">+ Croissant Manteiga</span>
+                        <span class="tag-select active">+ Pão de Queijo</span>
+                    </div>
+                    <div class="selected-products-list">
+                        <div class="selected-item">
+                            <span>Pão Francês</span>
+                            <div class="qty-control">
+                                <input type="number" value="10" min="1"><span>kg</span>
+                                <button type="button" class="btn-remove" aria-label="Remover item"><i class="ph ph-x"></i></button>
+                            </div>
+                        </div>
+                        <div class="selected-item">
+                            <span>Pão de Queijo</span>
+                            <div class="qty-control">
+                                <input type="number" value="80" min="1"><span>un</span>
+                                <button type="button" class="btn-remove" aria-label="Remover item"><i class="ph ph-x"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer flex-between">
+                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
+                <button class="btn-primary" id="btnSaveRecorrencia">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/controllers/recorrencia.controller.js"></script>
+</body>
+
+</html>

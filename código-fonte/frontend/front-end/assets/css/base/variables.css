@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #A32323;
+    --primary-dark: #8A1C1C;
+    --primary-light: #FDE8E8;
+    --primary-muted: #E29E9E;
+
+    --bg-body: #F8F9FA;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --text-light: #A0AEC0;
+
+    --warning: #D69E2E;
+    --warning-bg: #FEFCBF;
+    --success: #38A169;
+    --success-dark: #2F855A;
+    --success-bg: #C6F6D5;
+    --danger: #C53030;
+    --danger-bg: #FED7D7;
+    --info: #3182CE;
+    --info-bg: #EBF8FF;
+    --orange: #DD6B20;
+    --orange-dark: #C05621;
+    --orange-bg: #FEEBC8;
+    --purple: #805AD5;
+    --purple-bg: #FAF5FF;
+    --teal: #319795;
+    --teal-bg: #E6FFFA;
+
+    --border-color: #E2E8F0;
+    --border-hover: #CBD5E0;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --sidebar-width: 260px;
+    --sidebar-collapsed: 80px;
+
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+    --transition-fast: 0.2s ease;
+}

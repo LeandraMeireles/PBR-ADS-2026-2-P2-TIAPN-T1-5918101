@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro - Padaria Vitória</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/financeiro.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item active"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title"><i class="ph ph-caret-left"></i> Financeiro</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">2</span>
+                        </button>
+                        
+                        <!-- Dropdown de Notificações -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>ALERTAS</span>
+                                <small id="notifTotalCount">2 no total</small>
+                            </div>
+                            <div class="dropdown-filters" id="notifFilters">
+                                <span class="filter-tag active" data-filter="all">Todos</span>
+                                <span class="filter-tag" data-filter="pix"><span class="dot warning"></span> PIX</span>
+                                <span class="filter-tag" data-filter="entrega"><span class="dot success"></span> Entrega</span>
+                            </div>
+                            <div class="dropdown-list" id="notifList">
+                                <!-- Os itens serão injetados aqui pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil de Usuário com Dropdown -->
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+
+                        <!-- O Pop-up do Perfil -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="avatar avatar-lg bg-red" id="dropAvatar">GE</div>
+                                <div>
+                                    <strong id="dropName">Gerência</strong>
+                                    <span class="text-muted" id="dropLogin">@gerencia</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-body">
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Função</span>
+                                    <strong id="dropRoleText">Gerencia</strong>
+                                </div>
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Login</span>
+                                    <strong id="dropLoginText">@gerencia</strong>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-footer">
+                                <button class="btn-logout" id="btnLogout">
+                                    <i class="ph ph-sign-out"></i> Sair do sistema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="financeiro-section">
+                    <div class="section-header inline-header">
+                        <h2>Aprovações PIX</h2>
+                        <span class="badge-status status-yellow" id="pixPendingCount">1 pendentes</span>
+                    </div>
+
+                    <div class="empty-state-box is-hidden" id="pixEmptyState">
+                        Nenhuma aprovação pendente. 🎉
+                    </div>
+
+                    <div class="pix-approval-card" id="pixCard1044">
+                        <div class="pix-card-header flex-between">
+                            <div>
+                                <strong class="text-red pix-order-code">PED-1044</strong>
+                                <h3 class="pix-client-name">Maria Silva (Avulso)</h3>
+                                <span class="pix-meta-text">Pedido recorrente? Não</span>
+                            </div>
+                            <div class="pix-amount-box">
+                                <span class="pix-meta-text">Sinal 50% (PIX)</span>
+                                <strong class="text-warning pix-amount-value">R$ 29,30</strong>
+                                <span class="pix-delivery-time"><i class="ph ph-clock"></i> Entrega 08:00</span>
+                            </div>
+                        </div>
+
+                        <div class="pix-card-body">
+                            <div class="pix-details-box">
+                                <h4>Detalhes do pedido</h4>
+                                <p>Valor total: <strong>R$ 58,60</strong></p>
+                                <p>Sinal recebido: <strong>R$ 29,30</strong></p>
+                                <p>Saldo na retirada: <strong>R$ 29,30</strong></p>
+                                <ul>
+                                    <li>6x Croissant Manteiga</li>
+                                    <li>4x Sonho de Creme</li>
+                                </ul>
+                            </div>
+                            <div class="pix-receipt-box">
+                                <div class="receipt-header"><i class="ph ph-image"></i> Comprovante PIX</div>
+                                <div class="receipt-image-placeholder">
+                                    <i class="ph ph-image"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pix-card-actions">
+                            <button class="btn-green btn-approve" data-target="pixCard1044"><i class="ph ph-check"></i> Aprovar</button>
+                            <button class="btn-primary btn-reject" data-target="pixCard1044"><i class="ph ph-x"></i> Rejeitar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="financeiro-section">
+                    <div class="section-header">
+                        <h2>Exportação de Planilhas</h2>
+                        <p>Selecione uma ou mais empresas para exportar, ou escolha "Todas" para o consolidado da última competência.</p>
+                    </div>
+
+                    <div class="export-container">
+                        <div class="search-container full-width">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="searchCompany" placeholder="Buscar empresa (mín. 3 caracteres)...">
+                        </div>
+
+                        <div class="export-list" id="exportList">
+                            <label class="export-item">
+                                <input type="checkbox" class="export-checkbox" value="todas">
+                                <i class="ph ph-stack text-red"></i>
+                                <div class="export-item-info">
+                                    <strong>Todas as empresas</strong>
+                                    <small>Consolidado da última competência (setembro de 2026)</small>
+                                </div>
+                            </label>
+
+                            <label class="export-item company-row">
+                                <input type="checkbox" class="export-checkbox" value="diamante">
+                                <i class="ph ph-buildings text-muted"></i>
+                                <div class="export-item-info">
+                                    <strong class="company-name">Empresa Diamante</strong>
+                                </div>
+                            </label>
+
+                            <label class="export-item company-row">
+                                <input type="checkbox" class="export-checkbox" value="proativa">
+                                <i class="ph ph-buildings text-muted"></i>
+                                <div class="export-item-info">
+                                    <strong class="company-name">Escola Proativa</strong>
+                                </div>
+                            </label>
+                        </div>
+
+                        <div class="export-footer flex-between">
+                            <span class="text-muted"><span id="selectedCount">0</span> empresa(s) selecionada(s)</span>
+                            <div class="export-actions">
+                                <button class="btn-green" id="btnPreviewExport"><i class="ph ph-list-numbers"></i> Visualizar</button>
+                                <button class="btn-outline" id="btnExportCsv"><i class="ph ph-file-csv"></i> Exportar CSV</button>
+                            </div>
+                        </div>
+                        <p class="export-hint">
+                            A visualização mostra os dados antes do download. O arquivo final é em CSV (abre no Excel) com empresa, data, produto, quantidade, unidade, preço unitário e total.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalPreviewExport">
+        <div class="modal-content modal-md">
+            <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ph ph-table text-red"></i> Pré-visualização de Faturamento</h3>
+            </div>
+            <div class="preview-table-wrapper">
+                <table class="preview-table">
+                    <thead>
+                        <tr>
+                            <th>Empresa</th>
+                            <th>Data</th>
+                            <th>Produto</th>
+                            <th>Qtd.</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="previewTableBody"></tbody>
+                </table>
+            </div>
+            <div class="modal-footer flex-end">
+                <button class="btn-secondary btn-modal-cancel">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/controllers/financeiro.controller.js"></script>
+</body>
+
+</html>
