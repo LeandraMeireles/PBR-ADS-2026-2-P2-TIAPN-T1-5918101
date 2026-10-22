@@ -39,13 +39,13 @@ Para consumir o backend de verdade, ligar a flag `USE_LIVE_API`. Recomenda-se te
 
 Senha = nome do usuário + `123`.
 
-| Usuário | Senha | Perfil | Setor |
-|---|---|---|---|
-| `gerencia` | `gerencia123` | Gerência (acesso total) | geral |
-| `padeiro` | `padeiro123` | Produção | padaria |
-| `salgadeira` | `salgadeira123` | Produção | salgados |
-| `confeiteira` | `confeiteira123` | Produção | confeitaria |
-| `balconista` | `balconista123` | Balcão | geral |
+| Usuário       | Senha          | Perfil | Setor |
+|       ---     |       ---      |---|---|
+| `gerencia`    |`gerencia123`   | Gerência (acesso total) | geral |
+| `padeiro`     |`padeiro123`    | Produção | padaria |
+| `salgadeira`  |`salgadeira123` | Produção | salgados |
+| `confeiteira` |`confeiteira123`| Produção | confeitaria |
+| `balconista`  |`balconista123` | Balcão | geral |
 
 ### `POST /auth/login`
 
