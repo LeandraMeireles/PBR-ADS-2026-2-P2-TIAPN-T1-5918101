@@ -1,7 +1,8 @@
 export const STORAGE_KEYS = Object.freeze({
     NOTIFICATIONS: 'pv_notifications',
     SIDEBAR_COLLAPSED: 'sidebarCollapsed',
-    USER_SESSION: 'userLogado'
+    USER_SESSION: 'userLogado',
+    DARK_MODE: 'padariaDarkMode'
 });
 
 export const API_CONFIG = Object.freeze({

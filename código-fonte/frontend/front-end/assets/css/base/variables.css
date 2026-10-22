@@ -44,3 +44,14 @@
     --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
     --transition-fast: 0.2s ease;
 }
+
+html.dark-mode,
+body.dark-mode {
+    color-scheme: dark;
+    --bg-body: #0A0A0A;
+    --bg-surface: #141414;
+    --bg-subtle: #1E293B;
+    --text-main: #FFFFFF;
+    --text-muted: #A0AEC0;
+    --border-color: #2D3748;
+}

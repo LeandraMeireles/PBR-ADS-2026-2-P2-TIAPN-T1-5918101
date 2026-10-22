@@ -4,12 +4,36 @@ import { createElement } from '../core/dom.js';
 export function initNotificationComponent() {
     const bellBtn = document.getElementById('notificationBell');
     const notifDropdown = document.getElementById('notificationDropdown');
+
+    if (!bellBtn || !notifDropdown) return;
+
+    if (!document.getElementById('notifList')) {
+        notifDropdown.replaceChildren(
+            createElement('div', { className: 'dropdown-header' }, [
+                createElement('span', { text: 'ALERTAS' }),
+                createElement('small', { attrs: { id: 'notifTotalCount' }, text: '0 no total' })
+            ]),
+            createElement('div', { className: 'dropdown-filters', attrs: { id: 'notifFilters' } }, [
+                createElement('span', { className: 'filter-tag active', dataset: { filter: 'all' }, text: 'Todos' }),
+                createElement('span', { className: 'filter-tag', dataset: { filter: 'pix' } }, [
+                    createElement('span', { className: 'dot warning' }),
+                    ' PIX'
+                ]),
+                createElement('span', { className: 'filter-tag', dataset: { filter: 'entrega' } }, [
+                    createElement('span', { className: 'dot success' }),
+                    ' Entrega'
+                ])
+            ]),
+            createElement('div', { className: 'dropdown-list', attrs: { id: 'notifList' } })
+        );
+    }
+
     const notifList = document.getElementById('notifList');
     const globalBadge = document.getElementById('globalNavBadge');
     const notifTotalCount = document.getElementById('notifTotalCount');
     const filtersContainer = document.getElementById('notifFilters');
 
-    if (!bellBtn || !notifDropdown || !notifList) return;
+    if (!notifList) return;
 
     let currentFilter = 'all';
 

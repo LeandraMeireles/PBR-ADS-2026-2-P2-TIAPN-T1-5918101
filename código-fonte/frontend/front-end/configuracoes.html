@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Padaria Vitória</title>
+    <script>
+        (function () {
+            if (localStorage.getItem('padariaDarkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <style>html.dark-mode,html.dark-mode body{background-color:#0A0A0A;color:#FFFFFF;color-scheme:dark}</style>
+    
+    <!-- CSS GLOBAL: Base, Layout e Componentes -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    
+    <!-- CSS Específico desta página -->
+    <link rel="stylesheet" href="assets/css/pages/configuracoes.css">
+    
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral"><i class="ph ph-list"></i></button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="#" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="relatorios.html" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <!-- Aba ativa no menu lateral -->
+                <a href="configuracoes.html" class="menu-item active"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title"><i class="ph ph-caret-left"></i> Configurações</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-container small-search" style="margin: 0;">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Busca rápida...">
+                    </div>
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">1</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown"></div>
+                    </div>
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="page-header" style="margin-bottom: 1.5rem;">
+                    <h1><i class="ph ph-gear text-red"></i> Configurações</h1>
+                </div>
+
+                <!-- Navegação das Abas -->
+                <div class="settings-tabs">
+                    <button class="tab-btn active" data-tab="usuarios" id="tabUsuarios"><i class="ph ph-users"></i> Usuários</button>
+                    <button class="tab-btn" data-tab="notificacoes" id="tabNotificacoes"><i class="ph ph-bell"></i> Notificações</button>
+                    <button class="tab-btn" data-tab="aparencia"><i class="ph ph-palette"></i> Aparência</button>
+                    <button class="tab-btn" data-tab="preferencias"><i class="ph ph-sliders-horizontal"></i> Preferências</button>
+                </div>
+
+                <!-- ABA 1: Usuários -->
+                <div class="settings-content active" id="content-usuarios">
+                    <div class="settings-grid">
+                        <div class="settings-card">
+                            <div class="card-header-icon">
+                                <i class="ph ph-user-plus text-red"></i>
+                                <h3>Cadastrar novo usuário</h3>
+                            </div>
+                            <form class="settings-form">
+                                <div class="form-row">
+                                    <div class="form-group half"><label>Nome</label><input type="text"></div>
+                                    <div class="form-group half"><label>Login</label><input type="text"></div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group half"><label>Senha</label><input type="password" value="123"></div>
+                                    <div class="form-group half">
+                                        <label>Função</label>
+                                        <select><option>Produção</option><option>Balcão</option><option>Gerência</option></select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Setor</label>
+                                    <select><option>Padaria</option><option>Salgados</option><option>Confeitaria</option><option>Geral</option></select>
+                                </div>
+                                <button type="button" class="btn-primary btn-block">Cadastrar usuário</button>
+                            </form>
+                        </div>
+                        <div class="settings-card">
+                            <h3>Usuários do sistema</h3>
+                            <div class="user-list">
+                                <div class="user-list-item">
+                                    <div class="avatar bg-red">GE</div>
+                                    <div class="user-list-info">
+                                        <strong>Gerência <span class="text-red tag-voce" style="float:right; font-size:0.75rem;">Você</span></strong>
+                                        <span>@gerencia · gerencia</span>
+                                    </div>
+                                </div>
+                                <div class="user-list-item">
+                                    <div class="avatar bg-red">PA</div>
+                                    <div class="user-list-info">
+                                        <strong>Padeiro</strong>
+                                        <span>@padeiro · producao (Padaria)</span>
+                                    </div>
+                                </div>
+                                <div class="user-list-item">
+                                    <div class="avatar bg-red">SA</div>
+                                    <div class="user-list-info">
+                                        <strong>Salgadeira</strong>
+                                        <span>@salgadeira · producao (Salgados)</span>
+                                    </div>
+                                </div>
+                                <div class="user-list-item">
+                                    <div class="avatar bg-red">CO</div>
+                                    <div class="user-list-info">
+                                        <strong>Confeiteira</strong>
+                                        <span>@confeiteira · producao (Confeitaria)</span>
+                                    </div>
+                                </div>
+                                <div class="user-list-item">
+                                    <div class="avatar bg-red">BA</div>
+                                    <div class="user-list-info">
+                                        <strong>Balcão</strong>
+                                        <span>@balcao · balcao</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 2: Notificações Globais -->
+                <div class="settings-content" id="content-notificacoes">
+                    <div class="settings-card" style="max-width: 800px;">
+                        <div class="card-header-icon">
+                            <i class="ph ph-bell-ringing text-red"></i>
+                            <h3>Regras de Notificação por Função</h3>
+                        </div>
+                        <p class="text-muted" style="margin-bottom: 1.5rem;">Defina quais tipos de alerta cada função recebe. Isso padroniza a visualização do sistema para cada tipo de usuário.</p>
+                        
+                        <div class="sub-tabs">
+                            <button class="sub-tab-btn active">Gerência</button>
+                            <button class="sub-tab-btn">Produção</button>
+                            <button class="sub-tab-btn">Balcão</button>
+                        </div>
+
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong><span class="dot warning"></span> PIX</strong>
+                                    <span>Comprovantes PIX aguardando aprovação</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong><span class="dot blue"></span> Produção</strong>
+                                    <span>Pedidos na fila e próximos do limite</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong><span class="dot success"></span> Entrega</strong>
+                                    <span>Pedidos prontos para entrega no balcão</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong><span class="dot danger"></span> Atrasos</strong>
+                                    <span>Pedidos atrasados para a produção</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong><span class="dot purple"></span> Sistema</strong>
+                                    <span>Recorrências pausadas, canceladas e novos pedidos</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                        </div>
+                        <p class="text-success" style="margin-top: 1rem; font-size: 0.85rem;"><i class="ph ph-check"></i> Regras salvas automaticamente e aplicadas a todos os usuários da função.</p>
+                    </div>
+                </div>
+
+                <!-- ABA 3: Aparência -->
+                <div class="settings-content" id="content-aparencia">
+                    <div class="settings-card" style="max-width: 600px;">
+                        <h3 style="margin-bottom: 1.5rem;">Aparência</h3>
+                        <div class="toggle-item" style="border: none; padding: 0;">
+                            <div class="toggle-info">
+                                <strong>Modo escuro</strong>
+                                <span>Reduz o cansaço visual em ambientes fechados.</span>
+                            </div>
+                            <label class="switch"><input type="checkbox" id="darkModeToggle"><span class="slider round"></span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 4: Preferências -->
+                <div class="settings-content" id="content-preferencias">
+                    <div class="settings-card" style="max-width: 600px;">
+                        <h3 style="margin-bottom: 1.5rem;">Preferências de notificação pessoal</h3>
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong>Alertas de produção</strong>
+                                    <span>Receber alertas quando pedidos entrarem na sua fila.</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong>Alertas de entrega</strong>
+                                    <span>Avisar sobre pedidos próximos do horário limite.</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <div class="toggle-info">
+                                    <strong>Alertas de PIX</strong>
+                                    <span>Avisar sobre novos comprovantes para aprovação.</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" checked><span class="slider round"></span></label>
+                            </div>
+                        </div>
+                        <p class="text-success" style="margin-top: 1rem; font-size: 0.85rem;"><i class="ph ph-check"></i> Preferências salvas automaticamente.</p>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Controller Específico de Configurações -->
+    <script type="module" src="assets/js/controllers/configuracoes.controller.js"></script>
+</body>
+</html>

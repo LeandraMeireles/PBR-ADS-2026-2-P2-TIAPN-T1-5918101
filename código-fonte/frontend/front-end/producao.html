@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Produção - Padaria Vitória</title>
+    <script>
+        (function () {
+            if (localStorage.getItem('padariaDarkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <style>html.dark-mode,html.dark-mode body{background-color:#0A0A0A;color:#FFFFFF;color-scheme:dark}</style>
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="assets/css/pages/producao.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -25,10 +36,10 @@
                 <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
                 <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
                 <a href="#" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
-                <a href="#" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+                <a href="relatorios.html" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
             </nav>
             <div class="sidebar-footer">
-                <a href="#" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+                <a href="configuracoes.html" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
             </div>
         </aside>
 

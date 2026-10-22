@@ -22,7 +22,8 @@ class AppStore {
         this.listeners = new Set();
         this.state = {
             notifications: this.loadNotifications(),
-            sidebarCollapsed: localStorage.getItem(STORAGE_KEYS.SIDEBAR_COLLAPSED) === 'true'
+            sidebarCollapsed: localStorage.getItem(STORAGE_KEYS.SIDEBAR_COLLAPSED) === 'true',
+            darkMode: localStorage.getItem(STORAGE_KEYS.DARK_MODE) === 'true'
         };
     }
 
@@ -67,6 +68,12 @@ class AppStore {
     setSidebarCollapsed(collapsed) {
         this.state.sidebarCollapsed = Boolean(collapsed);
         localStorage.setItem(STORAGE_KEYS.SIDEBAR_COLLAPSED, String(this.state.sidebarCollapsed));
+        this.notify();
+    }
+
+    setDarkMode(enabled) {
+        this.state.darkMode = Boolean(enabled);
+        localStorage.setItem(STORAGE_KEYS.DARK_MODE, String(this.state.darkMode));
         this.notify();
     }
 

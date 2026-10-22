@@ -1,8 +1,41 @@
 import { AuthService } from '../services/auth.service.js';
+import { createElement } from '../core/dom.js';
 
 export function initProfileComponent() {
     const profileBtn = document.getElementById('userProfileBtn');
     const profileDropdown = document.getElementById('profileDropdown');
+
+    if (profileDropdown && !document.getElementById('btnLogout')) {
+        profileDropdown.replaceChildren(
+            createElement('div', { className: 'profile-dropdown-header' }, [
+                createElement('div', { className: 'avatar avatar-lg bg-red', attrs: { id: 'dropAvatar' } }),
+                createElement('div', {}, [
+                    createElement('strong', { attrs: { id: 'dropName' } }),
+                    createElement('span', { className: 'text-muted', attrs: { id: 'dropLogin' } })
+                ])
+            ]),
+            createElement('div', { className: 'profile-dropdown-body' }, [
+                createElement('div', { className: 'profile-info-row' }, [
+                    createElement('span', { className: 'text-muted', text: 'Função' }),
+                    createElement('strong', { attrs: { id: 'dropRoleText' } })
+                ]),
+                createElement('div', { className: 'profile-info-row' }, [
+                    createElement('span', { className: 'text-muted', text: 'Login' }),
+                    createElement('strong', { attrs: { id: 'dropLoginText' } })
+                ])
+            ]),
+            createElement('div', { className: 'profile-dropdown-footer' }, [
+                createElement('button', {
+                    className: 'btn-logout',
+                    attrs: { id: 'btnLogout', type: 'button' }
+                }, [
+                    createElement('i', { className: 'ph ph-sign-out' }),
+                    ' Sair do sistema'
+                ])
+            ])
+        );
+    }
+
     const logoutBtn = document.getElementById('btnLogout');
 
     const user = AuthService.getCurrentUser();
