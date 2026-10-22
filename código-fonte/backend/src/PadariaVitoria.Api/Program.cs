@@ -2,8 +2,10 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using PadariaVitoria.Api.Configuration;
+using PadariaVitoria.Api.Repositories.Recorrencias;
 using PadariaVitoria.Api.Repositories.Usuarios;
 using PadariaVitoria.Api.Services.Auth;
+using PadariaVitoria.Api.Services.Recorrencias;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,6 +19,9 @@ var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<Jw
 builder.Services.AddSingleton<IUsuarioRepository, UsuarioRepositoryInMemory>();
 builder.Services.AddSingleton<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+
+builder.Services.AddSingleton<IRecorrenciaRepository, RecorrenciaRepositoryInMemory>();
+builder.Services.AddScoped<IRecorrenciaService, RecorrenciaService>();
 
 builder.Services.AddControllers(options =>
 {
