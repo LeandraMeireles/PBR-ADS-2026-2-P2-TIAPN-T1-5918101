@@ -2,10 +2,12 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using PadariaVitoria.Api.Configuration;
+using PadariaVitoria.Api.Repositories.Balcao;
 using PadariaVitoria.Api.Repositories.Producao;
 using PadariaVitoria.Api.Repositories.Recorrencias;
 using PadariaVitoria.Api.Repositories.Usuarios;
 using PadariaVitoria.Api.Services.Auth;
+using PadariaVitoria.Api.Services.Balcao;
 using PadariaVitoria.Api.Services.Producao;
 using PadariaVitoria.Api.Services.Recorrencias;
 using Scalar.AspNetCore;
@@ -27,6 +29,9 @@ builder.Services.AddScoped<IRecorrenciaService, RecorrenciaService>();
 
 builder.Services.AddSingleton<IProducaoRepository, ProducaoRepositoryInMemory>();
 builder.Services.AddScoped<IProducaoService, ProducaoService>();
+
+builder.Services.AddSingleton<IBalcaoRepository, BalcaoRepositoryInMemory>();
+builder.Services.AddScoped<IBalcaoService, BalcaoService>();
 
 builder.Services.AddControllers(options =>
 {
