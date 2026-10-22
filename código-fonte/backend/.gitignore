@@ -1,0 +1,11 @@
+# Artefatos de build .NET
+bin/
+obj/
+
+# Arquivos de usuário / IDE
+*.user
+.vs/
+
+# Segredos locais (não versionar)
+appsettings.*.local.json
+secrets.json
