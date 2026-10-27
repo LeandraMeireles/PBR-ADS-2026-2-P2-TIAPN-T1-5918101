@@ -2,7 +2,8 @@ export const STORAGE_KEYS = Object.freeze({
     NOTIFICATIONS: 'pv_notifications',
     SIDEBAR_COLLAPSED: 'sidebarCollapsed',
     USER_SESSION: 'userLogado',
-    DARK_MODE: 'padariaDarkMode'
+    DARK_MODE: 'padariaDarkMode',
+    PRODUCTS: 'pv_products'
 });
 
 export const API_CONFIG = Object.freeze({
@@ -17,5 +18,6 @@ export const ENDPOINTS = Object.freeze({
     PRODUCAO_PEDIDOS: '/producao/pedidos',
     BALCAO_PEDIDOS: '/balcao/pedidos',
     FINANCEIRO_PIX: '/financeiro/pix',
-    FINANCEIRO_EXPORT: '/financeiro/faturamento/exportar'
+    FINANCEIRO_EXPORT: '/financeiro/faturamento/exportar',
+    PRODUTOS: '/produtos'
 });

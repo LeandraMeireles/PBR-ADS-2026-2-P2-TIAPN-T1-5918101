@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Balcão - Padaria Vitória</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo-padaria-vitoria.jpeg">
     <script>
         (function () {
             if (localStorage.getItem('padariaDarkMode') === 'true') {
@@ -25,6 +26,13 @@
     <div class="app-wrapper">
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand" aria-label="Padaria Vitória - Ir para o Dashboard">
+                    <img src="assets/img/logo-padaria-vitoria.jpeg" alt="Logo Padaria Vitória" class="sidebar-logo">
+                    <div class="sidebar-brand-text">
+                        <strong>Padaria Vitória</strong>
+                        <span>Gestão &amp; Pedidos</span>
+                    </div>
+                </a>
                 <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
                     <i class="ph ph-list"></i>
                 </button>
@@ -35,7 +43,7 @@
                 <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
                 <a href="balcao.html" class="menu-item active"><i class="ph ph-storefront"></i><span>Balcão</span></a>
                 <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
-                <a href="#" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="produtos.html" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
                 <a href="relatorios.html" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
             </nav>
             <div class="sidebar-footer">
@@ -47,7 +55,7 @@
             <header class="topbar">
                 <div class="topbar-left">
                     <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
-                    <h2 class="page-title"><i class="ph ph-caret-left"></i> Balcão</h2>
+                    <h2 class="page-title">Balcão</h2>
                 </div>
                 <div class="topbar-right">
                     <div class="notification-wrapper">

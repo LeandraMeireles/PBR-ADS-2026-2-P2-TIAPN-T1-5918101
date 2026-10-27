@@ -8,7 +8,7 @@ export const SIDEBAR_NAVIGATION = Object.freeze({
         { href: 'producao.html', icon: 'ph-chef-hat', label: 'Produção' },
         { href: 'balcao.html', icon: 'ph-storefront', label: 'Balcão' },
         { href: 'financeiro.html', icon: 'ph-check-circle', label: 'Financeiro' },
-        { href: '#', icon: 'ph-package', label: 'Produtos' },
+        { href: 'produtos.html', icon: 'ph-package', label: 'Produtos' },
         { href: 'relatorios.html', icon: 'ph-chart-bar', label: 'Relatórios' }
     ]),
     footer: Object.freeze([
@@ -72,6 +72,28 @@ function syncMenuSection(container, items, currentPage) {
     });
 }
 
+function buildSidebarBrand() {
+    return createElement('a', {
+        className: 'sidebar-brand',
+        attrs: {
+            href: 'dashboard.html',
+            'aria-label': 'Padaria Vitória - Ir para o Dashboard'
+        }
+    }, [
+        createElement('img', {
+            className: 'sidebar-logo',
+            attrs: {
+                src: 'assets/img/logo-padaria-vitoria.jpeg',
+                alt: 'Logo Padaria Vitória'
+            }
+        }),
+        createElement('div', { className: 'sidebar-brand-text' }, [
+            createElement('strong', { text: 'Padaria Vitória' }),
+            createElement('span', { text: 'Gestão & Pedidos' })
+        ])
+    ]);
+}
+
 export function initSidebarComponent() {
     const sidebar = document.getElementById('sidebar');
     if (!sidebar) return;
@@ -89,7 +111,12 @@ export function initSidebarComponent() {
                 'aria-label': 'Alternar menu lateral'
             }
         }, [createElement('i', { className: 'ph ph-list' })]);
-        header = createElement('div', { className: 'sidebar-header' }, [toggleBtn]);
+        header = createElement('div', { className: 'sidebar-header' }, [
+            buildSidebarBrand(),
+            toggleBtn
+        ]);
+    } else if (!header.querySelector('.sidebar-brand')) {
+        header.insertBefore(buildSidebarBrand(), toggleBtn);
     }
 
     let navMenu = sidebar.querySelector('.sidebar-menu');

@@ -1,5 +1,6 @@
 import { initAppShell } from '../components/app-shell.component.js';
 import { OrderService } from '../services/order.service.js';
+import { ProductService } from '../services/product.service.js';
 import { appStore } from '../core/store.js';
 import {
     formatCurrency,
@@ -22,13 +23,49 @@ class BalcaoController {
         this.progressBarEl = document.getElementById('progressBar');
         this.queueSearchInput = document.getElementById('searchQueue');
         this.catalogSearchInput = document.getElementById('searchCatalog');
+        this.catalogListEl = document.querySelector('.product-catalog-list');
         this.currentTotal = 0;
     }
 
     init() {
         initAppShell();
+        this.renderCatalogModalItems();
         this.bindEvents();
         this.recalculateOrder();
+    }
+
+    renderCatalogModalItems() {
+        if (!this.catalogListEl) return;
+
+        const products = ProductService.getAll();
+        this.catalogListEl.replaceChildren(
+            ...products.map(prod => {
+                const isWeight = prod.unidade === 'kg' || prod.unidade === 'g';
+                const unitSuffix = isWeight ? `/${prod.unidade}` : '';
+                const imgBox = createElement('div', { className: 'catalog-img bg-gray-light' }, [
+                    createElement('i', { className: 'ph ph-package text-gray' })
+                ]);
+
+                const infoBox = createElement('div', { className: 'catalog-info' }, [
+                    createElement('strong', { text: prod.nome }),
+                    createElement('span', {
+                        text: `${prod.setor} · ${formatCurrency(prod.preco)}${unitSuffix}`
+                    })
+                ]);
+
+                const addBtn = createElement('button', {
+                    className: 'btn-icon text-red add-to-order',
+                    dataset: {
+                        name: prod.nome,
+                        type: isWeight ? 'weight' : 'unit',
+                        price: String(prod.preco)
+                    },
+                    attrs: { type: 'button', 'aria-label': `Adicionar ${prod.nome}` }
+                }, [createElement('i', { className: 'ph ph-plus' })]);
+
+                return createElement('div', { className: 'catalog-item' }, [imgBox, infoBox, addBtn]);
+            })
+        );
     }
 
     bindEvents() {

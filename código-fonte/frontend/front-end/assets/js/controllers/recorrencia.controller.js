@@ -1,5 +1,6 @@
 import { initAppShell } from '../components/app-shell.component.js';
 import { OrderService, PRODUCT_UNITS } from '../services/order.service.js';
+import { ProductService } from '../services/product.service.js';
 import { createElement, openModal, closeAllModals } from '../core/dom.js';
 
 const MODAL_ACTIONS = Object.freeze({
@@ -51,7 +52,27 @@ class RecorrenciaController {
 
     init() {
         initAppShell();
+        this.syncAvailableProductTags();
         this.bindEvents();
+    }
+
+    syncAvailableProductTags() {
+        const tagsContainer = this.editModal?.querySelector('.product-tags-select');
+        if (!tagsContainer) return;
+
+        const existingLabels = new Set(
+            Array.from(tagsContainer.querySelectorAll('.tag-select')).map(el =>
+                el.textContent.replace(/^\+\s*/, '').trim()
+            )
+        );
+
+        ProductService.getAll().forEach(prod => {
+            if (!existingLabels.has(prod.nome)) {
+                tagsContainer.appendChild(
+                    createElement('span', { className: 'tag-select', text: `+ ${prod.nome}` })
+                );
+            }
+        });
     }
 
     bindEvents() {
@@ -187,7 +208,11 @@ class RecorrenciaController {
             .find(row => row.querySelector('span')?.textContent?.trim() === rawLabel);
 
         if (willBeActive && !existingRow) {
-            const meta = PRODUCT_UNITS[rawLabel] || { unit: 'un', defaultQty: 10 };
+            const catalogItem = ProductService.getAll().find(p => p.nome === rawLabel);
+            const meta = PRODUCT_UNITS[rawLabel] || {
+                unit: catalogItem?.unidade || 'un',
+                defaultQty: catalogItem?.unidade === 'kg' ? 5 : 10
+            };
             const newRow = createElement('div', { className: 'selected-item' }, [
                 createElement('span', { text: rawLabel }),
                 createElement('div', { className: 'qty-control' }, [

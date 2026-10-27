@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produtos - Padaria Vitória</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo-padaria-vitoria.jpeg">
+    <script>
+        (function () {
+            if (localStorage.getItem('padariaDarkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <style>html.dark-mode,html.dark-mode body{background-color:#0A0A0A;color:#FFFFFF;color-scheme:dark}</style>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/produtos.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand" aria-label="Padaria Vitória - Ir para o Dashboard">
+                    <img src="assets/img/logo-padaria-vitoria.jpeg" alt="Logo Padaria Vitória" class="sidebar-logo">
+                    <div class="sidebar-brand-text">
+                        <strong>Padaria Vitória</strong>
+                        <span>Gestão &amp; Pedidos</span>
+                    </div>
+                </a>
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="produtos.html" class="menu-item active"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="relatorios.html" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes.html" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title">Produtos</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">2</span>
+                        </button>
+
+                        <!-- Dropdown de Notificações -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>ALERTAS</span>
+                                <small id="notifTotalCount">2 no total</small>
+                            </div>
+                            <div class="dropdown-filters" id="notifFilters">
+                                <span class="filter-tag active" data-filter="all">Todos</span>
+                                <span class="filter-tag" data-filter="pix"><span class="dot warning"></span> PIX</span>
+                                <span class="filter-tag" data-filter="entrega"><span class="dot success"></span> Entrega</span>
+                            </div>
+                            <div class="dropdown-list" id="notifList">
+                                <!-- Os itens serão injetados aqui pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil de Usuário com Dropdown -->
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+
+                        <!-- O Pop-up do Perfil -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="avatar avatar-lg bg-red" id="dropAvatar">GE</div>
+                                <div>
+                                    <strong id="dropName">Gerência</strong>
+                                    <span class="text-muted" id="dropLogin">@gerencia</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-body">
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Função</span>
+                                    <strong id="dropRoleText">Gerencia</strong>
+                                </div>
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Login</span>
+                                    <strong id="dropLoginText">@gerencia</strong>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-footer">
+                                <button class="btn-logout" id="btnLogout">
+                                    <i class="ph ph-sign-out"></i> Sair do sistema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="page-header flex-between">
+                    <div>
+                        <h1>Catálogo de Produtos</h1>
+                        <p>Gerencie o catálogo, preços e setores dos itens comercializados.</p>
+                    </div>
+                    <button class="btn-primary" id="btnOpenProductModal">
+                        <i class="ph ph-plus"></i> Cadastrar produto
+                    </button>
+                </div>
+
+                <!-- Resumo por Setor -->
+                <div class="products-metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon bg-red"><i class="ph ph-package"></i></div>
+                        <span>Total no catálogo</span>
+                        <h3 id="metricTotalProducts">0</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-orange"><i class="ph ph-croissant"></i></div>
+                        <span>Padaria</span>
+                        <h3 id="metricPadariaCount">0</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-purple"><i class="ph ph-cake"></i></div>
+                        <span>Confeitaria</span>
+                        <h3 id="metricConfeitariaCount">0</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-teal"><i class="ph ph-cooking-pot"></i></div>
+                        <span>Salgados &amp; Revenda</span>
+                        <h3 id="metricSalgadosCount">0</h3>
+                    </div>
+                </div>
+
+                <!-- Barra de Busca e Filtros -->
+                <div class="products-toolbar">
+                    <div class="search-container">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Buscar por nome ou código..." id="searchInput">
+                    </div>
+                    <div class="sector-filters" id="sectorFilters">
+                        <button type="button" class="btn-filter active" data-sector="todos">Todos</button>
+                        <button type="button" class="btn-filter" data-sector="Padaria">Padaria</button>
+                        <button type="button" class="btn-filter" data-sector="Confeitaria">Confeitaria</button>
+                        <button type="button" class="btn-filter" data-sector="Salgados">Salgados</button>
+                        <button type="button" class="btn-filter" data-sector="Revenda">Revenda</button>
+                    </div>
+                </div>
+
+                <!-- Grid do Catálogo -->
+                <div class="product-grid" id="productGrid">
+                    <!-- Cards de produtos gerados pelo JS -->
+                </div>
+
+                <!-- Estado Vazio -->
+                <div class="empty-state-box is-hidden" id="emptyState">
+                    <i class="ph ph-package empty-state-icon"></i>
+                    <strong>Nenhum produto encontrado</strong>
+                    <p class="text-muted">Tente ajustar a busca ou cadastre um novo item no catálogo.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Cadastro / Edição de Produto -->
+    <div class="modal-overlay" id="modalProduto">
+        <div class="modal-content modal-md">
+            <button class="modal-close" type="button" id="btnCloseModal" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h3 id="productModalTitle"><i class="ph ph-package text-red"></i> Cadastrar novo produto</h3>
+            </div>
+
+            <form id="productForm" novalidate>
+                <div class="modal-body">
+                    <div class="form-error-alert is-hidden" id="productFormError" role="alert"></div>
+
+                    <div class="form-row">
+                        <div class="form-group form-col-code">
+                            <label for="prodCodigo">Código (PDV) <span class="text-red">*</span></label>
+                            <input type="text" id="prodCodigo" required placeholder="Ex: 79">
+                        </div>
+                        <div class="form-group form-col-name">
+                            <label for="prodNome">Nome do produto <span class="text-red">*</span></label>
+                            <input type="text" id="prodNome" required placeholder="Ex: Pão Francês">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group half">
+                            <label for="prodPreco">Preço de venda (R$) <span class="text-red">*</span></label>
+                            <input type="number" id="prodPreco" required step="0.01" min="0.01" placeholder="0,00">
+                        </div>
+                        <div class="form-group half">
+                            <label for="prodUnidade">Comercialização <span class="text-red">*</span></label>
+                            <select id="prodUnidade" required>
+                                <option value="un">Unidade (un)</option>
+                                <option value="kg">Quilograma (kg)</option>
+                                <option value="g">Grama (g)</option>
+                            </select>
+                        </div>
+                        <div class="form-group half">
+                            <label for="prodSetor">Setor responsável <span class="text-red">*</span></label>
+                            <select id="prodSetor" required>
+                                <option value="Padaria">Padaria</option>
+                                <option value="Confeitaria">Confeitaria</option>
+                                <option value="Salgados">Salgados</option>
+                                <option value="Revenda">Revenda</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prodImagem">URL da Imagem (Opcional)</label>
+                        <input type="url" id="prodImagem" placeholder="https://exemplo.com/imagem.jpg">
+                    </div>
+                </div>
+
+                <div class="modal-footer flex-between">
+                    <button type="button" class="btn-secondary btn-modal-cancel" id="btnCancelModal">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="btnSaveProduct">
+                        <i class="ph ph-check"></i> Salvar produto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div class="modal-overlay" id="confirmDeleteModal">
+        <div class="modal-content modal-sm">
+            <button class="modal-close" type="button" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header-icon">
+                <div class="modal-icon"><i class="ph ph-trash text-red"></i></div>
+                <h3 class="modal-title">Excluir produto?</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc" id="confirmDeleteDesc">Deseja realmente remover este produto do catálogo?</p>
+            </div>
+            <div class="modal-footer flex-end">
+                <button type="button" class="btn-secondary btn-modal-cancel">Cancelar</button>
+                <button type="button" class="btn-confirm btn-danger" id="btnConfirmDelete">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/controllers/produtos.controller.js"></script>
+</body>
+
+</html>
