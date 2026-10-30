@@ -1,0 +1,70 @@
+:root{font-family:Arial,Helvetica,sans-serif;color:#251b17;background:#fcf9f5;--card:#fff;--bg:#fcf9f5;--muted:#786e68;--line:#eadfd3;--red:#840d08;--soft:#f6eee5;--gold:#efb94d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}.hero{background:linear-gradient(120deg,rgba(86,7,4,.92),rgba(122,17,8,.93)),url('img/real-pao-frances.webp') center/cover;color:#fff;border-bottom:8px solid #f0c47a}.hero-inner{max-width:1500px;margin:auto;min-height:178px;padding:17px 28px;display:flex;align-items:center;gap:32px}.brand{width:148px;height:148px;object-fit:contain;flex:none}.hero-title{flex:1;min-width:210px}.hero-title h1{font-family:Georgia,serif;font-style:italic;font-weight:normal;font-size:clamp(42px,5vw,75px);line-height:1;margin:0}.hero-title p{font-family:Georgia,serif;font-size:20px;margin:10px 0}.hero-title span{color:var(--gold)}.hero-info{display:flex;gap:22px;align-items:center}.hero-info>div{display:flex;align-items:center;gap:10px;font-size:29px;border-left:1px solid #b88668;padding-left:16px}.hero-info span{font-size:13px;line-height:1.5}.hero-info strong,.hero-info small{display:block}.hero-info small{font-size:12px}.shell{max-width:1500px;margin:auto;padding:22px 28px 90px}#categories{display:flex;gap:10px;overflow-x:auto;padding:0 0 13px;scrollbar-width:thin}#categories button{flex:0 0 auto;min-width:124px;border:1px solid #efe4d8;background:var(--soft);border-radius:14px;padding:14px 16px;color:inherit;display:grid;gap:7px;text-align:center;font-size:12px}#categories button .emoji{font-size:24px}#categories button.active{background:var(--red);color:white;border-color:var(--red)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:7px 0 18px}.search{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:10px 14px;flex:1;max-width:500px}.search input{border:0;background:transparent;outline:0;color:inherit;width:100%}.tool-right{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.tool-right select,.tool-right button{background:var(--card);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 12px #4a2c1609}.photo{width:100%;height:165px;background:#f5efe7;display:block;object-fit:cover}.card-body{padding:13px;display:flex;flex-direction:column;flex:1;gap:8px}.card h3{font-size:16px;margin:0}.price{font-size:16px;font-weight:800;color:#c31816}.details{font-size:12px;color:var(--muted);line-height:1.45;min-height:31px}.options{margin-top:auto;display:grid;gap:8px}.options label{font-size:12px;color:var(--muted);display:grid;gap:4px}.options select,.options input,.options textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:8px;padding:9px;font-size:13px}.options textarea{resize:vertical;min-height:48px}.addrow{display:flex;gap:8px}.qty{width:70px!important}.primary,.add{background:var(--red);color:#fff;border:0;border-radius:9px;padding:11px 14px;font-weight:700}.add{flex:1}.footer{text-align:center;font-size:12px;color:var(--muted);padding:24px;border-top:1px solid var(--line)}.cartbar{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--red);color:white;max-width:620px;width:calc(100% - 30px);padding:12px 17px;border-radius:16px;box-shadow:0 12px 40px #0004;display:flex;align-items:center;justify-content:space-between;z-index:10}.cartbar[hidden]{display:none}.cartbar small{display:block;margin-top:4px}.cartbar button{border:1px solid #ffffff66;border-radius:9px;background:white;color:var(--red);padding:12px 16px;font-weight:700}dialog{border:0;border-radius:16px;background:var(--card);color:inherit;width:min(560px,95vw);max-height:90vh;overflow:auto;padding:23px;box-shadow:0 25px 100px #0005}dialog::backdrop{background:#0009}.modal-head,.modal-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h2{margin:0}.close{background:transparent;border:0;font-size:30px;color:inherit}.cartline{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.cartline small{display:block;color:var(--muted);margin:4px 0}.cartline button{background:transparent;border:0;color:#c31816;text-decoration:underline;padding:0}.small{font-size:12px;color:var(--muted);line-height:1.5}.field{display:grid;gap:6px;margin:12px 0;font-size:13px}.field input{padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit}.secondary{background:var(--soft);border:1px solid var(--line);color:inherit;padding:11px 14px;border-radius:9px}.modal-actions{margin-top:20px}#empty{text-align:center;padding:60px}html[data-theme=dark]{color:#f4ede6;--card:#271d1b;--bg:#191312;--muted:#c2ada2;--line:#4a3530;--soft:#382925;--red:#a42b23}@media(max-width:1250px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-info{gap:8px}.hero-info>div{padding-left:9px}}@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-inner{flex-wrap:wrap;gap:14px}.hero-info{width:100%;justify-content:space-between}.hero-info>div:first-child{border-left:0;padding-left:0}.brand{width:112px;height:112px}}@media(max-width:600px){.hero-inner{padding:12px 16px}.brand{width:84px;height:84px}.hero-title{min-width:0}.hero-title h1{font-size:43px}.hero-title p{font-size:14px}.hero-info{gap:8px}.hero-info>div{font-size:19px}.hero-info span,.hero-info small{font-size:10px}.shell{padding:14px 12px 90px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:125px}.card-body{padding:10px}.card h3,.price{font-size:14px}.toolbar{flex-wrap:wrap}.search{max-width:none;width:100%;flex-basis:100%}.tool-right{width:100%;justify-content:space-between}.tool-right select{max-width:200px;font-size:11px}.details{min-height:0}.options select{font-size:12px}.add{padding:10px 5px;font-size:12px}}
+
+.photo-note{font-size:10px;color:var(--muted);background:var(--soft);padding:4px 7px;border-radius:6px;align-self:flex-start}.subcat{font-size:10px;font-weight:700;color:#a63a1d;text-transform:uppercase;letter-spacing:.07em}.card .photo{object-position:center}.card{transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px #4a2c1622}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #d99c3b;outline-offset:2px}
+
+.dbcode{font-size:12px;color:#7b4d35;margin:2px 0 8px;font-weight:650}
+
+/* ===== Modo noturno (vermelho e bege da padaria) ===== */
+#theme{min-width:42px;font-size:17px;line-height:1}
+html[data-theme=dark]{color-scheme:dark;--soft:#382925;--gold:#efb94d}
+html[data-theme=dark] body{background:var(--bg);color:#f4ede6}
+html[data-theme=dark] .hero{background:linear-gradient(120deg,rgba(40,4,3,.95),rgba(88,12,7,.95)),url('img/real-pao-frances.webp') center/cover;border-bottom-color:#b8863d}
+html[data-theme=dark] #categories button{border-color:var(--line);background:var(--soft);color:#f4ede6}
+html[data-theme=dark] #categories button.active{background:var(--red);border-color:#d0584c;color:#fff}
+html[data-theme=dark] .search,html[data-theme=dark] .tool-right select,html[data-theme=dark] .tool-right button{background:var(--card);border-color:var(--line);color:#f4ede6}
+html[data-theme=dark] .card{box-shadow:0 4px 14px #0006}
+html[data-theme=dark] .card:hover{box-shadow:0 8px 24px #000a}
+html[data-theme=dark] .photo{background:#2f2421}
+html[data-theme=dark] .price{color:#ff8f80}
+html[data-theme=dark] .subcat{color:#f0b27a}
+html[data-theme=dark] .dbcode{color:#e8c3a5}
+html[data-theme=dark] .photo-note{background:#3b2c28;color:#d9c3b8}
+html[data-theme=dark] .options select,html[data-theme=dark] .options input,html[data-theme=dark] .options textarea,html[data-theme=dark] .field input{background:#1d1514;border-color:var(--line);color:#f4ede6}
+html[data-theme=dark] .options textarea::placeholder,html[data-theme=dark] .field input::placeholder,html[data-theme=dark] .search input::placeholder{color:#a8958b}
+html[data-theme=dark] .add,html[data-theme=dark] .primary{background:#b2322a}
+html[data-theme=dark] .cartbar{background:#8f241d;box-shadow:0 12px 40px #000a}
+html[data-theme=dark] .cartbar button{background:#fff;color:#7a1510}
+html[data-theme=dark] dialog{background:var(--card);color:#f4ede6;border:1px solid var(--line)}
+html[data-theme=dark] .cartline button{color:#ff8f80}
+html[data-theme=dark] .secondary{background:var(--soft);color:#f4ede6;border-color:var(--line)}
+html[data-theme=dark] .footer{border-top-color:var(--line)}
+html[data-theme=dark] button:focus-visible,html[data-theme=dark] select:focus-visible,html[data-theme=dark] input:focus-visible,html[data-theme=dark] textarea:focus-visible{outline-color:#efb94d}
+
+/* Subtotal nos cards e no carrinho */
+.calc{display:grid;grid-template-columns:1.1fr .8fr 1.3fr;gap:6px;margin:0;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--soft)}
+.calc div{min-width:0}.calc dt{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.calc dd{margin:2px 0 0;font-size:12px;font-weight:700;overflow-wrap:anywhere}.calc div:last-child dd{color:#c31816}
+.cartline .calc{margin:8px 0}
+.carttotal{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:14px 0 4px;font-size:15px}.carttotal strong{font-size:22px;color:#c31816}.carttotal small{flex-basis:100%;color:var(--muted);font-size:12px;line-height:1.4}
+html[data-theme=dark] .calc div:last-child dd,html[data-theme=dark] .carttotal strong{color:#ff8f80}
+@media(max-width:600px){.calc{grid-template-columns:1fr 1fr;}.calc div:last-child{grid-column:1/-1}}
+/* Nos cards o cálculo é exibido em linhas (rótulo e valor), para caber em qualquer largura */
+.card .calc{grid-template-columns:1fr;gap:3px}
+.card .calc div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card .calc dt{text-transform:none;letter-spacing:0;font-size:11px}
+.card .calc dd{margin:0;text-align:right;font-size:12px}
+@media(max-width:600px){.cartline .calc{grid-template-columns:1fr 1fr}.cartline .calc div:last-child{grid-column:1/-1}}
+/* Carrinho: controles de quantidade, adicionais e avisos */
+.stepper,.cl-ctrl{display:inline-flex;align-items:center;gap:8px}
+.stepper button,.cl-ctrl button{width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;font-size:18px;line-height:1;cursor:pointer}
+.stepper button:hover,.cl-ctrl button:hover:not(:disabled){border-color:var(--red)}
+.cl-ctrl button:disabled{opacity:.4;cursor:default}
+.stepper output,.cl-ctrl output{min-width:28px;text-align:center;font-weight:700}
+.cl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cl-ctrl{margin-top:8px}
+.pending{display:inline-block;margin:2px 0 4px;padding:2px 8px;border-radius:999px;background:#c318161a;color:#c31816;font-size:11px;font-weight:700}
+html[data-theme=dark] .pending{background:#ff8f8026;color:#ff8f80}
+.addons{border:1px solid var(--line);border-radius:9px;padding:8px 10px;margin:0;display:grid;gap:8px}
+.addons legend{font-size:12px;font-weight:700;padding:0 4px}
+.addons small{color:var(--muted);font-size:12px}
+.addon-list{display:grid;gap:6px}
+.addon-opt{display:flex;align-items:center;gap:8px;font-size:13px}
+.addon-opt span{margin-left:auto;color:var(--muted)}
+.options .addons .addon-text{width:100%}
+.errmsg{margin:0;padding:8px 10px;border-radius:8px;background:#c318161a;color:#c31816;font-size:12px;font-weight:600}
+html[data-theme=dark] .errmsg{background:#ff8f8026;color:#ff8f80}
+.card .calc-addon[hidden]{display:none}
+.addrow .add{flex:1}
+.options input[type=checkbox]{width:auto;padding:0}
+.cartline .cl-ctrl button{text-decoration:none;color:inherit;border:1px solid var(--line);background:var(--bg);padding:0}
+html[data-theme=dark] .cartline .cl-ctrl button{color:#f4ede6}
+.cartline .cl-top .cl-remove{padding:0}
