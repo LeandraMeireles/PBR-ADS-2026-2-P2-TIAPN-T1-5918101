@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Padaria Vitória</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo-padaria-vitoria.jpeg">
+    <script>
+        (function () {
+            if (localStorage.getItem('padariaDarkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <style>html.dark-mode,html.dark-mode body{background-color:#0A0A0A;color:#FFFFFF;color-scheme:dark}</style>
+
+    <!-- CSS GLOBAL: Base, Layout e Componentes -->
+    <link rel="stylesheet" href="assets/css/main.css">
+
+    <!-- CSS Específico desta página -->
+    <link rel="stylesheet" href="assets/css/pages/relatorios.css">
+
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand" aria-label="Padaria Vitória - Ir para o Dashboard">
+                    <img src="assets/img/logo-padaria-vitoria.jpeg" alt="Logo Padaria Vitória" class="sidebar-logo">
+                    <div class="sidebar-brand-text">
+                        <strong>Padaria Vitória</strong>
+                        <span>Gestão &amp; Pedidos</span>
+                    </div>
+                </a>
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral"><i class="ph ph-list"></i></button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="produtos.html" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="relatorios.html" class="menu-item active"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes.html" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title">Relatórios</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="search-container small-search" style="margin: 0;">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Busca rápida...">
+                    </div>
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">1</span>
+                        </button>
+                        <div class="notification-dropdown" id="notificationDropdown"></div>
+                    </div>
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+                        <div class="profile-dropdown" id="profileDropdown"></div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <div class="page-header flex-between" style="margin-bottom: 1.5rem;">
+                    <div>
+                        <h1>Relatórios</h1>
+                        <p class="text-muted">Desempenho da operação e faturamento por setor.</p>
+                    </div>
+                    <button class="btn-green" id="btnOpenExportModal"
+                        style="padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; border: none; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <i class="ph ph-export"></i> Exportar (.csv)
+                    </button>
+                </div>
+
+                <!-- Filtros de Período -->
+                <div class="reports-filter-container">
+                    <span class="filter-label">PERÍODO DO RELATÓRIO</span>
+                    <div class="filter-buttons">
+                        <button class="btn-filter active" data-period="all">Todo o período</button>
+                        <button class="btn-filter" data-period="today">Hoje</button>
+                        <button class="btn-filter" data-period="7days">Últimos 7 dias</button>
+                        <button class="btn-filter" data-period="30days">Últimos 30 dias</button>
+                        <button class="btn-filter" data-period="month">Mês atual</button>
+                        <button class="btn-filter" data-period="custom" id="btnCustomPeriod">Personalizado</button>
+                    </div>
+                    <span class="current-period-display" id="displayPeriodLabel">Todo o período</span>
+                </div>
+
+                <!-- Range de Datas Customizado (Oculto por padrão) -->
+                <div class="custom-date-range" id="customDateContainer" style="display: none;">
+                    <input type="date" id="dateStart" class="input-date">
+                    <span class="text-muted">até</span>
+                    <input type="date" id="dateEnd" class="input-date">
+                    <button class="btn-primary" id="btnApplyCustomDate" style="width: auto;">Aplicar</button>
+                </div>
+
+                <!-- Métricas Principais -->
+                <div class="metrics-grid"
+                    style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="metric-card"
+                        style="background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                        <div class="metric-icon bg-green"
+                            style="width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1rem; color: white;">
+                            <i class="ph ph-trend-up"></i></div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Faturamento concluído</span>
+                        <h3 id="metricRevenue" style="font-size: 1.5rem; margin-top: 0.25rem; color: var(--text-main);">
+                            R$ 205,41</h3>
+                    </div>
+                    <div class="metric-card"
+                        style="background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                        <div class="metric-icon bg-orange"
+                            style="width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1rem; color: white;">
+                            <i class="ph ph-receipt"></i></div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Ticket médio</span>
+                        <h3 id="metricTicket" style="font-size: 1.5rem; margin-top: 0.25rem; color: var(--text-main);">
+                            R$ 102,71</h3>
+                    </div>
+                    <div class="metric-card"
+                        style="background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                        <div class="metric-icon bg-red"
+                            style="width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1rem; color: white;">
+                            <i class="ph ph-shopping-bag"></i></div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Total de pedidos</span>
+                        <h3 id="metricOrders" style="font-size: 1.5rem; margin-top: 0.25rem; color: var(--text-main);">6
+                        </h3>
+                    </div>
+                    <div class="metric-card"
+                        style="background: var(--bg-surface); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                        <div class="metric-icon bg-blue"
+                            style="width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin-bottom: 1rem; color: white;">
+                            <i class="ph ph-users"></i></div>
+                        <span style="font-size: 0.85rem; color: var(--text-muted);">Clientes atendidos</span>
+                        <h3 id="metricClients" style="font-size: 1.5rem; margin-top: 0.25rem; color: var(--text-main);">
+                            3</h3>
+                    </div>
+                </div>
+
+                <!-- Gráficos -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Faturamento por setor (concluídos)</h3>
+                        <div class="bar-chart-container">
+                            <div class="y-axis">
+                                <span>100</span><span>75</span><span>50</span><span>25</span><span>0</span>
+                            </div>
+                            <div class="chart-bars">
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 20%;" id="barPadaria"></div>
+                                    <span class="bar-label">Padaria</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 75%;" id="barConfeitaria"></div>
+                                    <span class="bar-label">Confeitaria</span>
+                                </div>
+                                <div class="bar-group">
+                                    <div class="bar" style="height: 90%;" id="barSalgados"></div>
+                                    <span class="bar-label">Salgados</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Distribuição de status</h3>
+                        <div class="donut-chart-wrapper">
+                            <div class="donut-chart" id="donutStatus"></div>
+                            <div class="donut-legend">
+                                <span class="legend-item"><span class="dot blue" style="background:#3182CE;"></span>
+                                    Aguard. retirada</span>
+                                <span class="legend-item"><span class="dot orange" style="background:#DD6B20;"></span>
+                                    Em produção</span>
+                                <span class="legend-item"><span class="dot green" style="background:#38A169;"></span>
+                                    Concluído</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabela de Histórico -->
+                <div class="history-card">
+                    <div class="history-header flex-between">
+                        <h3>Histórico de pedidos</h3>
+                        <span class="badge-neutral" id="historyCount">6 pedido(s)</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>PEDIDO</th>
+                                    <th>CLIENTE</th>
+                                    <th>ENTREGA</th>
+                                    <th>STATUS</th>
+                                    <th class="text-right">TOTAL</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Preenchido dinamicamente via relatorios.controller.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Exportar Relatório -->
+    <div class="modal-overlay" id="modalExport">
+        <div class="modal-content modal-md">
+            <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header-icon" style="margin-bottom:1.5rem; display:flex; align-items:center; gap:10px;">
+                <div class="bg-green-light"
+                    style="width:40px; height:40px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; background: #C6F6D5;">
+                    <i class="ph ph-calendar-blank text-green" style="color: #38A169;"></i></div>
+                <h3 class="modal-title" style="margin:0;">Exportar relatório</h3>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted text-center" style="margin-bottom: 1.5rem;">Escolha o período dos pedidos a
+                    exportar.</p>
+
+                <div class="filter-buttons" style="justify-content: center; margin-bottom: 2rem;"
+                    id="modalFilterButtons">
+                    <!-- Clones dos botões -->
+                </div>
+
+                <div class="export-summary-box" style="background:var(--bg-body); padding:1.5rem; border-radius:8px;">
+                    <div class="flex-between" style="margin-bottom:0.75rem;">
+                        <span class="text-muted">Período</span>
+                        <strong id="exportPeriodLabel">Todo o período</strong>
+                    </div>
+                    <div class="flex-between" style="margin-bottom:0.75rem;">
+                        <span class="text-muted">Pedidos no período</span>
+                        <strong id="exportOrdersCount">6</strong>
+                    </div>
+                    <div class="flex-between"
+                        style="margin-top:1rem; padding-top:1rem; border-top:1px dashed var(--border-color); font-size:1.1rem;">
+                        <span>Total</span>
+                        <strong class="text-red" id="exportTotalRevenue">R$ 909,01</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer flex-end" style="margin-top: 2rem;">
+                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
+                <button class="btn-green" id="btnConfirmExport"
+                    style="padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; border: none; display: flex; align-items: center; gap: 8px; cursor: pointer; color: white;"><i
+                        class="ph ph-download-simple"></i> Exportar CSV</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controller Específico de Relatórios -->
+    <script type="module" src="assets/js/controllers/relatorios.controller.js"></script>
+</body>
+
+</html>

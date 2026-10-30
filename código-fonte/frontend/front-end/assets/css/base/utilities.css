@@ -1,0 +1,80 @@
+.is-hidden {
+    display: none !important;
+}
+
+.text-red {
+    color: var(--primary);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.text-success,
+.text-green {
+    color: var(--success);
+}
+
+.text-orange {
+    color: var(--orange-dark);
+}
+
+.text-gray,
+.text-muted {
+    color: var(--text-muted);
+}
+
+.bg-red {
+    background-color: var(--primary);
+    color: #FFFFFF;
+}
+
+.bg-red-light {
+    background-color: var(--primary-light);
+}
+
+.bg-green {
+    background-color: var(--success);
+    color: #FFFFFF;
+}
+
+.bg-orange {
+    background-color: var(--orange);
+    color: #FFFFFF;
+}
+
+.bg-orange-light {
+    background-color: var(--orange-bg);
+}
+
+.bg-blue {
+    background-color: var(--info);
+    color: #FFFFFF;
+}
+
+.bg-purple {
+    background-color: var(--purple);
+    color: #FFFFFF;
+}
+
+.bg-teal {
+    background-color: var(--teal);
+    color: #FFFFFF;
+}
+
+.bg-gray-light {
+    background-color: var(--border-color);
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.flex-end {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+}

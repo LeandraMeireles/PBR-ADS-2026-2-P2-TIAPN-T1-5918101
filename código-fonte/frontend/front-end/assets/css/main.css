@@ -1,0 +1,122 @@
+@import url('./base/variables.css');
+@import url('./base/reset.css');
+@import url('./base/utilities.css');
+@import url('./layout/sidebar.css');
+@import url('./layout/topbar.css');
+@import url('./components/buttons.css');
+@import url('./components/forms.css');
+@import url('./components/badges.css');
+@import url('./components/modals.css');
+
+.ph::before,
+.ph::after,
+[class^="ph-"]::before,
+[class*=" ph-"]::before {
+    font-family: inherit !important;
+}
+
+.topbar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-left: auto;
+    gap: 1.5rem;
+}
+
+/* ================= MODO ESCURO (GLOBAL) ================= */
+html.dark-mode,
+body.dark-mode {
+    color-scheme: dark;
+    /* Fundo preto profundo e superfícies levemente cinzas */
+    --bg-body: #0A0A0A;
+    --bg-surface: #141414;
+    --bg-subtle: #1E293B;
+
+    /* Textos claros e bordas sutis */
+    --text-main: #FFFFFF;
+    --text-muted: #A0AEC0;
+    --border-color: #2D3748;
+}
+
+/* Forçando o fundo escuro nas áreas estruturais principais */
+html.dark-mode,
+html.dark-mode body,
+:is(html.dark-mode, body.dark-mode) .app-wrapper,
+:is(html.dark-mode, body.dark-mode) .sidebar,
+:is(html.dark-mode, body.dark-mode) .topbar,
+:is(html.dark-mode, body.dark-mode) .settings-tabs {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+/* Cards, Dropdowns e Modais com a cor de superfície (levemente mais claro que o fundo) */
+:is(html.dark-mode, body.dark-mode) .settings-card,
+:is(html.dark-mode, body.dark-mode) .user-list-item,
+:is(html.dark-mode, body.dark-mode) .profile-dropdown,
+:is(html.dark-mode, body.dark-mode) .notification-dropdown,
+:is(html.dark-mode, body.dark-mode) .custom-date-range,
+:is(html.dark-mode, body.dark-mode) .reports-filter-container,
+:is(html.dark-mode, body.dark-mode) .chart-card,
+:is(html.dark-mode, body.dark-mode) .metric-card,
+:is(html.dark-mode, body.dark-mode) .history-card,
+:is(html.dark-mode, body.dark-mode) .quick-links-grid .quick-link,
+:is(html.dark-mode, body.dark-mode) .kanban-card,
+:is(html.dark-mode, body.dark-mode) .recorrencia-item,
+:is(html.dark-mode, body.dark-mode) .pix-approval-card,
+:is(html.dark-mode, body.dark-mode) .export-container,
+:is(html.dark-mode, body.dark-mode) .queue-panel,
+:is(html.dark-mode, body.dark-mode) .order-panel,
+:is(html.dark-mode, body.dark-mode) .balcao-item-card,
+:is(html.dark-mode, body.dark-mode) .status-list-container,
+:is(html.dark-mode, body.dark-mode) .chart-container,
+:is(html.dark-mode, body.dark-mode) .upcoming-orders,
+:is(html.dark-mode, body.dark-mode) .product-card,
+:is(html.dark-mode, body.dark-mode) .empty-state-box,
+:is(html.dark-mode, body.dark-mode) .sector-filters,
+:is(html.dark-mode, body.dark-mode) .modal-content {
+    background-color: var(--bg-surface);
+    border-color: var(--border-color);
+}
+
+/* Inputs de formulário e Pesquisa */
+:is(html.dark-mode, body.dark-mode) input,
+:is(html.dark-mode, body.dark-mode) select,
+:is(html.dark-mode, body.dark-mode) textarea,
+:is(html.dark-mode, body.dark-mode) .search-container {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    border-color: var(--border-color);
+}
+
+/* =============== MAGIA DO SEU DESIGN =============== */
+/* No seu print, os botões ativos no modo escuro ficam BRANCOS com texto PRETO */
+:is(html.dark-mode, body.dark-mode) .sidebar-menu .menu-item.active,
+:is(html.dark-mode, body.dark-mode) .sidebar-footer .menu-item.active,
+:is(html.dark-mode, body.dark-mode) .settings-tabs .tab-btn.active {
+    background-color: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #FFFFFF !important;
+}
+
+/* Garantindo que o ícone dentro do botão branco fique preto */
+:is(html.dark-mode, body.dark-mode) .sidebar-menu .menu-item.active i,
+:is(html.dark-mode, body.dark-mode) .sidebar-footer .menu-item.active i,
+:is(html.dark-mode, body.dark-mode) .settings-tabs .tab-btn.active i {
+    color: #000000 !important;
+}
+
+/* Ajustes no texto das tags que têm classe text-muted mas estão dentro de cards escuros */
+:is(html.dark-mode, body.dark-mode) .text-muted {
+    color: #A0AEC0 !important;
+}
+
+:is(html.dark-mode, body.dark-mode) .data-table th {
+    background-color: var(--bg-body);
+}

@@ -1,0 +1,33 @@
+.badge-status,
+.badge-type {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-blue {
+    background: var(--info-bg);
+    color: var(--info);
+}
+
+.status-yellow {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status-green {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.status-red {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
+
+.type-escola {
+    background: var(--bg-subtle);
+    color: var(--text-main);
+}

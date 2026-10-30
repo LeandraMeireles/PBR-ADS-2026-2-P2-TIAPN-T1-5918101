@@ -1,0 +1,96 @@
+.btn-primary,
+.btn-green,
+.btn-orange,
+.btn-confirm {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #FFFFFF;
+    transition: var(--transition-fast);
+}
+
+.btn-primary {
+    background: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-primary.btn-block {
+    width: 100%;
+}
+
+.btn-primary.btn-soft {
+    background: var(--primary-muted);
+}
+
+.btn-primary.btn-soft:hover {
+    background: var(--primary);
+}
+
+.btn-green,
+.btn-confirm.btn-success {
+    background: var(--success);
+}
+
+.btn-green:hover,
+.btn-confirm.btn-success:hover {
+    background: var(--success-dark);
+}
+
+.btn-orange,
+.btn-confirm.btn-warning {
+    background: #F59E0B;
+}
+
+.btn-orange:hover,
+.btn-confirm.btn-warning:hover {
+    background: #D97706;
+}
+
+.btn-confirm.btn-danger {
+    background: var(--primary);
+}
+
+.btn-confirm.btn-danger:hover {
+    background: var(--primary-dark);
+}
+
+.btn-outline {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-main);
+    transition: var(--transition-fast);
+}
+
+.btn-outline:hover {
+    background: var(--bg-body);
+}
+
+.btn-secondary {
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+    background: transparent;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-body);
+}

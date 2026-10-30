@@ -1,0 +1,238 @@
+.welcome-section {
+    margin-bottom: 1.5rem;
+}
+
+.welcome-section h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.welcome-section p {
+    color: var(--text-muted);
+}
+
+.hero-banner {
+    background: var(--primary);
+    color: #FFFFFF;
+    padding: 1.5rem 2rem;
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.hero-info span {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.hero-info h2 {
+    font-size: 2.5rem;
+    margin: 0.5rem 0;
+}
+
+.hero-info p {
+    font-size: 0.85rem;
+    opacity: 0.9;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 1rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 1.5rem;
+}
+
+.stat-card span {
+    font-size: 0.75rem;
+}
+
+.quick-links-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.quick-link {
+    background: var(--bg-surface);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.quick-link:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(163, 35, 35, 0.08);
+}
+
+.link-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+
+.link-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.link-text strong {
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.link-text span {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric-card {
+    background: var(--bg-surface);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.metric-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.metric-card span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.metric-card h3 {
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
+    color: var(--text-main);
+}
+
+.charts-and-orders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.chart-container {
+    background: var(--bg-surface);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.chart-container h3 {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.placeholder-chart {
+    height: 180px;
+    background: var(--bg-body);
+    border-radius: var(--radius-sm);
+    border: 1px dashed var(--border-color);
+}
+
+.upcoming-orders {
+    background: var(--bg-surface);
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+}
+
+.upcoming-orders h3 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.order-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-body);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.75rem;
+}
+
+.order-row:last-child {
+    margin-bottom: 0;
+}
+
+.order-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.order-time-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.order-left div {
+    display: flex;
+    flex-direction: column;
+}
+
+.order-left strong {
+    font-size: 0.95rem;
+}
+
+.order-left span {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.order-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.order-right strong {
+    font-size: 1.1rem;
+}

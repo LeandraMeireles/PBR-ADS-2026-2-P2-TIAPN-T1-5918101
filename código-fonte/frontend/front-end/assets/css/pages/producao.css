@@ -1,0 +1,212 @@
+.sector-filters {
+    display: flex;
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--bg-surface);
+}
+
+.btn-filter {
+    padding: 0.5rem 1.25rem;
+    font-weight: 500;
+    color: var(--text-main);
+    background: transparent;
+    transition: var(--transition-fast);
+    border-right: 1px solid var(--border-color);
+}
+
+.btn-filter:last-child {
+    border-right: none;
+}
+
+.btn-filter.active {
+    background: var(--primary);
+    color: #FFFFFF;
+}
+
+.kanban-wrapper {
+    overflow-x: auto;
+    padding-bottom: 1rem;
+    margin-bottom: 2rem;
+}
+
+.kanban-board {
+    display: flex;
+    gap: 1rem;
+    min-width: max-content;
+}
+
+.kanban-col {
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.kanban-col-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--bg-surface);
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-color);
+}
+
+.kanban-cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.col-count {
+    background: var(--bg-body);
+    color: var(--text-muted);
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+}
+
+.kanban-empty {
+    border: 1px dashed var(--border-color);
+    background: transparent;
+    border-radius: var(--radius-sm);
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.kanban-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-fast);
+}
+
+.kanban-card.active-border {
+    border-color: var(--success);
+    border-width: 2px;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-id {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.card-time {
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 0.25rem 0;
+    color: var(--text-main);
+}
+
+.card-client {
+    font-size: 1rem;
+}
+
+.card-items {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.card-warning {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 0.4rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.btn-kanban-action {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    transition: var(--transition-fast);
+}
+
+.status-list-container {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.status-list-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.status-row:last-child {
+    border-bottom: none;
+}
+
+.status-info {
+    font-size: 0.95rem;
+}
+
+.status-badges {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.badge-sector {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.badge-sector.pendente {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.badge-sector.preparo {
+    background: var(--orange-bg);
+    color: var(--orange);
+}
+
+.badge-sector.concluido {
+    background: var(--success-bg);
+    color: var(--success);
+}

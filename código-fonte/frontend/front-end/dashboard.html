@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Padaria Vitória</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo-padaria-vitoria.jpeg">
+    <script>
+        (function () {
+            if (localStorage.getItem('padariaDarkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <style>html.dark-mode,html.dark-mode body{background-color:#0A0A0A;color:#FFFFFF;color-scheme:dark}</style>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/dashboard.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand" aria-label="Padaria Vitória - Ir para o Dashboard">
+                    <img src="assets/img/logo-padaria-vitoria.jpeg" alt="Logo Padaria Vitória" class="sidebar-logo">
+                    <div class="sidebar-brand-text">
+                        <strong>Padaria Vitória</strong>
+                        <span>Gestão &amp; Pedidos</span>
+                    </div>
+                </a>
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item active"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="produtos.html" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="relatorios.html" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes.html" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title">Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">2</span>
+                        </button>
+                        
+                        <!-- Dropdown de Notificações -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>ALERTAS</span>
+                                <small id="notifTotalCount">2 no total</small>
+                            </div>
+                            <div class="dropdown-filters" id="notifFilters">
+                                <span class="filter-tag active" data-filter="all">Todos</span>
+                                <span class="filter-tag" data-filter="pix"><span class="dot warning"></span> PIX</span>
+                                <span class="filter-tag" data-filter="entrega"><span class="dot success"></span> Entrega</span>
+                            </div>
+                            <div class="dropdown-list" id="notifList">
+                                <!-- Os itens serão injetados aqui pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil de Usuário com Dropdown -->
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+
+                        <!-- O Pop-up do Perfil -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="avatar avatar-lg bg-red" id="dropAvatar">GE</div>
+                                <div>
+                                    <strong id="dropName">Gerência</strong>
+                                    <span class="text-muted" id="dropLogin">@gerencia</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-body">
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Função</span>
+                                    <strong id="dropRoleText">Gerencia</strong>
+                                </div>
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Login</span>
+                                    <strong id="dropLoginText">@gerencia</strong>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-footer">
+                                <button class="btn-logout" id="btnLogout">
+                                    <i class="ph ph-sign-out"></i> Sair do sistema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="welcome-section">
+                    <h1 id="welcomeUserTitle">Olá, Gerência 👋</h1>
+                    <p>Visão geral da operação da Padaria Vitória hoje.</p>
+                </div>
+
+                <div class="hero-banner">
+                    <div class="hero-info">
+                        <span>Faturamento de hoje</span>
+                        <h2>R$ 0,00</h2>
+                        <p>4 pedidos · R$ 108,00 no mês</p>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-card"><strong>3</strong><span>Em produção</span></div>
+                        <div class="stat-card"><strong id="heroPixCount">1</strong><span>Aguard. PIX</span></div>
+                        <div class="stat-card"><strong id="heroReadyCount">1</strong><span>Prontos p/ retirada</span></div>
+                    </div>
+                </div>
+
+                <div class="quick-links-grid">
+                    <a href="recorrencia.html" class="quick-link">
+                        <div class="link-icon bg-red-light"><i class="ph ph-buildings text-red"></i></div>
+                        <div class="link-text"><strong>Recorrência</strong><span>Pedidos recorrentes</span></div>
+                        <i class="ph ph-arrow-right arrow"></i>
+                    </a>
+                    <a href="producao.html" class="quick-link">
+                        <div class="link-icon bg-red-light"><i class="ph ph-chef-hat text-red"></i></div>
+                        <div class="link-text"><strong>Produção</strong><span>Acompanhar produção</span></div>
+                        <i class="ph ph-arrow-right arrow"></i>
+                    </a>
+                    <a href="balcao.html" class="quick-link">
+                        <div class="link-icon bg-red-light"><i class="ph ph-storefront text-red"></i></div>
+                        <div class="link-text"><strong>Balcão</strong><span>Expedição e pesagem</span></div>
+                        <i class="ph ph-arrow-right arrow"></i>
+                    </a>
+                    <a href="financeiro.html" class="quick-link">
+                        <div class="link-icon bg-red-light"><i class="ph ph-check-circle text-red"></i></div>
+                        <div class="link-text"><strong>Financeiro</strong><span>Aprovar PIX</span></div>
+                        <i class="ph ph-arrow-right arrow"></i>
+                    </a>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-icon bg-red"><i class="ph ph-shopping-bag"></i></div>
+                        <span>Pedidos p/ hoje</span>
+                        <h3>4</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-green"><i class="ph ph-currency-dollar"></i></div>
+                        <span>Faturamento do dia</span>
+                        <h3>R$ 0,00</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-orange"><i class="ph ph-trend-up"></i></div>
+                        <span>Faturamento do mês</span>
+                        <h3>R$ 108,00</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-blue"><i class="ph ph-chef-hat"></i></div>
+                        <span>Em produção</span>
+                        <h3>3</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-purple"><i class="ph ph-check-circle"></i></div>
+                        <span>Aguardando PIX</span>
+                        <h3 id="metricPixCount">1</h3>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-icon bg-teal"><i class="ph ph-package"></i></div>
+                        <span>Aguardando retirada</span>
+                        <h3 id="metricReadyCount">1</h3>
+                    </div>
+                </div>
+
+                <div class="charts-and-orders-grid">
+                    <div class="chart-container">
+                        <h3>Faturamento dos últimos 7 dias</h3>
+                        <div class="placeholder-chart bar-chart"></div>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Itens por setor</h3>
+                        <div class="placeholder-chart pie-chart"></div>
+                    </div>
+                </div>
+
+                <div class="upcoming-orders">
+                    <h3>Próximos pedidos</h3>
+                    <div class="order-list">
+                        <div class="order-row">
+                            <div class="order-left">
+                                <div class="order-time-icon bg-red-light"><i class="ph ph-clock text-red"></i></div>
+                                <div>
+                                    <strong>PED-1042 · Escola Proativa</strong>
+                                    <span>Entrega 13/10/2026 às 06:30</span>
+                                </div>
+                            </div>
+                            <div class="order-right">
+                                <strong>R$ 135,00</strong>
+                                <span class="badge-status status-blue">Em produção</span>
+                            </div>
+                        </div>
+
+                        <div class="order-row">
+                            <div class="order-left">
+                                <div class="order-time-icon bg-red-light"><i class="ph ph-clock text-red"></i></div>
+                                <div>
+                                    <strong>PED-1043 · Empresa Diamante</strong>
+                                    <span>Entrega 13/10/2026 às 07:00</span>
+                                </div>
+                            </div>
+                            <div class="order-right">
+                                <strong>R$ 480,00</strong>
+                                <span class="badge-status status-blue">Em produção</span>
+                            </div>
+                        </div>
+
+                        <div class="order-row">
+                            <div class="order-left">
+                                <div class="order-time-icon bg-red-light"><i class="ph ph-clock text-red"></i></div>
+                                <div>
+                                    <strong>PED-1044 · Maria Silva (Avulso)</strong>
+                                    <span>Entrega 13/10/2026 às 08:00</span>
+                                </div>
+                            </div>
+                            <div class="order-right">
+                                <strong>R$ 58,60</strong>
+                                <span class="badge-status status-yellow">Aguard. PIX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="assets/js/controllers/dashboard.controller.js"></script>
+</body>
+
+</html>

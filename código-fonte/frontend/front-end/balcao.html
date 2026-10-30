@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balcão - Padaria Vitória</title>
+    <link rel="icon" type="image/jpeg" href="assets/img/logo-padaria-vitoria.jpeg">
+    <script>
+        (function () {
+            if (localStorage.getItem('padariaDarkMode') === 'true') {
+                document.documentElement.classList.add('dark-mode');
+            }
+            if (localStorage.getItem('sidebarCollapsed') === 'true') {
+                document.documentElement.classList.add('sidebar-collapsed');
+            }
+        })();
+    </script>
+    <style>html.dark-mode,html.dark-mode body{background-color:#0A0A0A;color:#FFFFFF;color-scheme:dark}</style>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/balcao.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="dashboard.html" class="sidebar-brand" aria-label="Padaria Vitória - Ir para o Dashboard">
+                    <img src="assets/img/logo-padaria-vitoria.jpeg" alt="Logo Padaria Vitória" class="sidebar-logo">
+                    <div class="sidebar-brand-text">
+                        <strong>Padaria Vitória</strong>
+                        <span>Gestão &amp; Pedidos</span>
+                    </div>
+                </a>
+                <button class="btn-icon" id="toggleSidebar" aria-label="Alternar menu lateral">
+                    <i class="ph ph-list"></i>
+                </button>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="dashboard.html" class="menu-item"><i class="ph ph-squares-four"></i><span>Dashboard</span></a>
+                <a href="recorrencia.html" class="menu-item"><i class="ph ph-buildings"></i><span>Recorrência</span></a>
+                <a href="producao.html" class="menu-item"><i class="ph ph-chef-hat"></i><span>Produção</span></a>
+                <a href="balcao.html" class="menu-item active"><i class="ph ph-storefront"></i><span>Balcão</span></a>
+                <a href="financeiro.html" class="menu-item"><i class="ph ph-check-circle"></i><span>Financeiro</span></a>
+                <a href="produtos.html" class="menu-item"><i class="ph ph-package"></i><span>Produtos</span></a>
+                <a href="relatorios.html" class="menu-item"><i class="ph ph-chart-bar"></i><span>Relatórios</span></a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="configuracoes.html" class="menu-item"><i class="ph ph-gear"></i><span>Configurações</span></a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="btn-icon mobile-menu-btn" aria-label="Menu"><i class="ph ph-list"></i></button>
+                    <h2 class="page-title">Balcão</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="notification-wrapper">
+                        <button class="btn-icon" id="notificationBell">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge" id="globalNavBadge">2</span>
+                        </button>
+                        
+                        <!-- Dropdown de Notificações -->
+                        <div class="notification-dropdown" id="notificationDropdown">
+                            <div class="dropdown-header">
+                                <span>ALERTAS</span>
+                                <small id="notifTotalCount">2 no total</small>
+                            </div>
+                            <div class="dropdown-filters" id="notifFilters">
+                                <span class="filter-tag active" data-filter="all">Todos</span>
+                                <span class="filter-tag" data-filter="pix"><span class="dot warning"></span> PIX</span>
+                                <span class="filter-tag" data-filter="entrega"><span class="dot success"></span> Entrega</span>
+                            </div>
+                            <div class="dropdown-list" id="notifList">
+                                <!-- Os itens serão injetados aqui pelo JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Perfil de Usuário com Dropdown -->
+                    <div class="user-profile" id="userProfileBtn">
+                        <div class="avatar bg-red" id="topAvatar">GE</div>
+                        <div class="user-info">
+                            <strong id="topName">Gerência</strong>
+                            <span id="topRole">Gerencia</span>
+                        </div>
+
+                        <!-- O Pop-up do Perfil -->
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <div class="profile-dropdown-header">
+                                <div class="avatar avatar-lg bg-red" id="dropAvatar">GE</div>
+                                <div>
+                                    <strong id="dropName">Gerência</strong>
+                                    <span class="text-muted" id="dropLogin">@gerencia</span>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-body">
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Função</span>
+                                    <strong id="dropRoleText">Gerencia</strong>
+                                </div>
+                                <div class="profile-info-row">
+                                    <span class="text-muted">Login</span>
+                                    <strong id="dropLoginText">@gerencia</strong>
+                                </div>
+                            </div>
+                            <div class="profile-dropdown-footer">
+                                <button class="btn-logout" id="btnLogout">
+                                    <i class="ph ph-sign-out"></i> Sair do sistema
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="balcao-layout">
+                    <div class="queue-panel">
+                        <div class="queue-header">
+                            <h3>Fila de Montagem</h3>
+                            <span class="queue-count">1</span>
+                        </div>
+                        <div class="search-container small-search">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="searchQueue" placeholder="Buscar pedido...">
+                        </div>
+                        <div class="queue-list">
+                            <div class="queue-card active" data-ped="1040">
+                                <div class="queue-card-top">
+                                    <strong>PED-1040</strong>
+                                    <span class="badge-time bg-red">06:00</span>
+                                </div>
+                                <span class="queue-client">Empresa Diamante</span>
+                                <small class="queue-items">2 itens · R$ 76,00</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="order-panel" id="orderPanel">
+                        <div class="order-panel-header">
+                            <div>
+                                <h2>PED-1040 · Empresa Diamante</h2>
+                                <p>Entrega 13/10/2026 às 06:00 · <span class="text-gray">Recorrente</span></p>
+                            </div>
+                            <button class="btn-primary" id="btnAddProduct">
+                                <i class="ph ph-plus"></i> Adicionar
+                            </button>
+                        </div>
+
+                        <div class="progress-section">
+                            <div class="progress-info">
+                                <span class="text-warning">
+                                    <i class="ph ph-scales"></i> Pesagem:
+                                    <span id="weighedCount">0</span> de <span id="totalWeightItems">1</span>
+                                </span>
+                                <span id="progressPercent">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progressBar"></div>
+                            </div>
+                        </div>
+
+                        <div class="order-items-list" id="orderItemsList">
+                            <div class="balcao-item-card pending-weight" data-type="weight" data-price="14.90">
+                                <div class="item-card-header">
+                                    <strong>Pão Francês</strong>
+                                </div>
+                                <div class="item-card-body">
+                                    <div class="weight-input-group">
+                                        <input type="text" class="input-weight" value="0,000">
+                                        <span>kg = <strong class="item-total-price">R$ 0,00</strong></span>
+                                    </div>
+                                    <div class="weight-actions">
+                                        <button class="btn-weight-add" data-add="0.100">+100g</button>
+                                        <button class="btn-weight-add" data-add="0.500">+500g</button>
+                                        <button class="btn-weight-add" data-add="1.000">+1kg</button>
+                                        <button class="btn-weight-clear">Zerar</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="balcao-item-card fixed-item" data-type="unit" data-total="76.00">
+                                <div class="item-card-header no-border">
+                                    <strong>Bolo de Fubá</strong>
+                                    <div class="item-fixed-price">
+                                        <span class="text-muted">2x</span>
+                                        <strong>R$ 76,00</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="return-action-container">
+                            <button class="btn-return-production" id="btnReturnProd">
+                                <i class="ph ph-arrow-u-up-left"></i> Devolver à produção
+                            </button>
+                        </div>
+
+                        <div class="order-panel-footer">
+                            <div class="totals-row">
+                                <span class="text-muted">Total atualizado</span>
+                                <strong class="total-val" id="grandTotal">R$ 76,00</strong>
+                            </div>
+                            <div class="totals-row">
+                                <span class="text-muted">Sinal pago (PIX)</span>
+                                <span class="text-muted">R$ 0,00</span>
+                            </div>
+                            <div class="totals-row highlight">
+                                <strong>Saldo devedor</strong>
+                                <strong class="text-red" id="saldoTotal">R$ 76,00</strong>
+                            </div>
+                            <button class="btn-charge btn-green" id="btnCobrar">
+                                <i class="ph ph-wallet"></i> Cobrar e Liberar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modalAddProduct">
+        <div class="modal-content modal-md modal-flush">
+            <div class="modal-header-custom">
+                <h3><i class="ph ph-cube"></i> Adicionar produto</h3>
+                <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-search-sticky">
+                <div class="search-container full-width">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" id="searchCatalog" placeholder="Buscar produto...">
+                </div>
+            </div>
+            <div class="product-catalog-list">
+                <div class="catalog-item">
+                    <div class="catalog-img bg-gray-light"><i class="ph ph-image text-gray"></i></div>
+                    <div class="catalog-info">
+                        <strong>Croissant Manteiga</strong>
+                        <span>Padaria · R$ 6,50</span>
+                    </div>
+                    <button class="btn-icon text-red add-to-order" data-name="Croissant Manteiga" data-type="unit" data-price="6.50">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </div>
+                <div class="catalog-item">
+                    <div class="catalog-img bg-gray-light"><i class="ph ph-image text-gray"></i></div>
+                    <div class="catalog-info">
+                        <strong>Frios (Presunto)</strong>
+                        <span>Salgados · R$ 49,90/kg</span>
+                    </div>
+                    <button class="btn-icon text-red add-to-order" data-name="Frios (Presunto)" data-type="weight" data-price="49.90">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalReturn">
+        <div class="modal-content modal-md">
+            <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h3 class="modal-title text-red"><i class="ph ph-arrow-u-up-left"></i> Devolver à Produção</h3>
+            </div>
+            <p class="modal-desc">
+                Registre a falta de produtos. Um novo pedido de <strong>reposição</strong> será criado para o setor selecionado, com prioridade na fila de produção.
+            </p>
+
+            <div class="form-group">
+                <label>Setor responsável</label>
+                <div class="sector-radio-group">
+                    <label class="sector-radio"><input type="radio" name="sector_return" value="padaria" checked><span>Padaria</span></label>
+                    <label class="sector-radio"><input type="radio" name="sector_return" value="salgados"><span>Salgados</span></label>
+                    <label class="sector-radio"><input type="radio" name="sector_return" value="confeitaria"><span>Confeitaria</span></label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="text-red" for="returnReason">O que está faltando?</label>
+                <textarea id="returnReason" class="input-danger" rows="3" placeholder="Ex: 10 pães franceses, 2 bolos de chocolate..."></textarea>
+            </div>
+
+            <div class="modal-footer flex-end">
+                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
+                <button class="btn-primary btn-soft" id="btnSendReturn">Enviar à produção</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalCharge">
+        <div class="modal-content modal-md">
+            <button class="modal-close" aria-label="Fechar"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <h3 class="modal-title"><i class="ph ph-check-circle text-green"></i> Confirmação de Cobrança</h3>
+            </div>
+
+            <div class="charge-summary">
+                <p>Pedido <strong>PED-1040</strong> · Empresa Diamante</p>
+                <div class="summary-details">
+                    <div class="totals-row"><span class="text-muted">Itens do pedido</span><strong id="confirmItems">2 itens</strong></div>
+                    <div class="totals-row"><span class="text-muted">Total atualizado</span><strong id="confirmTotal">R$ 76,00</strong></div>
+                    <div class="totals-row"><span class="text-muted">Sinal pago (PIX)</span><span>R$ 0,00</span></div>
+                    <div class="totals-row highlight"><strong>Saldo devedor</strong><strong class="text-red" id="confirmSaldo">R$ 76,00</strong></div>
+                </div>
+                <div class="warning-box bg-orange-light text-orange">
+                    Confirmar o recebimento de <strong id="confirmWarnVal">R$ 76,00</strong> e liberar a mercadoria?
+                </div>
+            </div>
+
+            <div class="modal-footer flex-end">
+                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
+                <button class="btn-green" id="btnConfirmCharge">Confirmar e liberar</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="assets/js/controllers/balcao.controller.js"></script>
+</body>
+
+</html>
