@@ -30,8 +30,8 @@ Os indicadores são apresentados nas telas de **Dashboard** e **Relatórios** do
 
 **Faturamento dos últimos 7 dias e itens por setor (Dashboard):**
 
-![Dashboard](documentação/imagem/telas-padaria-vitoria/setores/admin/2.dashboard/admin-dashboard.png)
+![Dashboard](imagem/telas-padaria-vitoria/setores/admin/2.dashboard/admin-dashboard.png)
 
 **Faturamento por setor e pedidos por status (Relatórios):**
 
-![Relatórios](documentação/imagem/telas-padaria-vitoria/setores/admin/8.relatorios/relatorios.png)
+![Relatórios](imagem/telas-padaria-vitoria/setores/admin/8.relatorios/relatorios.png)

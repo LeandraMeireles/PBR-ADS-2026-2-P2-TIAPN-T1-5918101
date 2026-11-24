@@ -12,7 +12,7 @@ A produção é dividida entre **padaria, confeitaria e salgados**. Cada setor c
 
 Os pedidos recorrentes de empresas e escolas são lembrados e registrados manualmente a cada entrega, e os sinais pagos via PIX são conferidos pela gerência no aplicativo do banco e anotados à parte.
 
-![Modelo AS-IS](documentação/imagem/telas-padaria-vitoria/diagramas/AS-IS.png)
+![Modelo AS-IS](imagem/telas-padaria-vitoria/diagramas/AS-IS.png)
 
 **Gargalos identificados:**
 
@@ -30,9 +30,9 @@ A proposta substitui o quadro físico e as anotações pelo **SIPO (Sistema Web 
 - cada **setor de produção** vê apenas os seus itens, ordenados por dia e horário de entrega, e atualiza o status com um clique;
 - o **balcão** recebe na fila de montagem apenas os pedidos prontos, confere os itens, registra a pesagem e liquida o saldo; se faltar algo, devolve o pedido ao setor com o motivo registrado.
 
-![Fluxo proposto](documentação/imagem/telas-padaria-vitoria/diagramas/Fluxoproposto.png)
+![Fluxo proposto](imagem/telas-padaria-vitoria/diagramas/Fluxoproposto.png)
 
-![Modelo TO-BE](documentação/imagem/telas-padaria-vitoria/diagramas/TO-BE.png)
+![Modelo TO-BE](imagem/telas-padaria-vitoria/diagramas/TO-BE.png)
 
 **Oportunidades de melhoria:**
 
@@ -48,10 +48,10 @@ A proposta substitui o quadro físico e as anotações pelo **SIPO (Sistema Web 
 
 ### 3.3. Modelagem dos processos
 
-**[PROCESSO 1 — Gestão de pedidos recorrentes](documentação/processo/processo-1-gestao-de-pedidos-recorrentes.md "Detalhamento do Processo 1.")** — A gerência cadastra a recorrência do cliente (empresa ou escola), com dias, horário e produtos. A cada data de fornecimento, o pedido é gerado e enviado à produção. A gerência pode editar, pular a entrega do dia, pausar, reativar ou cancelar a recorrência.
+**[PROCESSO 1 — Gestão de pedidos recorrentes](processo/processo-1-gestao-de-pedidos-recorrentes.md "Detalhamento do Processo 1.")** — A gerência cadastra a recorrência do cliente (empresa ou escola), com dias, horário e produtos. A cada data de fornecimento, o pedido é gerado e enviado à produção. A gerência pode editar, pular a entrega do dia, pausar, reativar ou cancelar a recorrência.
 
-**[PROCESSO 2 — Produção por setor](documentação/processo/processo-2-producao-por-setor.md "Detalhamento do Processo 2.")** — O pedido é dividido entre padaria, confeitaria e salgados. Cada setor visualiza os seus itens, marca-os como *em preparo* e depois como *concluído*. Pedidos com o prazo vencido são sinalizados como atrasados. Quando todos os setores concluem, o pedido segue para o balcão.
+**[PROCESSO 2 — Produção por setor](processo/processo-2-producao-por-setor.md "Detalhamento do Processo 2.")** — O pedido é dividido entre padaria, confeitaria e salgados. Cada setor visualiza os seus itens, marca-os como *em preparo* e depois como *concluído*. Pedidos com o prazo vencido são sinalizados como atrasados. Quando todos os setores concluem, o pedido segue para o balcão.
 
-**[PROCESSO 3 — Conferência e liquidação no balcão](documentação/processo/processo-3-conferencia-e-liquidacao-no-balcao.md "Detalhamento do Processo 3.")** — O balconista seleciona o pedido na fila de montagem, confere os itens e registra a pesagem dos produtos vendidos por kg. Se houver pendência, devolve o pedido ao setor responsável com o motivo. Se estiver completo, cobra o saldo devedor e liquida o pedido.
+**[PROCESSO 3 — Conferência e liquidação no balcão](processo/processo-3-conferencia-e-liquidacao-no-balcao.md "Detalhamento do Processo 3.")** — O balconista seleciona o pedido na fila de montagem, confere os itens e registra a pesagem dos produtos vendidos por kg. Se houver pendência, devolve o pedido ao setor responsável com o motivo. Se estiver completo, cobra o saldo devedor e liquida o pedido.
 
-**[PROCESSO 4 — Aprovação de sinal e faturamento](documentação/processo/processo-4-aprovacao-de-sinal-e-faturamento.md "Detalhamento do Processo 4.")** — Para pedidos que exigem sinal, a gerência confere o PIX recebido e aprova ou rejeita o pagamento no sistema. Os valores faturados ficam disponíveis para consulta e exportação por empresa.
+**[PROCESSO 4 — Aprovação de sinal e faturamento](processo/processo-4-aprovacao-de-sinal-e-faturamento.md "Detalhamento do Processo 4.")** — Para pedidos que exigem sinal, a gerência confere o PIX recebido e aprova ou rejeita o pagamento no sistema. Os valores faturados ficam disponíveis para consulta e exportação por empresa.

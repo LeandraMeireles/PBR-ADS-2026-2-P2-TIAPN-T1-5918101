@@ -46,15 +46,15 @@ Abra `código-fonte/padaria-vitoria-catalogo/index.html` no navegador ou com o L
 # Documentação
 
 <ol>
-<li><a href="1-Contexto.md"> Documentação de Contexto</a></li>
-<li><a href="2-Especificação.md"> Especificação do Projeto</a></li>
-<li><a href="3-Modelagem-Processos-Negócio.md"> Modelagem dos Processos de Negócio</a></li>
-<li><a href="4-Projeto-Solucao.md"> Projeto da Solução</a></li>
-<li><a href="5-Planejamento-Projeto.md"> Planejamento do Projeto</a></li>
-<li><a href="6-Interface-Sistema.md"> Interface do Sistema</a></li>
-<li><a href="7-Indicadores.md"> Indicadores de Desempenho</a></li>
-<li><a href="8-Conclusão.md"> Conclusão</a></li>
-<li><a href="9-Referências.md"> Referências</a></li>
+<li><a href="documentação/1-Contexto.md"> Documentação de Contexto</a></li>
+<li><a href="documentação/2-Especificação.md"> Especificação do Projeto</a></li>
+<li><a href="documentação/3-Modelagem-Processos-Negócio.md"> Modelagem dos Processos de Negócio</a></li>
+<li><a href="documentação/4-Projeto-Solucao.md"> Projeto da Solução</a></li>
+<li><a href="documentação/5-Planejamento-Projeto.md"> Planejamento do Projeto</a></li>
+<li><a href="documentação/6-Interface-Sistema.md"> Interface do Sistema</a></li>
+<li><a href="documentação/7-Indicadores.md"> Indicadores de Desempenho</a></li>
+<li><a href="documentação/8-Conclusão.md"> Conclusão</a></li>
+<li><a href="documentação/9-Referências.md"> Referências</a></li>
 </ol>
 
 # Código

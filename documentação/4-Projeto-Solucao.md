@@ -37,7 +37,7 @@ flowchart LR
 | Balcão | `GET /balcao/pedidos`, `POST /balcao/pedidos/{id}/devolucao`, `POST /balcao/pedidos/{id}/liquidar` | Balcão e Gerência |
 | Financeiro | `GET /financeiro/pix`, `POST /financeiro/pix/{id}/{decisão}`, `GET /financeiro/faturamento`, `GET /financeiro/faturamento/exportar` | Gerência |
 
-O contrato completo da API está em [BACKEND-DOCUMENTACAO.md](código-fonte/backend/docs/BACKEND-DOCUMENTACAO.md).
+O contrato completo da API está em [BACKEND-DOCUMENTACAO.md](../código-fonte/backend/docs/BACKEND-DOCUMENTACAO.md).
 
 ### 4.2. Protótipos de telas
 
@@ -58,7 +58,7 @@ O protótipo das telas foi construído na plataforma **Base44** — disponível 
 
 Para atender aos requisitos de usabilidade (RNF-004 e RNF-005), as telas usam menu lateral fixo, cartões com informações resumidas, botões grandes de ação (como **Pronto**, **Aprovar** e **Rejeitar**) e cores para indicar o status. Os perfis de produção veem apenas a tela de produção do seu setor, o que reduz a quantidade de opções para quem está no preparo.
 
-![Dashboard](documentação/imagem/telas-padaria-vitoria/setores/admin/2.dashboard/admin-dashboard.png)
+![Dashboard](imagem/telas-padaria-vitoria/setores/admin/2.dashboard/admin-dashboard.png)
 
 As demais telas estão descritas em [Interface do Sistema](6-Interface-Sistema.md).
 
@@ -219,7 +219,7 @@ Chaves primárias estão sublinhadas e chaves estrangeiras indicadas com `→`.
 
 #### 4.3.3 Modelo Físico
 
-Script de criação das tabelas cuja estrutura já está documentada. O script completo deve ser salvo em um arquivo `.sql` na pasta [código-fonte/db](código-fonte/db).
+Script de criação das tabelas cuja estrutura já está documentada. O script completo deve ser salvo em um arquivo `.sql` na pasta [código-fonte/db](../código-fonte/db).
 
 ```sql
 CREATE TABLE setor (
