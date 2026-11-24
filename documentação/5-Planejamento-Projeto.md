@@ -29,7 +29,7 @@ Os papéis abaixo foram mantidos durante todo o projeto:
 - Apresentação para a turma: Maria Heloiza Amorim Xavier e Andrew Kaique Ferreira de Paula
 
 #### Sprint 4 — Desenvolvimento da aplicação
-- Banco de dados: Leandra Vitória Meireles Lopes
+- Banco de dados: Leandra Vitória Meireles Lopes e Maria Heloiza Amorim Xavier
 - Desenvolvedora _back-end_: Letícia Soares Gonçalves
 - Desenvolvedor _front-end_: Andrew Kaique Ferreira de Paula
 - Catálogo digital: Ana Clara Bretz Ferreira
@@ -73,7 +73,7 @@ Atualizado em: 24/11/2026
 
 | Responsável   | Tarefa/Requisito | Iniciado em    | Prazo      | Status | Terminado em    |
 | :----         |    :----         |      :----:    | :----:     | :----: | :----:          |
-| Leandra       | Banco de dados MySQL | 01/10/2026 | 15/11/2026 | ✔️ | 27/10/2026 |
+| Leandra e Maria Heloiza | Banco de dados MySQL | 01/10/2026 | 15/11/2026 | ✔️ | 27/10/2026 |
 | Letícia       | Back-end (API ASP.NET Core) | 01/10/2026 | 15/11/2026 | ✔️ | 22/10/2026 |
 | Andrew        | Front-end | 01/10/2026 | 15/11/2026 | ✔️ | 27/10/2026 |
 | Ana Clara     | Catálogo digital | 01/10/2026 | 15/11/2026 | ✔️ | 30/10/2026 |
