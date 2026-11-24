@@ -1,6 +1,6 @@
 # 💻 Organização do Código-Fonte — Padaria Vitória
 
-Este diretório contém a estrutura planejada para a organização do código-fonte do **Sistema Web da Padaria Vitória**, desenvolvido pelo grupo **Pãogramação**, no Trabalho Interdisciplinar do curso de Sistemas de Informação da PUC Minas.
+Este diretório contém a estrutura planejada para a organização do código-fonte do **SIPO (Sistema Web Integrado de Pedidos e Operações)** da Padaria Vitória, desenvolvido pelo grupo **Pãogramação**, no Trabalho Interdisciplinar do curso de Sistemas de Informação da PUC Minas.
 
 A organização está dividida em duas partes principais: **Frontend** e **Backend**, permitindo separar a interface visual das regras de negócio e do processamento das informações.
 
@@ -144,15 +144,25 @@ O Frontend apresenta as informações e recebe as ações dos usuários. Os serv
 
 ## 🛠️ Tecnologias e Implementação
 
-O sistema foi desenvolvido utilizando a plataforma **Base44**.
+O protótipo das telas foi construído na plataforma **Base44** e serviu de referência para a implementação. O sistema em si utiliza:
 
-A estrutura apresentada neste README é uma proposta de organização do código-fonte. As pastas deverão ser utilizadas ou adaptadas conforme os arquivos reais da aplicação.
+| Camada | Tecnologia |
+|---|---|
+| Front-end | HTML5, CSS3 e JavaScript (ES6), sem frameworks |
+| Back-end | C# com ASP.NET Core Web API (.NET 10), em `backend/` |
+| Banco de dados | MySQL (hospedado no Aiven), scripts em `db/` |
+| Autenticação | JWT Bearer, com senhas protegidas por BCrypt |
+| Catálogo digital | Site estático em `padaria-vitoria-catalogo/`, com pedido via WhatsApp |
 
-> **Importante:** a presença da pasta `backend/` não significa que existe um servidor próprio implementado. Algumas funcionalidades podem ser executadas pelos serviços disponibilizados pelo Base44.
+A estrutura de pastas apresentada neste README é uma proposta de organização. As pastas deverão ser utilizadas ou adaptadas conforme os arquivos reais da aplicação — o back-end, por exemplo, segue a organização do ASP.NET Core (Controllers, Services, Repositories, Models e DTOs), documentada em [BACKEND-DOCUMENTACAO.md](backend/docs/BACKEND-DOCUMENTACAO.md).
 
 ## 🌐 Acesso ao Sistema
 
+O sistema ainda não está publicado em um endereço definitivo. Para executá-lo localmente, siga as instruções do [README principal](../README.md) do repositório.
 
+O **protótipo navegável** das telas, construído no Base44, está disponível em:
+
+🔗 https://vitoria-padaria.base44.app
 
 ---
 

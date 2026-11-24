@@ -1,24 +1,27 @@
 cff-version: 1.0.1
 message: Please cite this software using these metadata.
-title: 
+title: "SIPO: Sistema Web Integrado de Pedidos e Operações da Padaria Vitória"
 authors:
-  - family-names: "Ferreira"
-    given-names: "Ana Clara Bretz
-  - family-names: "de Paula"
-    given-names: "Andrew Kaique Ferreira"
-  - family-names: "Lopes"
-    given-names: "Leandra Vitória Meireles"
-  - family-names: "Gonçalves"
-    given-names: "Letícia Soares"
-  - family-names: "Xavier"
-    given-names: "Maria Heloiza Amorim"
-    keywords:
-  - "Trabalho Interdisciplinar"
-  - "Sistemas de Informação"
-  - "Gestão de Pedidos"
-  - "Gestão Operacional"
-  - "Padaria Vitória"
-repository-code: 
+  - family-names: Bretz Ferreira
+    given-names: Ana Clara
+  - family-names: Kaique Ferreira de Paula
+    given-names: Andrew
+  - family-names: Vitoria Meireles Lopes
+    given-names: Leandra
+  - family-names: Soares Gonçalves
+    given-names: Letícia
+  - family-names: Amorim Xavier
+    given-names: Maria Heloiza
+  - family-names: Albergaria Amaral
+    given-names: Gleisson
+    affiliation: PUC Minas
+keywords:
+  - Padaria
+  - Gestão de Encomendas
+  - Gestão de Pedidos
+  - Sistema Web
+  - Modelagem de Processos
+repository-code: "https://github.com/LeandraMeireles/TrabalhoInterdisciplinar-PadariaVitoria"
 license: CC-BY-4.0
 version: 1.0.0
-date-released:
+date-released: "2026-11-24"
