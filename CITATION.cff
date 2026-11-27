@@ -14,14 +14,14 @@ authors:
     given-names: Maria Heloiza
   - family-names: Albergaria Amaral
     given-names: Gleisson
-    affiliation: PUC Minas
+    affiliation: Pontifícia Universidade Católica do Minas Gerais (PUC Minas)
 keywords:
   - Padaria
   - Gestão de Encomendas
   - Gestão de Pedidos
   - Sistema Web
   - Modelagem de Processos
-repository-code: "https://github.com/LeandraMeireles/TrabalhoInterdisciplinar-PadariaVitoria"
+repository-code: "https://github.com/LeandraMeireles/PBR-ADS-2026-2-P2-TIAPN-T1-5918101"
 license: CC-BY-4.0
 version: 1.0.0
 date-released: "2026-11-24"
