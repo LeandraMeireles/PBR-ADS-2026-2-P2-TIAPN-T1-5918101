@@ -1,21 +1,7 @@
-import { STORAGE_KEYS } from './config.js';
+import { STORAGE_KEYS, ENDPOINTS, API_CONFIG } from './config.js';
+import { HttpClient } from './http.client.js';
 
-const DEFAULT_NOTIFICATIONS = Object.freeze([
-    {
-        id: 1,
-        type: 'pix',
-        text: '1 comprovante(s) PIX aguardando aprovação',
-        statusColor: 'warning',
-        targetUrl: 'financeiro.html'
-    },
-    {
-        id: 2,
-        type: 'entrega',
-        text: '1 pedido(s) prontos p/ entrega',
-        statusColor: 'success',
-        targetUrl: 'balcao.html'
-    }
-]);
+const DEFAULT_NOTIFICATIONS = Object.freeze([]);
 
 class AppStore {
     constructor() {
@@ -81,6 +67,29 @@ class AppStore {
         this.state.notifications = this.state.notifications.filter(item => item.type !== type);
         this.saveNotifications(this.state.notifications);
         this.notify();
+    }
+
+    addNotification(notification) {
+        // Evita duplicata pelo tipo
+        const jaExiste = this.state.notifications.some(n => n.type === notification.type);
+        if (jaExiste) return;
+        this.state.notifications = [...this.state.notifications, notification];
+        this.saveNotifications(this.state.notifications);
+        this.notify();
+    }
+
+    async syncNotifications() {
+        if (!API_CONFIG.useLiveApi) return;
+        try {
+            const list = await HttpClient.get(ENDPOINTS.NOTIFICACOES);
+            if (Array.isArray(list)) {
+                this.state.notifications = list;
+                this.saveNotifications(list);
+                this.notify();
+            }
+        } catch {
+            // Mantém notificações atuais se falhar
+        }
     }
 }
 

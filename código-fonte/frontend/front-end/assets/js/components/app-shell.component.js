@@ -3,13 +3,20 @@ import { closeAllModals } from '../core/dom.js';
 import { initSidebarComponent } from './sidebar.component.js';
 import { initNotificationComponent } from './notification.component.js';
 import { initProfileComponent } from './profile.component.js';
+import { AuthService } from '../services/auth.service.js';
 
 export function initAppShell() {
+    // Garante que o usuário está autenticado e tem acesso à página atual.
+    // Se não estiver, redireciona antes de qualquer renderização.
+    const user = AuthService.enforcePageAccess();
+    if (!user) return;
+
     initThemeMode();
     initSidebarComponent();
     initNotificationComponent();
     initProfileComponent();
     initGlobalModalHandlers();
+    appStore.syncNotifications();
 }
 
 function initThemeMode() {

@@ -6,5 +6,5 @@ public interface IBalcaoService
 {
     IReadOnlyList<PedidoBalcaoResponse> Listar();
     PedidoBalcaoResponse? Devolver(int pedidoId, string setor, string motivo);
-    PedidoBalcaoResponse? Liquidar(int pedidoId, decimal total);
+    PedidoBalcaoResponse? Liquidar(int pedidoId, LiquidarRequest request);
 }

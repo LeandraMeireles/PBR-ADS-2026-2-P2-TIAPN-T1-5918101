@@ -5,7 +5,7 @@
  */
 
 import { initAppShell } from '../components/app-shell.component.js';
-import { AuthService } from '../services/auth.service.js';
+import { AuthService, PERFIS } from '../services/auth.service.js';
 import { appStore } from '../core/store.js';
 import { createElement } from '../core/dom.js';
 
@@ -32,7 +32,7 @@ class ConfiguracoesController {
     // ==========================================
     applyRoleBasedAccess() {
         const user = AuthService.getCurrentUser();
-        const isGerencia = user.login === 'gerencia';
+        const isGerencia = user?.perfil === PERFIS.GERENCIA;
 
         if (!isGerencia) {
             if (this.tabUsuarios) this.tabUsuarios.style.display = 'none';

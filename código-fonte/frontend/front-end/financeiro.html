@@ -122,63 +122,27 @@
                 <div class="financeiro-section">
                     <div class="section-header inline-header">
                         <h2>Aprovações PIX</h2>
-                        <span class="badge-status status-yellow" id="pixPendingCount">1 pendentes</span>
+                        <span class="badge-status status-yellow" id="pixPendingCount">0 pendentes</span>
+                        <p class="section-subtitle">Apenas pedidos avulsos exigem sinal de 50% via PIX. Empresas em recorrência possuem contrato de faturamento mensal.</p>
                     </div>
 
                     <div class="empty-state-box is-hidden" id="pixEmptyState">
                         Nenhuma aprovação pendente. 🎉
                     </div>
 
-                    <div class="pix-approval-card" id="pixCard1044">
-                        <div class="pix-card-header flex-between">
-                            <div>
-                                <strong class="text-red pix-order-code">PED-1044</strong>
-                                <h3 class="pix-client-name">Maria Silva (Avulso)</h3>
-                                <span class="pix-meta-text">Pedido recorrente? Não</span>
-                            </div>
-                            <div class="pix-amount-box">
-                                <span class="pix-meta-text">Sinal 50% (PIX)</span>
-                                <strong class="text-warning pix-amount-value">R$ 29,30</strong>
-                                <span class="pix-delivery-time"><i class="ph ph-clock"></i> Entrega 08:00</span>
-                            </div>
-                        </div>
-
-                        <div class="pix-card-body">
-                            <div class="pix-details-box">
-                                <h4>Detalhes do pedido</h4>
-                                <p>Valor total: <strong>R$ 58,60</strong></p>
-                                <p>Sinal recebido: <strong>R$ 29,30</strong></p>
-                                <p>Saldo na retirada: <strong>R$ 29,30</strong></p>
-                                <ul>
-                                    <li>6x Croissant Manteiga</li>
-                                    <li>4x Sonho de Creme</li>
-                                </ul>
-                            </div>
-                            <div class="pix-receipt-box">
-                                <div class="receipt-header"><i class="ph ph-image"></i> Comprovante PIX</div>
-                                <div class="receipt-image-placeholder">
-                                    <i class="ph ph-image"></i>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="pix-card-actions">
-                            <button class="btn-green btn-approve" data-target="pixCard1044"><i class="ph ph-check"></i> Aprovar</button>
-                            <button class="btn-primary btn-reject" data-target="pixCard1044"><i class="ph ph-x"></i> Rejeitar</button>
-                        </div>
-                    </div>
+                    <div class="pix-cards-list" id="pixCardsContainer"></div>
                 </div>
 
                 <div class="financeiro-section">
                     <div class="section-header">
                         <h2>Exportação de Planilhas</h2>
-                        <p>Selecione uma ou mais empresas para exportar, ou escolha "Todas" para o consolidado da última competência.</p>
+                        <p>Selecione uma ou mais empresas recorrentes, "Pedidos Avulsos" ou escolha "Todas as categorias" para o relatório consolidado.</p>
                     </div>
 
                     <div class="export-container">
                         <div class="search-container full-width">
                             <i class="ph ph-magnifying-glass"></i>
-                            <input type="text" id="searchCompany" placeholder="Buscar empresa (mín. 3 caracteres)...">
+                            <input type="text" id="searchCompany" placeholder="Buscar empresa ou categoria (mín. 3 caracteres)...">
                         </div>
 
                         <div class="export-list" id="exportList">
@@ -186,8 +150,8 @@
                                 <input type="checkbox" class="export-checkbox" value="todas">
                                 <i class="ph ph-stack text-red"></i>
                                 <div class="export-item-info">
-                                    <strong>Todas as empresas</strong>
-                                    <small>Consolidado da última competência (setembro de 2026)</small>
+                                    <strong>Todas as categorias</strong>
+                                    <small>Consolidado completo de empresas recorrentes e pedidos avulsos</small>
                                 </div>
                             </label>
 
@@ -196,6 +160,7 @@
                                 <i class="ph ph-buildings text-muted"></i>
                                 <div class="export-item-info">
                                     <strong class="company-name">Empresa Diamante</strong>
+                                    <small>Contrato recorrente · faturamento mensal</small>
                                 </div>
                             </label>
 
@@ -204,19 +169,29 @@
                                 <i class="ph ph-buildings text-muted"></i>
                                 <div class="export-item-info">
                                     <strong class="company-name">Escola Proativa</strong>
+                                    <small>Contrato recorrente · faturamento mensal</small>
+                                </div>
+                            </label>
+
+                            <label class="export-item company-row export-item--avulso">
+                                <input type="checkbox" class="export-checkbox" value="avulso">
+                                <i class="ph ph-shopping-bag text-muted"></i>
+                                <div class="export-item-info">
+                                    <strong class="company-name">Pedidos Avulsos</strong>
+                                    <small>Pedidos independentes / não recorrentes</small>
                                 </div>
                             </label>
                         </div>
 
                         <div class="export-footer flex-between">
-                            <span class="text-muted"><span id="selectedCount">0</span> empresa(s) selecionada(s)</span>
+                            <span class="text-muted"><span id="selectedCount">0</span> categoria(s) selecionada(s)</span>
                             <div class="export-actions">
                                 <button class="btn-green" id="btnPreviewExport"><i class="ph ph-list-numbers"></i> Visualizar</button>
                                 <button class="btn-outline" id="btnExportCsv"><i class="ph ph-file-csv"></i> Exportar CSV</button>
                             </div>
                         </div>
                         <p class="export-hint">
-                            A visualização mostra os dados antes do download. O arquivo final é em CSV (abre no Excel) com empresa, data, produto, quantidade, unidade, preço unitário e total.
+                            A visualização mostra os dados antes do download. Pedidos independentes são agrupados em "Pedidos Avulsos". O arquivo final é em CSV (abre no Excel) com empresa/categoria, data, produto, quantidade, unidade, preço unitário e total.
                         </p>
                     </div>
                 </div>
@@ -234,7 +209,7 @@
                 <table class="preview-table">
                     <thead>
                         <tr>
-                            <th>Empresa</th>
+                            <th>Empresa / Categoria</th>
                             <th>Data</th>
                             <th>Produto</th>
                             <th>Qtd.</th>

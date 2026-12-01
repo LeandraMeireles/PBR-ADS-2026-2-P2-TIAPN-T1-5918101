@@ -1,10 +1,16 @@
 using PadariaVitoria.Api.DTOs.Producao;
+using PadariaVitoria.Api.Models.Balcao;
 using PadariaVitoria.Api.Models.Producao;
+using PadariaVitoria.Api.Repositories.Balcao;
 using PadariaVitoria.Api.Repositories.Producao;
+using PadariaVitoria.Api.Repositories.Produtos;
 
 namespace PadariaVitoria.Api.Services.Producao;
 
-public sealed class ProducaoService(IProducaoRepository repositorio) : IProducaoService
+public sealed class ProducaoService(
+    IProducaoRepository repositorio,
+    IBalcaoRepository balcaoRepositorio,
+    IProdutoRepository produtoRepositorio) : IProducaoService
 {
     public IReadOnlyList<PedidoProducaoResponse> Listar(string? setorFiltro)
     {
@@ -42,8 +48,53 @@ public sealed class ProducaoService(IProducaoRepository repositorio) : IProducao
         }
 
         alvo.Status = status;
-        repositorio.Atualizar(pedido);
+
+        var todosConcluidos = pedido.Setores.All(s => s.Status == StatusProducao.Concluido);
+        if (todosConcluidos)
+        {
+            pedido.Ativo = false;
+            repositorio.Atualizar(pedido);
+            EncaminharParaBalcao(pedido);
+        }
+        else
+        {
+            repositorio.Atualizar(pedido);
+        }
+
         return Mapear(pedido, pedido.Setores);
+    }
+
+    private void EncaminharParaBalcao(PedidoProducao pedido)
+    {
+        var existente = balcaoRepositorio.ObterPorId(pedido.PedidoId);
+        if (existente is not null)
+        {
+            // Caso tenha voltado de uma devolução, retorna para a fila do balcão preservando os itens originais.
+            if (existente.Status == StatusPedidoBalcao.Devolvido)
+            {
+                existente.Status = StatusPedidoBalcao.AguardandoMontagem;
+                existente.MotivoDevolucao = null;
+                existente.SetorDevolucao = null;
+                balcaoRepositorio.Atualizar(existente);
+            }
+            return;
+        }
+
+        var itens = PedidoItemHelper.ConverterParaBalcao(pedido.Setores, produtoRepositorio);
+        var novoPedidoBalcao = new PedidoBalcao
+        {
+            Id = pedido.PedidoId,
+            Codigo = pedido.Codigo,
+            Cliente = pedido.Cliente,
+            DataEntrega = pedido.DataEntrega,
+            HoraEntrega = pedido.HoraEntrega,
+            Tipo = pedido.Tipo,
+            Itens = itens,
+            SinalPago = pedido.SinalPago,
+            Status = StatusPedidoBalcao.AguardandoMontagem
+        };
+
+        balcaoRepositorio.Salvar(novoPedidoBalcao);
     }
 
     private static PedidoProducaoResponse Mapear(PedidoProducao pedido, IReadOnlyList<SetorProducao> setores) => new()
@@ -51,6 +102,7 @@ public sealed class ProducaoService(IProducaoRepository repositorio) : IProducao
         PedidoId = pedido.PedidoId,
         Codigo = pedido.Codigo,
         Cliente = pedido.Cliente,
+        DataEntrega = pedido.DataEntrega,
         DiaEntrega = pedido.DiaEntrega,
         HoraEntrega = pedido.HoraEntrega,
         Atrasado = pedido.Atrasado,
@@ -58,7 +110,8 @@ public sealed class ProducaoService(IProducaoRepository repositorio) : IProducao
         {
             Setor = s.Setor,
             Itens = s.Itens,
-            Status = StatusProducaoMapper.ParaTexto(s.Status)
+            Status = StatusProducaoMapper.ParaTexto(s.Status),
+            ObservacaoDevolucao = s.ObservacaoDevolucao
         }).ToList()
     };
 }

@@ -146,55 +146,19 @@
                         <div class="kanban-col" data-day="Ter">
                             <div class="kanban-col-header">
                                 <strong>Ter</strong>
-                                <span class="col-count">2</span>
+                                <span class="col-count">0</span>
                             </div>
-                            <div class="kanban-cards-container">
-                                <div class="kanban-card" data-sector="salgados" data-ped="1043">
-                                    <div class="card-top">
-                                        <span class="card-id text-red">PED-1043</span>
-                                        <span class="badge-type bg-gray-light">Salgados</span>
-                                    </div>
-                                    <h2 class="card-time">05:00</h2>
-                                    <strong class="card-client">Empresa Diamante</strong>
-                                    <p class="card-items">24x Quiche de Queijo</p>
-                                    <div class="card-warning"><i class="ph ph-warning"></i> Atrasado p/ produção</div>
-                                    <button class="btn-kanban-action btn-orange"><i class="ph ph-chef-hat"></i> Em preparo</button>
-                                </div>
-
-                                <div class="kanban-card" data-sector="confeitaria" data-ped="1043">
-                                    <div class="card-top">
-                                        <span class="card-id text-red">PED-1043</span>
-                                        <span class="badge-type bg-gray-light">Confeitaria</span>
-                                    </div>
-                                    <h2 class="card-time">05:00</h2>
-                                    <strong class="card-client">Empresa Diamante</strong>
-                                    <p class="card-items">4x Bolo de Chocolate</p>
-                                    <div class="card-warning"><i class="ph ph-warning"></i> Atrasado p/ produção</div>
-                                    <button class="btn-kanban-action btn-orange"><i class="ph ph-chef-hat"></i> Em preparo</button>
-                                </div>
-                            </div>
-                            <div class="kanban-empty is-hidden">Sem pedidos</div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
                         </div>
 
                         <div class="kanban-col" data-day="Qua">
                             <div class="kanban-col-header">
                                 <strong>Qua</strong>
-                                <span class="col-count">1</span>
+                                <span class="col-count">0</span>
                             </div>
-                            <div class="kanban-cards-container">
-                                <div class="kanban-card" data-sector="padaria" data-ped="1045">
-                                    <div class="card-top">
-                                        <span class="card-id text-red">PED-1045</span>
-                                        <span class="badge-type bg-gray-light">Padaria</span>
-                                    </div>
-                                    <h2 class="card-time">06:30</h2>
-                                    <strong class="card-client">Escola Proativa</strong>
-                                    <p class="card-items">20x Pão Francês</p>
-                                    <div class="card-warning"><i class="ph ph-warning"></i> Atrasado p/ produção</div>
-                                    <button class="btn-kanban-action btn-orange"><i class="ph ph-chef-hat"></i> Em preparo</button>
-                                </div>
-                            </div>
-                            <div class="kanban-empty is-hidden">Sem pedidos</div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
                         </div>
 
                         <div class="kanban-col" data-day="Qui">
@@ -223,6 +187,15 @@
                             <div class="kanban-cards-container"></div>
                             <div class="kanban-empty">Sem pedidos</div>
                         </div>
+
+                        <div class="kanban-col" data-day="Dom">
+                            <div class="kanban-col-header">
+                                <strong>Dom</strong>
+                                <span class="col-count">0</span>
+                            </div>
+                            <div class="kanban-cards-container"></div>
+                            <div class="kanban-empty">Sem pedidos</div>
+                        </div>
                     </div>
                 </div>
 
@@ -231,28 +204,7 @@
                         <i class="ph ph-chef-hat text-red"></i>
                         <strong>Status dos setores por pedido</strong>
                     </div>
-                    <div class="status-list-body" id="statusListBody">
-                        <div class="status-row" data-ped="1042">
-                            <div class="status-info"><strong>PED-1042</strong> · Escola Proativa</div>
-                            <div class="status-badges">
-                                <span class="badge-sector pendente" data-sector="padaria">Padaria: pendente</span>
-                                <span class="badge-sector pendente" data-sector="salgados">Salgados: pendente</span>
-                            </div>
-                        </div>
-                        <div class="status-row" data-ped="1043">
-                            <div class="status-info"><strong>PED-1043</strong> · Empresa Diamante</div>
-                            <div class="status-badges">
-                                <span class="badge-sector pendente" data-sector="salgados">Salgados: pendente</span>
-                                <span class="badge-sector pendente" data-sector="confeitaria">Confeitaria: pendente</span>
-                            </div>
-                        </div>
-                        <div class="status-row" data-ped="1045">
-                            <div class="status-info"><strong>PED-1045</strong> · Escola Proativa</div>
-                            <div class="status-badges">
-                                <span class="badge-sector pendente" data-sector="padaria">Padaria: pendente</span>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="status-list-body" id="statusListBody"></div>
                 </div>
             </div>
         </main>

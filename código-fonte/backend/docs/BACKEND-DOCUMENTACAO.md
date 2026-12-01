@@ -62,6 +62,7 @@ Senha = nome do usuário + `123`.
   "login": "padeiro",
   "nome": "Padeiro",
   "funcao": "Produção (Padaria)",
+  "perfil": "Producao",
   "setor": "padaria",
   "iniciais": "PA",
   "redirecionarPara": "producao.html"
@@ -242,15 +243,34 @@ Mesmo parâmetro `?empresas=`. Retorna um arquivo **CSV** (`text/csv`) com as co
 
 ## Pendências
 
-### 1. Produtos / Catálogo — aguardando o front
-Ainda **não implementado** no backend porque a página de produtos não existe no front ativo
-(o contrato não está definido). Quando a página for criada, informar:
+### 1. Produtos / Catálogo — endpoint não implementado no backend
+O front-end (páginas `produtos.html` e `balcao.html`) já utiliza o endpoint `/produtos` via `ProductService`
+com as operações **listar**, **criar**, **editar** e **excluir**. Enquanto o backend não implementar esse endpoint,
+o front opera em modo localStorage (dados persistem apenas no navegador).
 
-- **Campos** de cada produto e os nomes exatos no JSON (ex.: nome, setor, tipo granel/unidade, preço);
-- Operações da tela: **listar / cadastrar / editar / excluir** pela API;
-- O endpoint a ser usado (ex.: `/produtos`).
+**Contrato esperado:**
 
-Com isso, o módulo é implementado no mesmo padrão dos demais.
+| Método | Rota | Perfil |
+|---|---|---|
+| `GET` | `/produtos` | Gerência / Balcão |
+| `POST` | `/produtos` | Gerência |
+| `PUT` | `/produtos/{codigo}` | Gerência |
+| `DELETE` | `/produtos/{codigo}` | Gerência |
+
+**Payload de produto:**
+```json
+{
+  "codigo": "79",
+  "nome": "Pão Francês",
+  "preco": 14.90,
+  "unidade": "kg",
+  "setor": "Padaria",
+  "img": ""
+}
+```
+
+> Para implementar, criar `ProdutoController`, `ProdutoModel`, repositório in-memory e DTOs
+> no mesmo padrão dos demais módulos, depois adicionar a rota em `ENDPOINTS` no `config.js`.
 
 ### 2. Banco de dados MySQL — aguardando a pessoa do BD
 Hoje os dados são temporários (em memória). Ao conectar o MySQL, passam a ser permanentes
@@ -267,4 +287,5 @@ sem alterar o restante da aplicação.
 | Produção | `GET /producao/pedidos`, `PATCH /producao/pedidos/{id}/setores/{setor}` | Produção/Gerência |
 | Balcão | `GET /balcao/pedidos`, `POST /balcao/pedidos/{id}/devolucao`, `POST /balcao/pedidos/{id}/liquidar` | Balcão/Gerência |
 | Financeiro | `GET /financeiro/pix`, `POST /financeiro/pix/{id}/{decisão}`, `GET /financeiro/faturamento`, `GET /financeiro/faturamento/exportar` | Gerência |
+| Produtos *(pendente)* | `GET/POST /produtos`, `PUT/DELETE /produtos/{codigo}` | Gerência/Balcão |
 | Health | `GET /health` | público |

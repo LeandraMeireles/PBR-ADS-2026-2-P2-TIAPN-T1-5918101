@@ -167,6 +167,69 @@
     background: var(--bg-body);
     border-radius: var(--radius-sm);
     border: 1px dashed var(--border-color);
+    padding: 1rem;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 0.75rem;
+}
+
+.dash-bar-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+}
+
+.dash-bar-fill {
+    width: 100%;
+    max-width: 36px;
+    min-height: 4px;
+    background: var(--primary);
+    border-radius: 4px 4px 0 0;
+    transition: height 0.3s ease;
+}
+
+.dash-bar-label {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.dash-sector-list {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.85rem;
+}
+
+.dash-sector-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dash-sector-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+}
+
+.dash-sector-track {
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.dash-sector-fill {
+    height: 100%;
+    background: var(--primary);
+    border-radius: 4px;
 }
 
 .upcoming-orders {

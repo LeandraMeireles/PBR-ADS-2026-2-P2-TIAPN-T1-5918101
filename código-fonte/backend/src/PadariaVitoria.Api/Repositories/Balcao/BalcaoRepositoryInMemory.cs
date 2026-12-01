@@ -98,6 +98,9 @@ public sealed class BalcaoRepositoryInMemory : IBalcaoRepository
     public PedidoBalcao? ObterPorId(int pedidoId)
         => _dados.GetValueOrDefault(pedidoId);
 
+    public void Salvar(PedidoBalcao pedido)
+        => _dados[pedido.Id] = pedido;
+
     public void Atualizar(PedidoBalcao pedido)
         => _dados[pedido.Id] = pedido;
 }

@@ -1,9 +1,19 @@
+html.modal-open,
+body.modal-open,
+html.modal-open .app-wrapper,
+html.modal-open .main-content,
+html.modal-open .content-area {
+    overflow: hidden !important;
+}
+
 .modal-overlay {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
+    padding: 1rem;
+    overflow: hidden;
+    overscroll-behavior: contain;
     background: rgba(0, 0, 0, 0.6);
     display: flex;
     align-items: center;
@@ -21,16 +31,47 @@
 
 .modal-content {
     background: var(--bg-surface);
-    padding: 2rem;
+    padding: 1.5rem 1.75rem;
     border-radius: var(--radius-md);
     position: relative;
-    width: 90%;
+    width: 92%;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: auto;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.modal-content > form {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: 6px;
+    scrollbar-width: thin;
 }
 
 .modal-content.modal-flush {
     padding: 0;
     overflow: hidden;
+}
+
+.modal-header,
+.modal-header-icon,
+.modal-footer,
+.modal-header-custom,
+.modal-search-sticky {
+    flex-shrink: 0;
 }
 
 .modal-sm {

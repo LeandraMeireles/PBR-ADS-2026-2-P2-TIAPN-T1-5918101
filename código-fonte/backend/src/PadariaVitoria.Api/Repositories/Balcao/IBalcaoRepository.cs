@@ -6,5 +6,6 @@ public interface IBalcaoRepository
 {
     IReadOnlyList<PedidoBalcao> Listar();
     PedidoBalcao? ObterPorId(int pedidoId);
+    void Salvar(PedidoBalcao pedido);
     void Atualizar(PedidoBalcao pedido);
 }

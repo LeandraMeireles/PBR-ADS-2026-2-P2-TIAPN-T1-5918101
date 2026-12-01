@@ -1,4 +1,4 @@
-import { API_CONFIG, STORAGE_KEYS } from './config.js';
+import { API_CONFIG, ENDPOINTS, STORAGE_KEYS } from './config.js';
 
 export class ApiError extends Error {
     constructor(message, status, details = null) {
@@ -9,6 +9,8 @@ export class ApiError extends Error {
     }
 }
 
+let resolvedBaseUrl = API_CONFIG.baseUrl;
+
 function getBearerToken() {
     try {
         const session = JSON.parse(localStorage.getItem(STORAGE_KEYS.USER_SESSION) || 'null');
@@ -18,9 +20,27 @@ function getBearerToken() {
     }
 }
 
+async function executeFetch(baseUrl, endpoint, options, headers, timeoutMs) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+
+    try {
+        return await fetch(`${baseUrl}${endpoint}`, {
+            ...options,
+            headers,
+            body: options.body && !(options.body instanceof FormData)
+                ? JSON.stringify(options.body)
+                : options.body,
+            signal: controller.signal
+        });
+    } finally {
+        clearTimeout(timeoutId);
+    }
+}
+
 /**
  * Cliente HTTP padronizado para integração com ASP.NET Core Web API.
- * Suporta autenticação JWT Bearer, AbortController timeout e ProblemDetails (RFC 7807).
+ * Suporta autenticação JWT Bearer, AbortController timeout, fallback HTTP local e ProblemDetails (RFC 7807).
  */
 export const HttpClient = {
     async request(endpoint, options = {}) {
@@ -33,12 +53,6 @@ export const HttpClient = {
                 timestamp: new Date().toISOString()
             };
         }
-
-        const controller = new AbortController();
-        const timeoutId = setTimeout(
-            () => controller.abort(),
-            options.timeout ?? API_CONFIG.timeoutMs
-        );
 
         const headers = new Headers({
             Accept: 'application/json',
@@ -54,31 +68,43 @@ export const HttpClient = {
             headers.set('Authorization', `Bearer ${token}`);
         }
 
+        const timeoutMs = options.timeout ?? API_CONFIG.timeoutMs;
+        let response;
+
         try {
-            const response = await fetch(`${API_CONFIG.baseUrl}${endpoint}`, {
-                ...options,
-                headers,
-                body: options.body && !(options.body instanceof FormData)
-                    ? JSON.stringify(options.body)
-                    : options.body,
-                signal: controller.signal
-            });
+            response = await executeFetch(resolvedBaseUrl, endpoint, options, headers, timeoutMs);
+        } catch (primaryErr) {
+            const canFallback =
+                API_CONFIG.fallbackBaseUrl &&
+                resolvedBaseUrl !== API_CONFIG.fallbackBaseUrl &&
+                primaryErr?.name !== 'AbortError';
 
-            if (response.status === 204) {
-                return null;
+            if (!canFallback) {
+                throw primaryErr;
             }
 
-            const payload = await response.json().catch(() => null);
-
-            if (!response.ok) {
-                const message = payload?.title || payload?.detail || `Erro HTTP ${response.status}`;
-                throw new ApiError(message, response.status, payload);
-            }
-
-            return payload;
-        } finally {
-            clearTimeout(timeoutId);
+            response = await executeFetch(API_CONFIG.fallbackBaseUrl, endpoint, options, headers, timeoutMs);
+            resolvedBaseUrl = API_CONFIG.fallbackBaseUrl;
         }
+
+        if (response.status === 204) {
+            return null;
+        }
+
+        const payload = await response.json().catch(() => null);
+
+        if (!response.ok) {
+            if (response.status === 401 && endpoint !== ENDPOINTS.AUTH_LOGIN) {
+                localStorage.removeItem(STORAGE_KEYS.USER_SESSION);
+                if (!window.location.pathname.endsWith('index.html')) {
+                    window.location.href = 'index.html';
+                }
+            }
+            const message = payload?.detail || payload?.title || `Erro HTTP ${response.status}`;
+            throw new ApiError(message, response.status, payload);
+        }
+
+        return payload;
     },
 
     get(endpoint, options = {}) {

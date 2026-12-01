@@ -1,29 +1,52 @@
 import { appStore } from '../core/store.js';
 import { createElement } from '../core/dom.js';
+import { AuthService, PERFIS } from '../services/auth.service.js';
 
+// Itens de menu com as permissões de acesso por perfil
+// Itens sem 'perfis' são visíveis a todos os perfis autenticados
+const ALL_MAIN_ITEMS = Object.freeze([
+    { href: 'dashboard.html',    icon: 'ph-squares-four', label: 'Dashboard',   perfis: [PERFIS.GERENCIA] },
+    { href: 'recorrencia.html',  icon: 'ph-buildings',    label: 'Recorrência', perfis: [PERFIS.GERENCIA] },
+    { href: 'producao.html',     icon: 'ph-chef-hat',     label: 'Produção',    perfis: [PERFIS.GERENCIA, PERFIS.PRODUCAO] },
+    { href: 'balcao.html',       icon: 'ph-storefront',   label: 'Balcão',      perfis: [PERFIS.GERENCIA, PERFIS.BALCAO] },
+    { href: 'financeiro.html',   icon: 'ph-check-circle', label: 'Financeiro',  perfis: [PERFIS.GERENCIA] },
+    { href: 'produtos.html',     icon: 'ph-package',      label: 'Produtos',    perfis: [PERFIS.GERENCIA] },
+    { href: 'relatorios.html',   icon: 'ph-chart-bar',    label: 'Relatórios',  perfis: [PERFIS.GERENCIA] }
+]);
+
+const FOOTER_ITEMS = Object.freeze([
+    { href: 'configuracoes.html', icon: 'ph-gear', label: 'Configurações' }
+]);
+
+function getMenuItemsForUser(user) {
+    if (!user) return [];
+    return ALL_MAIN_ITEMS.filter(item =>
+        !item.perfis || item.perfis.includes(user.perfil)
+    );
+}
+
+// Exportado para retrocompatibilidade (testes, etc.) — agora é dinâmico
 export const SIDEBAR_NAVIGATION = Object.freeze({
-    main: Object.freeze([
-        { href: 'dashboard.html', icon: 'ph-squares-four', label: 'Dashboard' },
-        { href: 'recorrencia.html', icon: 'ph-buildings', label: 'Recorrência' },
-        { href: 'producao.html', icon: 'ph-chef-hat', label: 'Produção' },
-        { href: 'balcao.html', icon: 'ph-storefront', label: 'Balcão' },
-        { href: 'financeiro.html', icon: 'ph-check-circle', label: 'Financeiro' },
-        { href: 'produtos.html', icon: 'ph-package', label: 'Produtos' },
-        { href: 'relatorios.html', icon: 'ph-chart-bar', label: 'Relatórios' }
-    ]),
-    footer: Object.freeze([
-        { href: 'configuracoes.html', icon: 'ph-gear', label: 'Configurações' }
-    ])
+    main: ALL_MAIN_ITEMS,
+    footer: FOOTER_ITEMS
 });
 
 function getCurrentPageFilename() {
-    const rawSegment = window.location.pathname.split('/').pop();
-    if (!rawSegment) return 'dashboard.html';
-    return rawSegment.split('?')[0].split('#')[0] || 'dashboard.html';
+    const rawSegment = window.location.pathname.split('/').pop() || '';
+    const noQuery = rawSegment.split('?')[0].split('#')[0];
+    // Normaliza: remove .html se ausente na URL (servidor strip-html)
+    // e compara depois adicionando .html de volta para bater com item.href
+    return noQuery || 'dashboard.html';
+}
+
+function pageMatchesHref(href, currentRaw) {
+    // Compara ignorando presença/ausência de .html
+    const normalize = s => s.replace(/\.html$/i, '');
+    return href !== '#' && normalize(href) === normalize(currentRaw);
 }
 
 function buildMenuLink(item, currentPage) {
-    const isCurrent = item.href !== '#' && item.href === currentPage;
+    const isCurrent = pageMatchesHref(item.href, currentPage);
 
     return createElement('a', {
         className: `menu-item${isCurrent ? ' active' : ''}`,
@@ -46,7 +69,7 @@ function syncMenuSection(container, items, currentPage) {
 
     items.forEach((item, index) => {
         const link = existingLinks[index];
-        const isCurrent = item.href !== '#' && item.href === currentPage;
+        const isCurrent = pageMatchesHref(item.href, currentPage);
 
         if (link.getAttribute('href') !== item.href) {
             link.setAttribute('href', item.href);
@@ -99,6 +122,8 @@ export function initSidebarComponent() {
     if (!sidebar) return;
 
     const currentPage = getCurrentPageFilename();
+    const user = AuthService.getCurrentUser();
+    const mainItems = getMenuItemsForUser(user);
 
     let header = sidebar.querySelector('.sidebar-header');
     let toggleBtn = document.getElementById('toggleSidebar');
@@ -126,13 +151,13 @@ export function initSidebarComponent() {
             attrs: { 'aria-label': 'Navegação principal' }
         });
     }
-    syncMenuSection(navMenu, SIDEBAR_NAVIGATION.main, currentPage);
+    syncMenuSection(navMenu, mainItems, currentPage);
 
     let footer = sidebar.querySelector('.sidebar-footer');
     if (!footer) {
         footer = createElement('div', { className: 'sidebar-footer' });
     }
-    syncMenuSection(footer, SIDEBAR_NAVIGATION.footer, currentPage);
+    syncMenuSection(footer, FOOTER_ITEMS, currentPage);
 
     if (!sidebar.contains(header) || !sidebar.contains(navMenu) || !sidebar.contains(footer)) {
         sidebar.replaceChildren(header, navMenu, footer);

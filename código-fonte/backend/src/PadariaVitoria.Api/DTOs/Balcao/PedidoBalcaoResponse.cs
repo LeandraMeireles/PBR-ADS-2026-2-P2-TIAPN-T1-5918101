@@ -21,5 +21,6 @@ public sealed class ItemBalcaoResponse
     public required string Tipo { get; init; }
     public required decimal Preco { get; init; }
     public decimal? Peso { get; init; }
+    public int Quantidade { get; init; } = 1;
     public required decimal Total { get; init; }
 }

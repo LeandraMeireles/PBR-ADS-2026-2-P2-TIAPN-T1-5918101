@@ -2,16 +2,20 @@ using System.Text;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using PadariaVitoria.Api.Configuration;
+using PadariaVitoria.Api.Data;
 using PadariaVitoria.Api.Repositories.Balcao;
 using PadariaVitoria.Api.Repositories.Financeiro;
 using PadariaVitoria.Api.Repositories.Producao;
+using PadariaVitoria.Api.Repositories.Produtos;
 using PadariaVitoria.Api.Repositories.Recorrencias;
 using PadariaVitoria.Api.Repositories.Usuarios;
 using PadariaVitoria.Api.Services.Auth;
 using PadariaVitoria.Api.Services.Balcao;
 using PadariaVitoria.Api.Services.Financeiro;
 using PadariaVitoria.Api.Services.Producao;
+using PadariaVitoria.Api.Services.Produtos;
 using PadariaVitoria.Api.Services.Recorrencias;
+using PadariaVitoria.Api.Services.Relatorios;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,21 +26,28 @@ builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection(JwtOptio
 builder.Services.Configure<AutenticacaoOptions>(builder.Configuration.GetSection(AutenticacaoOptions.SectionName));
 var jwtOptions = builder.Configuration.GetSection(JwtOptions.SectionName).Get<JwtOptions>() ?? new JwtOptions();
 
-builder.Services.AddSingleton<IUsuarioRepository, UsuarioRepositoryInMemory>();
+builder.Services.AddSingleton<SqliteDatabase>();
+
+builder.Services.AddSingleton<IUsuarioRepository, UsuarioRepositorySqlite>();
 builder.Services.AddSingleton<ITokenService, JwtTokenService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
-builder.Services.AddSingleton<IRecorrenciaRepository, RecorrenciaRepositoryInMemory>();
+builder.Services.AddSingleton<IProdutoRepository, ProdutoRepositorySqlite>();
+builder.Services.AddScoped<IProdutoService, ProdutoService>();
+
+builder.Services.AddSingleton<IRecorrenciaRepository, RecorrenciaRepositorySqlite>();
 builder.Services.AddScoped<IRecorrenciaService, RecorrenciaService>();
 
-builder.Services.AddSingleton<IProducaoRepository, ProducaoRepositoryInMemory>();
+builder.Services.AddSingleton<IProducaoRepository, ProducaoRepositorySqlite>();
 builder.Services.AddScoped<IProducaoService, ProducaoService>();
 
-builder.Services.AddSingleton<IBalcaoRepository, BalcaoRepositoryInMemory>();
+builder.Services.AddSingleton<IBalcaoRepository, BalcaoRepositorySqlite>();
 builder.Services.AddScoped<IBalcaoService, BalcaoService>();
 
-builder.Services.AddSingleton<IFinanceiroRepository, FinanceiroRepositoryInMemory>();
+builder.Services.AddSingleton<IFinanceiroRepository, FinanceiroRepositorySqlite>();
 builder.Services.AddScoped<IFinanceiroService, FinanceiroService>();
+
+builder.Services.AddScoped<IRelatoriosService, RelatoriosService>();
 
 builder.Services.AddControllers(options =>
 {
@@ -51,9 +62,20 @@ var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get
 builder.Services.AddCors(options =>
 {
     options.AddPolicy(CorsPolicy, policy =>
-        policy.WithOrigins(allowedOrigins)
-              .AllowAnyHeader()
-              .AllowAnyMethod());
+        policy.SetIsOriginAllowed(origin =>
+            {
+                if (string.Equals(origin, "null", StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+                if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri))
+                {
+                    return false;
+                }
+                return uri.IsLoopback || allowedOrigins.Contains(origin, StringComparer.OrdinalIgnoreCase);
+            })
+            .AllowAnyHeader()
+            .AllowAnyMethod());
 });
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -74,6 +96,9 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+// Garante criação e seed do banco SQLite na subida da API
+app.Services.GetRequiredService<SqliteDatabase>();
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -82,8 +107,11 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
+else
+{
+    app.UseHttpsRedirection();
+}
 
-app.UseHttpsRedirection();
 app.UseCors(CorsPolicy);
 app.UseAuthentication();
 app.UseAuthorization();

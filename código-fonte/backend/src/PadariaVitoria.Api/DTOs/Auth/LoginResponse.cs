@@ -7,6 +7,7 @@ public sealed class LoginResponse
     public required string Login { get; init; }
     public required string Nome { get; init; }
     public required string Funcao { get; init; }
+    public required string Perfil { get; init; }
     public required string Setor { get; init; }
     public required string Iniciais { get; init; }
     public required string RedirecionarPara { get; init; }

@@ -28,10 +28,10 @@ class ProdutosController {
         this.btnConfirmDelete = document.getElementById('btnConfirmDelete');
     }
 
-    init() {
+    async init() {
         initAppShell();
-        this.produtos = ProductService.getAll();
         this.bindEvents();
+        await ProductService.fetchAll();
         this.refreshView();
     }
 

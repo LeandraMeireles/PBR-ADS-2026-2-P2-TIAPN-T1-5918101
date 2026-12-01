@@ -13,4 +13,5 @@ public sealed class PedidoBalcao
     public StatusPedidoBalcao Status { get; set; } = StatusPedidoBalcao.AguardandoMontagem;
     public string? MotivoDevolucao { get; set; }
     public string? SetorDevolucao { get; set; }
+    public string? DataLiquidacao { get; set; }
 }

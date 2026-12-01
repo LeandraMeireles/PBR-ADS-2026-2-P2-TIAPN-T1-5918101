@@ -32,20 +32,6 @@ public sealed class FinanceiroRepositoryInMemory : IFinanceiroRepository
             HoraEntrega = "08:00",
             Itens = ["6x Croissant Manteiga", "4x Sonho de Creme"]
         });
-
-        Seed(new PagamentoPix
-        {
-            Id = 1041,
-            CardId = "pixCard1041",
-            CodigoPedido = "PED-1041",
-            Cliente = "Empresa Diamante",
-            Recorrente = true,
-            ValorSinal = 144.00m,
-            ValorTotal = 288.00m,
-            SaldoRetirada = 144.00m,
-            HoraEntrega = "07:30",
-            Itens = ["24x Quiche de Queijo"]
-        });
     }
 
     private void Seed(PagamentoPix pagamento) => _pix[pagamento.Id] = pagamento;
@@ -67,4 +53,7 @@ public sealed class FinanceiroRepositoryInMemory : IFinanceiroRepository
 
     public IReadOnlyList<RegistroFaturamento> ListarFaturamento()
         => _faturamento;
+
+    public void AdicionarFaturamento(IEnumerable<RegistroFaturamento> registros)
+        => _faturamento.AddRange(registros);
 }

@@ -123,100 +123,73 @@
                     <div class="queue-panel">
                         <div class="queue-header">
                             <h3>Fila de Montagem</h3>
-                            <span class="queue-count">1</span>
+                            <span class="queue-count">0</span>
                         </div>
                         <div class="search-container small-search">
                             <i class="ph ph-magnifying-glass"></i>
                             <input type="text" id="searchQueue" placeholder="Buscar pedido...">
                         </div>
-                        <div class="queue-list">
-                            <div class="queue-card active" data-ped="1040">
-                                <div class="queue-card-top">
-                                    <strong>PED-1040</strong>
-                                    <span class="badge-time bg-red">06:00</span>
-                                </div>
-                                <span class="queue-client">Empresa Diamante</span>
-                                <small class="queue-items">2 itens · R$ 76,00</small>
-                            </div>
+                        <div class="queue-list" id="queueList">
+                            <div class="queue-empty-msg">Carregando pedidos...</div>
                         </div>
                     </div>
 
                     <div class="order-panel" id="orderPanel">
-                        <div class="order-panel-header">
-                            <div>
-                                <h2>PED-1040 · Empresa Diamante</h2>
-                                <p>Entrega 13/10/2026 às 06:00 · <span class="text-gray">Recorrente</span></p>
-                            </div>
-                            <button class="btn-primary" id="btnAddProduct">
-                                <i class="ph ph-plus"></i> Adicionar
-                            </button>
-                        </div>
-
-                        <div class="progress-section">
-                            <div class="progress-info">
-                                <span class="text-warning">
-                                    <i class="ph ph-scales"></i> Pesagem:
-                                    <span id="weighedCount">0</span> de <span id="totalWeightItems">1</span>
-                                </span>
-                                <span id="progressPercent">0%</span>
-                            </div>
-                            <div class="progress-bar-bg">
-                                <div class="progress-bar-fill" id="progressBar"></div>
-                            </div>
-                        </div>
-
-                        <div class="order-items-list" id="orderItemsList">
-                            <div class="balcao-item-card pending-weight" data-type="weight" data-price="14.90">
-                                <div class="item-card-header">
-                                    <strong>Pão Francês</strong>
+                        <div class="order-panel-content" id="orderPanelContent">
+                            <div class="order-panel-header">
+                                <div>
+                                    <h2 id="orderHeaderTitle">Selecione um pedido</h2>
+                                    <p id="orderHeaderSub">Aguardando seleção na fila de montagem.</p>
                                 </div>
-                                <div class="item-card-body">
-                                    <div class="weight-input-group">
-                                        <input type="text" class="input-weight" value="0,000">
-                                        <span>kg = <strong class="item-total-price">R$ 0,00</strong></span>
-                                    </div>
-                                    <div class="weight-actions">
-                                        <button class="btn-weight-add" data-add="0.100">+100g</button>
-                                        <button class="btn-weight-add" data-add="0.500">+500g</button>
-                                        <button class="btn-weight-add" data-add="1.000">+1kg</button>
-                                        <button class="btn-weight-clear">Zerar</button>
-                                    </div>
+                                <button class="btn-primary" id="btnAddProduct" type="button">
+                                    <i class="ph ph-plus"></i> Adicionar produto
+                                </button>
+                            </div>
+
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span class="text-warning">
+                                        <i class="ph ph-scales"></i> Pesagem:
+                                        <span id="weighedCount">0</span> de <span id="totalWeightItems">0</span>
+                                    </span>
+                                    <span id="progressPercent">100%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill" id="progressBar"></div>
                                 </div>
                             </div>
 
-                            <div class="balcao-item-card fixed-item" data-type="unit" data-total="76.00">
-                                <div class="item-card-header no-border">
-                                    <strong>Bolo de Fubá</strong>
-                                    <div class="item-fixed-price">
-                                        <span class="text-muted">2x</span>
-                                        <strong>R$ 76,00</strong>
-                                    </div>
+                            <div class="order-items-list" id="orderItemsList"></div>
+
+                            <div class="return-action-container">
+                                <button class="btn-return-production" id="btnReturnProd" type="button">
+                                    <i class="ph ph-arrow-u-up-left"></i> Devolver à produção
+                                </button>
+                            </div>
+
+                            <div class="order-panel-footer">
+                                <div class="totals-row">
+                                    <span class="text-muted">Total atualizado</span>
+                                    <strong class="total-val" id="grandTotal">R$ 0,00</strong>
                                 </div>
+                                <div class="totals-row">
+                                    <span class="text-muted">Sinal pago (PIX)</span>
+                                    <span class="text-muted" id="sinalPagoVal">R$ 0,00</span>
+                                </div>
+                                <div class="totals-row highlight">
+                                    <strong>Saldo devedor</strong>
+                                    <strong class="text-red" id="saldoTotal">R$ 0,00</strong>
+                                </div>
+                                <button class="btn-charge btn-green" id="btnCobrar" type="button">
+                                    <i class="ph ph-wallet"></i> Cobrar e Liberar
+                                </button>
                             </div>
                         </div>
 
-                        <div class="return-action-container">
-                            <button class="btn-return-production" id="btnReturnProd">
-                                <i class="ph ph-arrow-u-up-left"></i> Devolver à produção
-                            </button>
-                        </div>
-
-                        <div class="order-panel-footer">
-                            <div class="totals-row">
-                                <span class="text-muted">Total atualizado</span>
-                                <strong class="total-val" id="grandTotal">R$ 76,00</strong>
-                            </div>
-                            <div class="totals-row">
-                                <span class="text-muted">Sinal pago (PIX)</span>
-                                <span class="text-muted">R$ 0,00</span>
-                            </div>
-                            <div class="totals-row highlight">
-                                <strong>Saldo devedor</strong>
-                                <strong class="text-red" id="saldoTotal">R$ 76,00</strong>
-                            </div>
-                            <button class="btn-charge btn-green" id="btnCobrar">
-                                <i class="ph ph-wallet"></i> Cobrar e Liberar
-                            </button>
+                        <div class="order-empty-state is-hidden" id="orderEmptyState">
+                            <i class="ph ph-check-circle"></i>
+                            <strong id="orderEmptyTitle">Nenhum pedido aguardando montagem</strong>
+                            <p id="orderEmptyDesc">Quando a produção concluir um pedido, ele aparecerá automaticamente aqui.</p>
                         </div>
                     </div>
                 </div>
@@ -236,28 +209,7 @@
                     <input type="text" id="searchCatalog" placeholder="Buscar produto...">
                 </div>
             </div>
-            <div class="product-catalog-list">
-                <div class="catalog-item">
-                    <div class="catalog-img bg-gray-light"><i class="ph ph-image text-gray"></i></div>
-                    <div class="catalog-info">
-                        <strong>Croissant Manteiga</strong>
-                        <span>Padaria · R$ 6,50</span>
-                    </div>
-                    <button class="btn-icon text-red add-to-order" data-name="Croissant Manteiga" data-type="unit" data-price="6.50">
-                        <i class="ph ph-plus"></i>
-                    </button>
-                </div>
-                <div class="catalog-item">
-                    <div class="catalog-img bg-gray-light"><i class="ph ph-image text-gray"></i></div>
-                    <div class="catalog-info">
-                        <strong>Frios (Presunto)</strong>
-                        <span>Salgados · R$ 49,90/kg</span>
-                    </div>
-                    <button class="btn-icon text-red add-to-order" data-name="Frios (Presunto)" data-type="weight" data-price="49.90">
-                        <i class="ph ph-plus"></i>
-                    </button>
-                </div>
-            </div>
+            <div class="product-catalog-list"></div>
         </div>
     </div>
 
@@ -267,26 +219,28 @@
             <div class="modal-header">
                 <h3 class="modal-title text-red"><i class="ph ph-arrow-u-up-left"></i> Devolver à Produção</h3>
             </div>
-            <p class="modal-desc">
-                Registre a falta de produtos. Um novo pedido de <strong>reposição</strong> será criado para o setor selecionado, com prioridade na fila de produção.
-            </p>
+            <div class="modal-body">
+                <p class="modal-desc">
+                    Registre o que está faltando. O pedido retornará para o setor selecionado na produção com a descrição atualizada conforme a nota abaixo.
+                </p>
 
-            <div class="form-group">
-                <label>Setor responsável</label>
-                <div class="sector-radio-group">
-                    <label class="sector-radio"><input type="radio" name="sector_return" value="padaria" checked><span>Padaria</span></label>
-                    <label class="sector-radio"><input type="radio" name="sector_return" value="salgados"><span>Salgados</span></label>
-                    <label class="sector-radio"><input type="radio" name="sector_return" value="confeitaria"><span>Confeitaria</span></label>
+                <div class="form-group">
+                    <label>Setor de origem</label>
+                    <div class="sector-radio-group">
+                        <label class="sector-radio"><input type="radio" name="sector_return" value="padaria" checked><span>Padaria</span></label>
+                        <label class="sector-radio"><input type="radio" name="sector_return" value="salgados"><span>Salgados</span></label>
+                        <label class="sector-radio"><input type="radio" name="sector_return" value="confeitaria"><span>Confeitaria</span></label>
+                    </div>
                 </div>
-            </div>
-            <div class="form-group">
-                <label class="text-red" for="returnReason">O que está faltando?</label>
-                <textarea id="returnReason" class="input-danger" rows="3" placeholder="Ex: 10 pães franceses, 2 bolos de chocolate..."></textarea>
+                <div class="form-group">
+                    <label class="text-red" for="returnReason">O que está faltando?</label>
+                    <textarea id="returnReason" class="input-danger" rows="3" placeholder="Ex: Faltam 10 pães franceses, 2 bolos de chocolate..."></textarea>
+                </div>
             </div>
 
             <div class="modal-footer flex-end">
-                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
-                <button class="btn-primary btn-soft" id="btnSendReturn">Enviar à produção</button>
+                <button class="btn-secondary btn-modal-cancel" type="button">Cancelar</button>
+                <button class="btn-primary btn-soft" id="btnSendReturn" type="button" disabled>Enviar à produção</button>
             </div>
         </div>
     </div>
@@ -298,22 +252,24 @@
                 <h3 class="modal-title"><i class="ph ph-check-circle text-green"></i> Confirmação de Cobrança</h3>
             </div>
 
-            <div class="charge-summary">
-                <p>Pedido <strong>PED-1040</strong> · Empresa Diamante</p>
-                <div class="summary-details">
-                    <div class="totals-row"><span class="text-muted">Itens do pedido</span><strong id="confirmItems">2 itens</strong></div>
-                    <div class="totals-row"><span class="text-muted">Total atualizado</span><strong id="confirmTotal">R$ 76,00</strong></div>
-                    <div class="totals-row"><span class="text-muted">Sinal pago (PIX)</span><span>R$ 0,00</span></div>
-                    <div class="totals-row highlight"><strong>Saldo devedor</strong><strong class="text-red" id="confirmSaldo">R$ 76,00</strong></div>
-                </div>
-                <div class="warning-box bg-orange-light text-orange">
-                    Confirmar o recebimento de <strong id="confirmWarnVal">R$ 76,00</strong> e liberar a mercadoria?
+            <div class="modal-body">
+                <div class="charge-summary">
+                    <p id="chargeOrderTitle">Pedido</p>
+                    <div class="summary-details">
+                        <div class="totals-row"><span class="text-muted">Itens do pedido</span><strong id="confirmItems">0 itens</strong></div>
+                        <div class="totals-row"><span class="text-muted">Total atualizado</span><strong id="confirmTotal">R$ 0,00</strong></div>
+                        <div class="totals-row"><span class="text-muted">Sinal pago (PIX)</span><span id="confirmSinal">R$ 0,00</span></div>
+                        <div class="totals-row highlight"><strong>Saldo devedor</strong><strong class="text-red" id="confirmSaldo">R$ 0,00</strong></div>
+                    </div>
+                    <div class="warning-box bg-orange-light text-orange">
+                        Confirmar o recebimento de <strong id="confirmWarnVal">R$ 0,00</strong> e liberar a mercadoria?
+                    </div>
                 </div>
             </div>
 
             <div class="modal-footer flex-end">
-                <button class="btn-secondary btn-modal-cancel">Cancelar</button>
-                <button class="btn-green" id="btnConfirmCharge">Confirmar e liberar</button>
+                <button class="btn-secondary btn-modal-cancel" type="button">Cancelar</button>
+                <button class="btn-green" id="btnConfirmCharge" type="button">Confirmar e liberar</button>
             </div>
         </div>
     </div>

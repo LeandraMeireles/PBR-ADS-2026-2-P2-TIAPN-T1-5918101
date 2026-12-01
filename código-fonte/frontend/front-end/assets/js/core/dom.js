@@ -72,6 +72,8 @@ export function openModal(modalId) {
     const modal = document.getElementById(modalId);
     if (modal) {
         modal.classList.add('active');
+        document.documentElement.classList.add('modal-open');
+        document.body.classList.add('modal-open');
     }
 }
 
@@ -79,4 +81,6 @@ export function closeAllModals() {
     document.querySelectorAll('.modal-overlay.active').forEach(modal => {
         modal.classList.remove('active');
     });
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
 }

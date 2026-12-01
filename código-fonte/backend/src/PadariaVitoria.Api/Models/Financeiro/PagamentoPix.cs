@@ -11,6 +11,7 @@ public sealed class PagamentoPix
     public decimal ValorTotal { get; set; }
     public decimal SaldoRetirada { get; set; }
     public string HoraEntrega { get; set; } = string.Empty;
+    public string DataEntrega { get; set; } = string.Empty;
     public List<string> Itens { get; set; } = [];
     public StatusPix Status { get; set; } = StatusPix.Pendente;
 }

@@ -132,46 +132,8 @@
                     <input type="text" id="searchRecorrencia" placeholder="Buscar empresa ou pedido...">
                 </div>
 
-                <div class="recorrencia-list">
-                    <div class="recorrencia-item" data-id="1042" data-cliente="Escola Proativa">
-                        <div class="item-icon bg-red-light"><i class="ph ph-buildings text-red"></i></div>
-                        <div class="item-details">
-                            <div class="item-title">
-                                <strong>Escola Proativa</strong>
-                                <span class="badge-type type-escola">escola</span>
-                            </div>
-                            <p class="item-meta">PED-1042 · Entrega 13/10/2026 às 06:30 · R$ 135,00</p>
-                            <div class="item-products">
-                                <span class="tag-product">10x Pão Francês</span>
-                                <span class="tag-product">80x Pão de Queijo</span>
-                            </div>
-                        </div>
-                        <div class="item-actions">
-                            <button class="btn-outline btn-edit"><i class="ph ph-pencil-simple"></i> Editar</button>
-                            <button class="btn-outline btn-skip"><i class="ph ph-calendar-x"></i> Pular hoje</button>
-                            <button class="btn-outline btn-pause"><i class="ph ph-pause"></i> Pausar</button>
-                            <button class="btn-outline btn-cancel text-red"><i class="ph ph-prohibit"></i> Cancelar def.</button>
-                        </div>
-                    </div>
-
-                    <div class="recorrencia-item inactive" data-id="1046" data-cliente="Escola Proativa">
-                        <div class="item-icon bg-gray-light"><i class="ph ph-buildings text-gray"></i></div>
-                        <div class="item-details">
-                            <div class="item-title">
-                                <strong>Escola Proativa</strong>
-                                <span class="badge-type type-escola">escola</span>
-                                <span class="badge-status status-red">Cancelado</span>
-                            </div>
-                            <p class="item-meta">PED-1046 · Entrega 13/10/2026 às 06:30 · R$ 135,00</p>
-                            <div class="item-products">
-                                <span class="tag-product">10x Pão Francês</span>
-                                <span class="tag-product">80x Pão de Queijo</span>
-                            </div>
-                        </div>
-                        <div class="item-actions">
-                            <button class="btn-outline btn-reactivate text-green"><i class="ph ph-arrows-clockwise"></i> Reativar recorrência</button>
-                        </div>
-                    </div>
+                <div class="recorrencia-list" id="recorrenciaList">
+                    <div class="empty-state-box">Carregando recorrências...</div>
                 </div>
             </div>
         </main>
@@ -204,11 +166,11 @@
                 <div class="form-row">
                     <div class="form-group half">
                         <label for="editClientName">Empresa / Escola</label>
-                        <input type="text" id="editClientName" value="Escola Proativa" readonly>
+                        <input type="text" id="editClientName" placeholder="Ex: Escola Proativa">
                     </div>
                     <div class="form-group half">
                         <label for="editClientType">Tipo</label>
-                        <select id="editClientType" disabled>
+                        <select id="editClientType">
                             <option value="escola">Escola</option>
                             <option value="empresa">Empresa</option>
                         </select>
@@ -217,7 +179,7 @@
                 <div class="form-row">
                     <div class="form-group half">
                         <label for="editDeliveryDate">Data de entrega</label>
-                        <input type="date" id="editDeliveryDate" value="2026-10-13">
+                        <input type="date" id="editDeliveryDate">
                     </div>
                     <div class="form-group half">
                         <label for="editDeliveryTime">Horário</label>
@@ -226,28 +188,10 @@
                 </div>
                 <div class="form-group">
                     <label>Itens do pedido</label>
-                    <div class="product-tags-select">
-                        <span class="tag-select active">+ Pão Francês</span>
-                        <span class="tag-select">+ Croissant Manteiga</span>
-                        <span class="tag-select active">+ Pão de Queijo</span>
-                    </div>
-                    <div class="selected-products-list">
-                        <div class="selected-item">
-                            <span>Pão Francês</span>
-                            <div class="qty-control">
-                                <input type="number" value="10" min="1"><span>kg</span>
-                                <button type="button" class="btn-remove" aria-label="Remover item"><i class="ph ph-x"></i></button>
-                            </div>
-                        </div>
-                        <div class="selected-item">
-                            <span>Pão de Queijo</span>
-                            <div class="qty-control">
-                                <input type="number" value="80" min="1"><span>un</span>
-                                <button type="button" class="btn-remove" aria-label="Remover item"><i class="ph ph-x"></i></button>
-                            </div>
-                        </div>
-                    </div>
+                    <div class="product-tags-select"></div>
+                    <div class="selected-products-list"></div>
                 </div>
+                <div class="form-error-msg is-hidden" id="recorrenciaFormError"></div>
             </div>
             <div class="modal-footer flex-between">
                 <button class="btn-secondary btn-modal-cancel">Cancelar</button>

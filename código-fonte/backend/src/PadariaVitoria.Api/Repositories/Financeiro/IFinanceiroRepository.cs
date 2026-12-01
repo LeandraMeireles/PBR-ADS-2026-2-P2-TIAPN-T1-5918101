@@ -8,6 +8,6 @@ public interface IFinanceiroRepository
     PagamentoPix? ObterPix(string cardId);
     void AtualizarPix(PagamentoPix pagamento);
 
-    // Dados de exemplo até o MySQL existir; depois virá do histórico real de vendas.
     IReadOnlyList<RegistroFaturamento> ListarFaturamento();
+    void AdicionarFaturamento(IEnumerable<RegistroFaturamento> registros);
 }

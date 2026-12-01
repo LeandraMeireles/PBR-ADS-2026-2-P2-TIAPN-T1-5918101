@@ -11,6 +11,7 @@ public sealed class PagamentoPixResponse
     public required decimal ValorTotal { get; init; }
     public required decimal SaldoRetirada { get; init; }
     public required string HoraEntrega { get; init; }
+    public string DataEntrega { get; init; } = string.Empty;
     public required IReadOnlyList<string> Itens { get; init; }
     public required string Status { get; init; }
 }

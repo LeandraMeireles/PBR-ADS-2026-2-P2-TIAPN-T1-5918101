@@ -26,6 +26,7 @@ public sealed class AuthService(IUsuarioRepository usuarios, ITokenService token
             Login = usuario.Login,
             Nome = usuario.Nome,
             Funcao = usuario.Funcao,
+            Perfil = usuario.Perfil,
             Setor = usuario.Setor,
             Iniciais = usuario.Iniciais,
             RedirecionarPara = usuario.RedirecionarPara

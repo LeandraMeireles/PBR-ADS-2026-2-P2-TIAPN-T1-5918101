@@ -51,7 +51,7 @@ public sealed class BalcaoController(IBalcaoService service) : ControllerBase
                 statusCode: StatusCodes.Status400BadRequest);
         }
 
-        var atualizado = service.Liquidar(id, request.TotalAmount);
+        var atualizado = service.Liquidar(id, request);
         return atualizado is null
             ? Problem(title: "Pedido não encontrado", detail: $"Não existe pedido com id {id}.", statusCode: StatusCodes.Status404NotFound)
             : Ok(atualizado);

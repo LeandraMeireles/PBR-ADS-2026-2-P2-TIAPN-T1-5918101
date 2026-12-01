@@ -1,123 +1,202 @@
 import { initAppShell } from '../components/app-shell.component.js';
-import { createElement, openModal, closeAllModals } from '../core/dom.js';
-
-// 1. Dados Simulados
-const DUMMY_DATA = Object.freeze({
-    all: {
-        revenue: 'R$ 909,01',
-        ticket: 'R$ 151,50',
-        orders: 6,
-        clients: 3,
-        bars: { padaria: '20%', confeitaria: '75%', salgados: '90%' },
-        donut: { retirada: 33, producao: 33, concluido: 34 },
-        history: [
-            { ped: 'PED-1045', cli: 'Escola Proativa', date: '14/10/2026 06:30', status: 'Aguard. retirada', total: 'R$ 30,00' },
-            { ped: 'PED-1044', cli: 'Maria Silva (Avulso)', date: '13/10/2026 08:00', status: 'Em produção', total: 'R$ 58,60' },
-            { ped: 'PED-1042', cli: 'Escola Proativa', date: '13/10/2026 06:30', status: 'Em produção', total: 'R$ 135,00' },
-            { ped: 'PED-1040', cli: 'Empresa Diamante', date: '13/10/2026 06:00', status: 'Concluído', total: 'R$ 97,41' },
-            { ped: 'PED-1043', cli: 'Empresa Diamante', date: '13/10/2026 05:00', status: 'Aguard. retirada', total: 'R$ 480,00' },
-            { ped: 'PED-1038', cli: 'Escola Proativa', date: '12/10/2026 06:30', status: 'Concluído', total: 'R$ 108,00' }
-        ]
-    },
-    custom: {
-        revenue: 'R$ 108,00',
-        ticket: 'R$ 108,00',
-        orders: 1,
-        clients: 1,
-        bars: { padaria: '0%', confeitaria: '0%', salgados: '90%' },
-        donut: { retirada: 0, producao: 0, concluido: 100 },
-        history: [
-            { ped: 'PED-1038', cli: 'Escola Proativa', date: '12/10/2026 06:30', status: 'Concluído', total: 'R$ 108,00' }
-        ]
-    }
-});
+import { OrderService } from '../services/order.service.js';
+import { createElement, formatCurrency, openModal, closeAllModals } from '../core/dom.js';
 
 class RelatoriosController {
     constructor() {
         this.currentActivePeriod = 'all';
+        this.currentStart = null;
+        this.currentEnd = null;
+        this.currentReportData = null;
+
         this.filterButtons = document.querySelectorAll('.reports-filter-container .btn-filter');
         this.customDateContainer = document.getElementById('customDateContainer');
         this.displayPeriodLabel = document.getElementById('displayPeriodLabel');
         this.historyTableBody = document.getElementById('historyTableBody');
         this.modalFilterContainer = document.getElementById('modalFilterButtons');
+        this.dateStartInput = document.getElementById('dateStart');
+        this.dateEndInput = document.getElementById('dateEnd');
     }
 
-    init() {
+    async init() {
         initAppShell();
         this.cloneModalFilterButtons();
+        this.setDefaultCustomDates();
         this.bindEvents();
-        this.updateDashboardView('all');
+        await this.loadAndRenderReport('all');
+    }
+
+    setDefaultCustomDates() {
+        const hoje = new Date();
+        const seteDiasAtras = new Date(hoje);
+        seteDiasAtras.setDate(hoje.getDate() - 6);
+
+        const toIso = (d) => {
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        };
+
+        if (this.dateStartInput && !this.dateStartInput.value) {
+            this.dateStartInput.value = toIso(seteDiasAtras);
+        }
+        if (this.dateEndInput && !this.dateEndInput.value) {
+            this.dateEndInput.value = toIso(hoje);
+        }
     }
 
     cloneModalFilterButtons() {
         if (!this.modalFilterContainer) return;
+        this.modalFilterContainer.replaceChildren();
         this.filterButtons.forEach(btn => {
-            this.modalFilterContainer.appendChild(btn.cloneNode(true));
+            const clone = btn.cloneNode(true);
+            clone.removeAttribute('id');
+            this.modalFilterContainer.appendChild(clone);
         });
     }
 
-    updateDashboardView(periodKey) {
-        const data = DUMMY_DATA[periodKey] || DUMMY_DATA.all;
+    async loadAndRenderReport(periodKey, start = null, end = null) {
+        try {
+            const data = await OrderService.getRelatorio({
+                period: periodKey,
+                start: periodKey === 'custom' ? start : null,
+                end: periodKey === 'custom' ? end : null
+            });
 
+            if (data) {
+                this.currentReportData = data;
+                this.renderReportData(data);
+            }
+        } catch (err) {
+            if (this.historyTableBody) {
+                this.historyTableBody.replaceChildren(
+                    createElement('tr', {}, [
+                        createElement('td', {
+                            attrs: { colspan: '5' },
+                            className: 'text-muted',
+                            text: err?.message || 'Erro ao carregar dados do relatório.'
+                        })
+                    ])
+                );
+            }
+        }
+    }
+
+    renderReportData(data) {
         const setElText = (id, val) => {
             const el = document.getElementById(id);
             if (el) el.textContent = String(val);
         };
 
-        setElText('metricRevenue', data.revenue);
-        setElText('metricTicket', data.ticket);
-        setElText('metricOrders', data.orders);
-        setElText('metricClients', data.clients);
+        const revenueFormatted = formatCurrency(data.revenue ?? 0);
+        const ticketFormatted = formatCurrency(data.ticket ?? 0);
+        const ordersCount = Number(data.orders ?? 0);
+        const clientsCount = Number(data.clients ?? 0);
 
+        setElText('metricRevenue', revenueFormatted);
+        setElText('metricTicket', ticketFormatted);
+        setElText('metricOrders', ordersCount);
+        setElText('metricClients', clientsCount);
+
+        const bars = data.bars || {};
         const barPadaria = document.getElementById('barPadaria');
         const barConfeitaria = document.getElementById('barConfeitaria');
         const barSalgados = document.getElementById('barSalgados');
 
-        if (barPadaria) barPadaria.style.height = data.bars.padaria;
-        if (barConfeitaria) barConfeitaria.style.height = data.bars.confeitaria;
-        if (barSalgados) barSalgados.style.height = data.bars.salgados;
+        if (barPadaria) {
+            barPadaria.style.height = `${Number(bars.padaria ?? 0)}%`;
+            barPadaria.title = `Padaria: ${formatCurrency(bars.padariaValor ?? 0)}`;
+        }
+        if (barConfeitaria) {
+            barConfeitaria.style.height = `${Number(bars.confeitaria ?? 0)}%`;
+            barConfeitaria.title = `Confeitaria: ${formatCurrency(bars.confeitariaValor ?? 0)}`;
+        }
+        if (barSalgados) {
+            barSalgados.style.height = `${Number(bars.salgados ?? 0)}%`;
+            barSalgados.title = `Salgados: ${formatCurrency(bars.salgadosValor ?? 0)}`;
+        }
 
-        const d = data.donut;
+        const d = data.donut || { retirada: 0, producao: 0, concluido: 0 };
         const donutStatus = document.getElementById('donutStatus');
         if (donutStatus) {
-            donutStatus.style.background = `conic-gradient(#3182CE 0% ${d.retirada}%, #DD6B20 ${d.retirada}% ${d.retirada + d.producao}%, #38A169 ${d.retirada + d.producao}% 100%)`;
+            const hasValues = (d.retirada + d.producao + d.concluido) > 0;
+            donutStatus.style.background = hasValues
+                ? `conic-gradient(#3182CE 0% ${d.retirada}%, #DD6B20 ${d.retirada}% ${d.retirada + d.producao}%, #38A169 ${d.retirada + d.producao}% 100%)`
+                : '#E2E8F0';
         }
 
+        const history = Array.isArray(data.history) ? data.history : [];
         if (this.historyTableBody) {
-            this.historyTableBody.replaceChildren(
-                ...data.history.map(item =>
+            if (history.length === 0) {
+                this.historyTableBody.replaceChildren(
                     createElement('tr', {}, [
-                        createElement('td', {}, [createElement('strong', { text: item.ped })]),
-                        createElement('td', { text: item.cli }),
-                        createElement('td', { text: item.date }),
-                        createElement('td', { className: 'text-muted', text: item.status }),
-                        createElement('td', { className: 'text-right' }, [createElement('strong', { text: item.total })])
+                        createElement('td', {
+                            attrs: { colspan: '5' },
+                            className: 'text-muted',
+                            text: 'Nenhum pedido encontrado para o período selecionado.'
+                        })
                     ])
-                )
-            );
+                );
+            } else {
+                this.historyTableBody.replaceChildren(
+                    ...history.map(item =>
+                        createElement('tr', {}, [
+                            createElement('td', {}, [createElement('strong', { text: item.ped })]),
+                            createElement('td', { text: item.cli }),
+                            createElement('td', { text: item.date }),
+                            createElement('td', { className: 'text-muted', text: item.status }),
+                            createElement('td', { className: 'text-right' }, [
+                                createElement('strong', { text: formatCurrency(item.total ?? 0) })
+                            ])
+                        ])
+                    )
+                );
+            }
         }
 
-        setElText('historyCount', `${data.history.length} pedido(s)`);
-        setElText('exportOrdersCount', data.orders);
-        setElText('exportTotalRevenue', data.revenue);
+        setElText('historyCount', `${history.length} pedido(s)`);
+        setElText('exportOrdersCount', ordersCount);
+        setElText('exportTotalRevenue', revenueFormatted);
     }
 
-    handlePeriodChange(periodVal, btnText) {
+    async handlePeriodChange(periodVal, btnText) {
+        if (!periodVal) return;
         this.currentActivePeriod = periodVal;
 
         document.querySelectorAll('.btn-filter').forEach(b => b.classList.remove('active'));
         document.querySelectorAll(`.btn-filter[data-period="${periodVal}"]`).forEach(b => b.classList.add('active'));
 
-        if (this.displayPeriodLabel) this.displayPeriodLabel.textContent = btnText;
+        const cleanLabel = String(btnText || '').trim();
+        if (this.displayPeriodLabel) this.displayPeriodLabel.textContent = cleanLabel;
         const exportPeriodLabel = document.getElementById('exportPeriodLabel');
-        if (exportPeriodLabel) exportPeriodLabel.textContent = btnText;
+        if (exportPeriodLabel) exportPeriodLabel.textContent = cleanLabel;
 
         if (periodVal === 'custom') {
             if (this.customDateContainer) this.customDateContainer.style.display = 'flex';
+            const start = this.dateStartInput?.value;
+            const end = this.dateEndInput?.value;
+            if (start && end) {
+                await this.applyCustomDates(start, end);
+            }
         } else {
             if (this.customDateContainer) this.customDateContainer.style.display = 'none';
-            this.updateDashboardView(periodVal);
+            await this.loadAndRenderReport(periodVal);
         }
+    }
+
+    async applyCustomDates(start, end) {
+        if (!start || !end) return;
+        const [orderedStart, orderedEnd] = start <= end ? [start, end] : [end, start];
+        this.currentStart = orderedStart;
+        this.currentEnd = orderedEnd;
+
+        const customLabel = `${orderedStart.split('-').reverse().join('/')} a ${orderedEnd.split('-').reverse().join('/')}`;
+        if (this.displayPeriodLabel) this.displayPeriodLabel.textContent = customLabel;
+        const exportPeriodLabel = document.getElementById('exportPeriodLabel');
+        if (exportPeriodLabel) exportPeriodLabel.textContent = customLabel;
+
+        await this.loadAndRenderReport('custom', orderedStart, orderedEnd);
     }
 
     bindEvents() {
@@ -129,14 +208,10 @@ class RelatoriosController {
             }
 
             if (event.target.id === 'btnApplyCustomDate') {
-                const start = document.getElementById('dateStart')?.value;
-                const end = document.getElementById('dateEnd')?.value;
+                const start = this.dateStartInput?.value;
+                const end = this.dateEndInput?.value;
                 if (start && end) {
-                    const customLabel = `${start.split('-').reverse().join('/')} a ${end.split('-').reverse().join('/')}`;
-                    if (this.displayPeriodLabel) this.displayPeriodLabel.textContent = customLabel;
-                    const exportPeriodLabel = document.getElementById('exportPeriodLabel');
-                    if (exportPeriodLabel) exportPeriodLabel.textContent = customLabel;
-                    this.updateDashboardView('custom');
+                    this.applyCustomDates(start, end);
                 }
             }
         });
@@ -151,18 +226,23 @@ class RelatoriosController {
     }
 
     exportCsv() {
-        const data = DUMMY_DATA[this.currentActivePeriod] || DUMMY_DATA.all;
-        let csvContent = 'data:text/csv;charset=utf-8,PEDIDO;CLIENTE;ENTREGA;STATUS;TOTAL\n';
-        data.history.forEach(i => {
-            csvContent += `${i.ped};${i.cli};${i.date};${i.status};${i.total.replace('R$ ', '')}\n`;
-        });
+        const history = this.currentReportData?.history || [];
+        const header = 'PEDIDO;CLIENTE;ENTREGA;STATUS;TOTAL';
+        const rows = history.map(i =>
+            `${i.ped};${i.cli};${i.date};${i.status};${Number(i.total ?? 0).toFixed(2).replace('.', ',')}`
+        );
+
+        const csvString = [header, ...rows].join('\r\n');
+        const blob = new Blob(['\uFEFF' + csvString], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
 
         const link = document.createElement('a');
-        link.href = encodeURI(csvContent);
+        link.href = url;
         link.download = `PadariaVitoria_Relatorio_${this.currentActivePeriod}.csv`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
+        URL.revokeObjectURL(url);
         closeAllModals();
     }
 }

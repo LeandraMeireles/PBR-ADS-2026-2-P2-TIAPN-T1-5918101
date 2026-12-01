@@ -8,6 +8,10 @@ export const PRODUCT_UNITS = Object.freeze({
 });
 
 export const OrderService = {
+    async getRecurrences() {
+        return HttpClient.get(ENDPOINTS.RECORRENCIAS);
+    },
+
     async updateRecurrenceStatus(orderId, actionKey) {
         return HttpClient.post(`${ENDPOINTS.RECORRENCIAS}/${orderId}/${actionKey}`);
     },
@@ -19,10 +23,24 @@ export const OrderService = {
         return HttpClient.post(ENDPOINTS.RECORRENCIAS, payload);
     },
 
+    async getProductionOrders() {
+        return HttpClient.get(ENDPOINTS.PRODUCAO_PEDIDOS);
+    },
+
+    /**
+     * Atualiza o status de um setor de produção para qualquer valor válido:
+     * 'pendente', 'preparo' ou 'concluido'.
+     */
+    async updateSectorStatus(orderId, sector, status) {
+        return HttpClient.patch(`${ENDPOINTS.PRODUCAO_PEDIDOS}/${orderId}/setores/${sector}`, { status });
+    },
+
     async completeSectorProduction(orderId, sector) {
-        return HttpClient.patch(`${ENDPOINTS.PRODUCAO_PEDIDOS}/${orderId}/setores/${sector}`, {
-            status: 'concluido'
-        });
+        return this.updateSectorStatus(orderId, sector, 'concluido');
+    },
+
+    async getBalcaoOrders() {
+        return HttpClient.get(ENDPOINTS.BALCAO_PEDIDOS);
     },
 
     async returnOrderToProduction(orderId, sector, reason) {
@@ -32,9 +50,27 @@ export const OrderService = {
         });
     },
 
-    async confirmOrderCharge(orderId, totalAmount) {
+    async confirmOrderCharge(orderId, totalAmount, itens = null) {
         return HttpClient.post(`${ENDPOINTS.BALCAO_PEDIDOS}/${orderId}/liquidar`, {
-            totalAmount
+            totalAmount,
+            itens
         });
+    },
+
+    async getRelatorio(params = {}) {
+        const qs = new URLSearchParams();
+        if (params.period) qs.set('period', params.period);
+        if (params.start) qs.set('start', params.start);
+        if (params.end) qs.set('end', params.end);
+        const query = qs.toString();
+        return HttpClient.get(query ? `${ENDPOINTS.RELATORIOS}?${query}` : ENDPOINTS.RELATORIOS);
+    },
+
+    async getDashboard() {
+        return HttpClient.get(ENDPOINTS.DASHBOARD);
+    },
+
+    async getNotifications() {
+        return HttpClient.get(ENDPOINTS.NOTIFICACOES);
     }
 };

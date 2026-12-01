@@ -1,5 +1,6 @@
 .btn-primary,
 .btn-green,
+.btn-blue,
 .btn-orange,
 .btn-confirm {
     padding: 0.75rem 1.5rem;
@@ -34,6 +35,15 @@
     background: var(--primary);
 }
 
+.btn-primary:disabled,
+.btn-primary.btn-soft:disabled {
+    background: var(--border-hover);
+    color: var(--text-muted);
+    opacity: 0.6;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
 .btn-green,
 .btn-confirm.btn-success {
     background: var(--success);
@@ -42,6 +52,19 @@
 .btn-green:hover,
 .btn-confirm.btn-success:hover {
     background: var(--success-dark);
+}
+
+.btn-blue {
+    background: #3182CE;
+}
+
+.btn-blue:hover {
+    background: #2B6CB0;
+}
+
+.btn-blue:disabled {
+    opacity: 0.75;
+    cursor: default;
 }
 
 .btn-orange,

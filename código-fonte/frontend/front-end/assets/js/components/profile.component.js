@@ -39,21 +39,26 @@ export function initProfileComponent() {
     const logoutBtn = document.getElementById('btnLogout');
 
     const user = AuthService.getCurrentUser();
-    const loginHandle = `@${user.login}`;
+    // getCurrentUser() pode retornar null se não houver sessão.
+    // enforcePageAccess() (chamado antes em initAppShell) já redireciona nesse caso,
+    // mas esta verificação defensiva evita erros de leitura de propriedade.
+    if (user) {
+        const loginHandle = `@${user.login}`;
 
-    const setElementText = (id, text) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = text;
-    };
+        const setElementText = (id, text) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        };
 
-    setElementText('topAvatar', user.initials);
-    setElementText('topName', user.nome);
-    setElementText('topRole', user.funcao);
-    setElementText('dropAvatar', user.initials);
-    setElementText('dropName', user.nome);
-    setElementText('dropLogin', loginHandle);
-    setElementText('dropRoleText', user.funcao);
-    setElementText('dropLoginText', loginHandle);
+        setElementText('topAvatar', user.initials);
+        setElementText('topName', user.nome);
+        setElementText('topRole', user.funcao);
+        setElementText('dropAvatar', user.initials);
+        setElementText('dropName', user.nome);
+        setElementText('dropLogin', loginHandle);
+        setElementText('dropRoleText', user.funcao);
+        setElementText('dropLoginText', loginHandle);
+    }
 
     if (profileBtn && profileDropdown) {
         profileBtn.addEventListener('click', (event) => {

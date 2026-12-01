@@ -57,11 +57,25 @@ public sealed class ProducaoRepositoryInMemory : IProducaoRepository
     private void Seed(PedidoProducao pedido) => _dados[pedido.PedidoId] = pedido;
 
     public IReadOnlyList<PedidoProducao> Listar()
+        => _dados.Values.Where(p => p.Ativo).OrderBy(p => p.PedidoId).ToList();
+
+    public IReadOnlyList<PedidoProducao> ListarTodos()
         => _dados.Values.OrderBy(p => p.PedidoId).ToList();
 
     public PedidoProducao? ObterPorId(int pedidoId)
         => _dados.GetValueOrDefault(pedidoId);
 
+    public void Salvar(PedidoProducao pedido)
+        => _dados[pedido.PedidoId] = pedido;
+
     public void Atualizar(PedidoProducao pedido)
         => _dados[pedido.PedidoId] = pedido;
+
+    public void DefinirAtivo(int pedidoId, bool ativo)
+    {
+        if (_dados.TryGetValue(pedidoId, out var pedido))
+        {
+            pedido.Ativo = ativo;
+        }
+    }
 }

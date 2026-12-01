@@ -123,3 +123,44 @@
     padding: 4px;
     display: inline-flex;
 }
+
+#editModal .modal-content {
+    max-width: 680px;
+}
+
+#editModal .product-tags-select {
+    max-height: 130px;
+    overflow-y: auto;
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background: var(--bg-body);
+}
+
+#editModal .selected-products-list {
+    max-height: 220px;
+    overflow-y: auto;
+    padding-right: 2px;
+}
+
+.form-error-msg {
+    margin-top: 0.75rem;
+    padding: 0.65rem 0.9rem;
+    border-radius: var(--radius-sm);
+    background: var(--danger-bg);
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+@media (max-width: 640px) {
+    .recorrencia-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #editModal .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
